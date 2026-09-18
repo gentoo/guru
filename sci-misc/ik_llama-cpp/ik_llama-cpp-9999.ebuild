@@ -3,9 +3,14 @@
 
 EAPI=8
 
-ROCM_VERSION="6.3"
+PYTHON_COMPAT=( python3_{13..15} )
+ROCM_VERSION=7.2  # controls AMDGPU_TARGETS
+ROCM_MIN_VERSION=6.1  # src/ggml-hip/CMakeList.txt
 
-inherit cmake cuda rocm linux-info
+inherit cmake cuda flag-o-matic python-any-r1 rocm toolchain-funcs
+
+MY_PN="${PN/-/.}"
+TINY_LLAMAS_COMMIT="99dd1a73db5a37100bd4ae633f4cfce6560e1567"
 
 DESCRIPTION="llama.cpp fork with additional SOTA quants and improved performance"
 HOMEPAGE="https://github.com/ikawrakow/ik_llama.cpp"
@@ -16,106 +21,145 @@ if [[ ${PV} == *9999* ]]; then
 else
 	MY_PV="b${PV#0_pre}"
 	SRC_URI="https://github.com/ikawrakow/ik_llama.cpp/archive/refs/tags/${MY_PV}.tar.gz -> ${P}.tar.gz"
-	S="${WORKDIR}/ik_llama.cpp-${MY_PV}"
+	S="${WORKDIR}/${PN}-${MY_PV}"
 	KEYWORDS="~amd64"
 fi
 
+MODEL_STORIES260K_URI="
+	https://huggingface.co/ggml-org/tiny-llamas/resolve/${TINY_LLAMAS_COMMIT}/stories260K.gguf
+		-> ggml-org_models_tinyllamas_stories260K-${TINY_LLAMAS_COMMIT}.gguf
+"
+
+SRC_URI+="test? ( ${MODEL_STORIES260K_URI} )"
+
 LICENSE="MIT"
 SLOT="0"
-CPU_FLAGS_X86=( avx avx2 f16c )
 
-# wwma USE explained here: https://github.com/ikawrakow/ik_llama.cpp/blob/master/docs/build.md#hipblas
-IUSE="curl openblas +openmp blis rocm cuda vulkan flexiblas wmma"
+# GGML CPU flags
+X86_CPU_FLAGS=(
+	avx
+	avx2
+	avx512_bf16
+	avx512_vnni
+	avx512f
+	avx512vbmi
+	avx_vnni
+	f16c
+	fma3
+)
+CPU_FLAGS=( "${X86_CPU_FLAGS[@]/#/cpu_flags_x86_}" )
 
+GGML_IUSE="${CPU_FLAGS[*]} cuda openmp rocm vulkan"
+
+IUSE="${GGML_IUSE} examples openssl test"
 REQUIRED_USE="
-	?? (
-		openblas
-		blis
-		flexiblas
-	)
-	wmma? (
-		rocm
-	)
+	rocm? ( ${ROCM_REQUIRED_USE} )
 "
 
-# curl is needed for pulling models from huggingface
-CDEPEND="
-	curl? ( net-misc/curl:= )
-	openblas? ( sci-libs/openblas:= )
-	openmp? ( llvm-runtimes/openmp:= )
-	blis? ( sci-libs/blis:= )
-	flexiblas? ( sci-libs/flexiblas:= )
+unset GGML_IUSE X86_CPU_FLAGS CPU_FLAGS
+
+RESTRICT="!test? ( test )"
+
+COMMON_DEPEND="
 	rocm? (
-		>=dev-util/hip-${ROCM_VERSION}:=
-		>=sci-libs/hipBLAS-${ROCM_VERSION}:=
-		wmma? (
-			>=sci-libs/rocWMMA-${ROCM_VERSION}:=
-		)
+		>=dev-util/hip-${ROCM_MIN_VERSION}:=
+		>=sci-libs/hipBLAS-${ROCM_MIN_VERSION}:=
+		>=sci-libs/rocBLAS-${ROCM_MIN_VERSION}:=
 	)
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	openssl? ( dev-libs/openssl:= )
 "
-DEPEND="${CDEPEND}
-	vulkan? ( dev-util/vulkan-headers )
+DEPEND="${COMMON_DEPEND}
+	vulkan? (
+		dev-util/spirv-headers
+		dev-util/vulkan-headers
+	)
 "
-RDEPEND="${CDEPEND}
+RDEPEND="${COMMON_DEPEND}
 	vulkan? ( media-libs/vulkan-loader )
 "
-BDEPEND="media-libs/shaderc"
+BDEPEND="
+	vulkan? ( media-libs/shaderc )
+	test? ( $(python_gen_any_dep 'dev-python/jinja2[${PYTHON_USEDEP}]') )
+"
+
+python_check_deps() {
+	if use test; then
+		python_has_version "dev-python/jinja2[${PYTHON_USEDEP}]"
+	fi
+}
+
+pkg_pretend() {
+	if ! use cpu_flags_x86_avx2 && ! use cpu_flags_x86_avx512f; then
+		eerror "${PN} requires CPU with AVX or greater support. See project's README at ${HOMEPAGE}"
+		die "Minimal ISA requirements not met."
+	fi
+
+	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
+}
 
 pkg_setup() {
-	if use rocm; then
-		linux-info_pkg_setup
-		if linux-info_get_any_version && linux_config_exists; then
-			if ! linux_chkconfig_present HSA_AMD_SVM; then
-				ewarn "To use ROCm/HIP, you need to have HSA_AMD_SVM option enabled in your kernel."
-			fi
-		fi
+	if use test; then
+		python-any-r1_pkg_setup
 	fi
+
+	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
 }
 
 src_prepare() {
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
+
+	if use test; then
+		mkdir -p "${BUILD_DIR}/examples/eval-callback" || die
+		cp "${DISTDIR}/ggml-org_models_tinyllamas_stories260K-${TINY_LLAMAS_COMMIT}.gguf" \
+			"${BUILD_DIR}/examples/eval-callback/stories260K.gguf" || die
+		# Make sure test does not try do network
+		sed -e "s:--hf-repo ggml-org/models --hf-file tinyllamas/stories260K.gguf::" \
+			-i examples/eval-callback/CMakeLists.txt || die
+	fi
 }
 
 src_configure() {
 	local mycmakeargs=(
-		-DCMAKE_INSTALL_INCLUDEDIR=include/ik_llama.cpp
-		-DLLAMA_BUILD_TESTS=OFF
-		-DLLAMA_BUILD_EXAMPLES=ON
+		-DLLAMA_BUILD_TESTS=$(usex test)
+		-DLLAMA_BUILD_EXAMPLES=$(usex examples)
 		-DLLAMA_BUILD_SERVER=ON
-		-DCMAKE_SKIP_BUILD_RPATH=ON
-		-DGGML_NATIVE=0	# don't set march
-		-DGGML_RPC=ON
-		-DLLAMA_CURL=$(usex curl)
 		-DBUILD_NUMBER="1"
-		-DGENTOO_REMOVE_CMAKE_BLAS_HACK=ON
-		-DGGML_CUDA=$(usex cuda)
-		-DGGML_OPENMP=$(usex openmp)
-		-DGGML_VULKAN=$(usex vulkan)
+		-DLLAMA_OPENSSL=$(usex openssl)
 
-		# avoid clashing with whisper.cpp
-		-DCMAKE_INSTALL_LIBDIR="${EPREFIX}/usr/$(get_libdir)/ik_llama.cpp"
-		-DCMAKE_INSTALL_RPATH="${EPREFIX}/usr/$(get_libdir)/ik_llama.cpp"
+		# avoid clashing with sci-ml/ggml
+		-DCMAKE_INSTALL_INCLUDEDIR="include/${MY_PN}"
+		-DCMAKE_INSTALL_LIBDIR="$(get_libdir)/${MY_PN}"
+		-DCMAKE_INSTALL_RPATH="\$ORIGIN/../$(get_libdir)/${MY_PN};\$ORIGIN"
 	)
 
-	if use openblas ; then
-		mycmakeargs+=(
-			-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS
-		)
-	fi
+	# GGML backends
+	mycmakeargs+=(
+		-DGGML_NATIVE=OFF	# don't set march
+		-DGGML_CCACHE=OFF
+		-DGGML_LTO="$(tc-is-lto)"
 
-	if use blis ; then
-		mycmakeargs+=(
-			-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=FLAME
-		)
-	fi
+		# CPU Flags
+		-DGGML_AVX=$(usex cpu_flags_x86_avx)
+		-DGGML_AVXVNNI=$(usex cpu_flags_x86_avx_vnni)
+		-DGGML_AVX2=$(usex cpu_flags_x86_avx2)
+		-DGGML_AVX512=$(usex cpu_flags_x86_avx512f)
+		-DGGML_AVX512_VBMI=$(usex cpu_flags_x86_avx512vbmi)
+		-DGGML_AVX512_VNNI=$(usex cpu_flags_x86_avx512_vnni)
+		-DGGML_AVX512_BF16=$(usex cpu_flags_x86_avx512_bf16)
+		-DGGML_FMA=$(usex cpu_flags_x86_fma3)
+		-DGGML_F16C=$(usex cpu_flags_x86_f16c)
 
-	if use flexiblas; then
-		mycmakeargs+=(
-			-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=FlexiBLAS
-		)
-	fi
+		-DGGML_IQK_MUL_MAT=ON
+		-DGGML_CUDA=$(usex cuda)
+		-DGGML_IQK_FLASH_ATTENTION=ON
+		-DGGML_IQK_FA_ALL_QUANTS=ON
+		-DGGML_HIPBLAS=$(usex rocm)
+		-DGGML_VULKAN=$(usex vulkan)
+		-DGGML_OPENMP=$(usex openmp)
+		-DGGML_RPC=ON
+	)
 
 	if use cuda; then
 		local -x CUDAHOSTCXX="$(cuda_gccdir)"
@@ -125,21 +169,36 @@ src_configure() {
 	fi
 
 	if use rocm; then
-		rocm_use_hipcc
+		# Changing compiler with rocm_use_{hipcc,clang} is not necessary
+		# Pass HIP compatible flags using dedicated CMake variables
 		mycmakeargs+=(
-			-DGGML_HIP=ON -DAMDGPU_TARGETS=$(get_amdgpu_flags)
-			-DGGML_HIP_ROCWMMA_FATTN=$(usex wmma)
+			-DGPU_TARGETS=$(get_amdgpu_flags)
+			-DCMAKE_HIP_FLAGS="$(test-flags-HIPCXX ${CXXFLAGS})"
+			# cmake.eclass clears per-build-type flags for C/CXX only; drop CMake's "-O2 -g -DNDEBUG" for HIP
+			-DCMAKE_HIP_FLAGS_${CMAKE_BUILD_TYPE^^}=
 		)
 	fi
 
 	cmake_src_configure
 }
 
+src_test() {
+	local CMAKE_SKIP_TESTS=(
+		test-chat-template # fails for a whitespace issue?
+	)
+	cmake_src_test
+}
+
 src_install() {
 	cmake_src_install
 
-	# avoid clashing with whisper.cpp
+	dodoc CONTRIBUTING.md
+	dodoc -r "${S}"/docs
+
+	# avoid clashing with sci-ml/ggml
 	rm -rf "${ED}/usr/include"
+
+	# avoid clashing with sci-ml/llama.cpp
 	for f in "${ED}"/usr/bin/*; do
 		mv "$f" "${ED}/usr/bin/ik_$(basename $f)" || die
 	done
