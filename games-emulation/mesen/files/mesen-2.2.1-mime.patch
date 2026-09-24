@@ -1,0 +1,72 @@
+Only write a hidden desktop entry when a file association is enabled,
+and point it at the packaged launcher and icon.
+
+--- a/UI/Config/FileAssociationHelper.cs	2026-09-28 20:33:22.092391091 -0400
++++ b/UI/Config/FileAssociationHelper.cs	2026-09-28 20:34:42.736796196 -0400
+@@ -29,7 +29,7 @@
+ 					"\t\t<glob-deleteall/>" + Environment.NewLine +
+ 					"\t\t<glob pattern=\"*." + extension + "\"/>" + Environment.NewLine +
+ 					"\t\t<comment>" + description + "</comment>" + Environment.NewLine +
+-					"\t\t<icon>MesenIcon</icon>" + Environment.NewLine +
++					"\t\t<icon>mesen</icon>" + Environment.NewLine +
+ 					"\t</mime-type>" + Environment.NewLine +
+ 					"</mime-info>" + Environment.NewLine);
+ 
+@@ -49,13 +49,9 @@
+ 			string baseFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+ 			string desktopFolder = Path.Combine(baseFolder, "applications");
+ 			string mimeFolder = Path.Combine(baseFolder, "mime");
+-			string iconFolder = Path.Combine(baseFolder, "icons");
+ 			if(!Directory.Exists(mimeFolder)) {
+ 				Directory.CreateDirectory(mimeFolder);
+ 			}
+-			if(!Directory.Exists(iconFolder)) {
+-				Directory.CreateDirectory(iconFolder);
+-			}
+ 			if(!Directory.Exists(desktopFolder)) {
+ 				Directory.CreateDirectory(desktopFolder);
+ 			}
+@@ -96,14 +92,11 @@
+ 			CreateMimeType("x-mesen-wsc", "wsc", "WonderSwan Color ROM", mimeTypes, cfg.AssociateWsRomFiles);
+ 			CreateMimeType("x-mesen-pc2", "pc2", "Pocket Challenge V2 ROM", mimeTypes, cfg.AssociateWsRomFiles);
+ 
+-			//Icon used for shortcuts
+-			ImageUtilities.BitmapFromAsset("Assets/MesenIcon.png").Save(Path.Combine(iconFolder, "MesenIcon.png"));
+-
+ 			string desktopFile = Path.Combine(desktopFolder, "mesen.desktop");
+-			if(!File.Exists(desktopFile)) {
+-				CreateLinuxShortcutFile(desktopFile, mimeTypes);
+-			} else {
++			if(File.Exists(desktopFile)) {
+ 				UpdateLinuxShortcutFileMimeTypes(desktopFile, mimeTypes);
++			} else if(mimeTypes.Count > 0) {
++				CreateLinuxShortcutFile(desktopFile, mimeTypes);
+ 			}
+ 
+ 			//Update databases
+@@ -141,11 +134,6 @@
+ 
+ 		static public void CreateLinuxShortcutFile(string filename, List<string>? mimeTypes = null)
+ 		{
+-			ProcessModule? mainModule = Process.GetCurrentProcess().MainModule;
+-			if(mainModule == null) {
+-				return;
+-			}
+-
+ 			string content =
+ 				"[Desktop Entry]" + Environment.NewLine +
+ 				"Type=Application" + Environment.NewLine +
+@@ -153,10 +141,10 @@
+ 				"Comment=Emulator" + Environment.NewLine +
+ 				"Keywords=game;emulator;emu" + Environment.NewLine +
+ 				"Categories=GNOME;GTK;Game;Emulator;" + Environment.NewLine +
+-				"Exec=" + mainModule.FileName + " %f" + Environment.NewLine +
+-				"NoDisplay=false" + Environment.NewLine +
++				"Exec=mesen %f" + Environment.NewLine +
++				"NoDisplay=true" + Environment.NewLine +
+ 				"StartupNotify=true" + Environment.NewLine +
+-				"Icon=MesenIcon" + Environment.NewLine;
++				"Icon=mesen" + Environment.NewLine;
+ 
+ 			if(mimeTypes != null) {
+ 				content += "MimeType=" + string.Join(";", mimeTypes.Select(type => "application/" + type)) + Environment.NewLine;

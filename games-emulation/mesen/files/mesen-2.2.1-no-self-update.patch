@@ -1,0 +1,48 @@
+Drop the self-update options from the menu, preferences, and setup wizard.
+
+--- a/UI/ViewModels/MainMenuViewModel.cs	2026-09-24 00:32:00.060100211 -0400
++++ b/UI/ViewModels/MainMenuViewModel.cs	2026-09-24 00:32:30.951150996 -0400
+@@ -1131,10 +1131,6 @@
+ 					OnClick = () => { new CommandLineHelpWindow().ShowCenteredDialog((Control)wnd); }
+ 				},
+ 				new MainMenuAction() {
+-					ActionType = ActionType.CheckForUpdates,
+-					OnClick = () => CheckForUpdate(wnd, false)
+-				},
+-				new MainMenuAction() {
+ 					ActionType = ActionType.ReportBug,
+ 					IsVisible = () => false,
+ 					OnClick = () => ApplicationHelper.OpenBrowser("https://www.mesen.ca/reportbug/")
+--- a/UI/Views/PreferencesConfigView.axaml	2026-09-24 00:32:00.061251964 -0400
++++ b/UI/Views/PreferencesConfigView.axaml	2026-09-24 00:32:40.904581688 -0400
+@@ -26,7 +26,6 @@
+ 						<TextBlock Text="{l:Translate lblTheme}" Margin="3 0 5 0" />
+ 						<c:EnumComboBox SelectedItem="{Binding Config.Theme}" Width="75" />
+ 					</StackPanel>
+-					<CheckBox Content="{l:Translate chkAutomaticallyCheckForUpdates}" IsChecked="{Binding Config.AutomaticallyCheckForUpdates}" />
+ 					<CheckBox Content="{l:Translate chkSingleInstance}" IsChecked="{Binding Config.SingleInstance}" />
+ 
+ 					<c:OptionSection Header="{l:Translate lblPauseBackgroundSettings}">
+--- a/UI/Windows/MainWindow.axaml.cs	2026-09-24 00:32:00.062367077 -0400
++++ b/UI/Windows/MainWindow.axaml.cs	2026-09-24 00:32:36.267869667 -0400
+@@ -272,10 +272,6 @@
+ 				Dispatcher.UIThread.Post(() => {
+ 					cmdLine.LoadFiles();
+ 					cmdLine.OnAfterInit(this);
+-
+-					if(ConfigManager.Config.Preferences.AutomaticallyCheckForUpdates) {
+-						_model.MainMenu.CheckForUpdate(this, true);
+-					}
+ 				});
+ 			});
+ 		}
+--- a/UI/Windows/SetupWizardWindow.axaml	2026-09-24 00:32:00.062632387 -0400
++++ b/UI/Windows/SetupWizardWindow.axaml	2026-09-24 00:32:44.627951439 -0400
+@@ -86,7 +86,6 @@
+ 
+ 				<c:OptionSection Header="{l:Translate lblMiscOptions}" Margin="0 25 0 0" IsVisible="{Binding !IsOsx}">
+ 					<CheckBox Content="{l:Translate chkCreateShortcut}" IsChecked="{Binding CreateShortcut}" />
+-					<CheckBox Content="{l:Translate chkCheckForUpdates}" IsChecked="{Binding CheckForUpdates}" />
+ 				</c:OptionSection>
+ 			</StackPanel>
+ 		</DockPanel>

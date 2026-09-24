@@ -1,0 +1,25 @@
+Restore from the local nuget config instead of the nightly feed, and drop the
+Windows RID that would pull in its apphost package.
+
+--- a/UI/UI.csproj	2026-09-24 00:01:25.670736835 -0400
++++ b/UI/UI.csproj	2026-09-24 00:01:44.169779333 -0400
+@@ -2,7 +2,6 @@
+   <PropertyGroup>
+     <OutputType>WinExe</OutputType>
+     <TargetFramework>net8.0</TargetFramework>
+-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+     <Nullable>enable</Nullable>
+     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+     <AssemblyName>Mesen</AssemblyName>
+@@ -98,11 +97,6 @@
+ 	  <None Remove="Styles\StartupStyles.xaml" />
+ 	  <None Remove="Utilities\DipSwitchDefinitions.xml" />
+ 	</ItemGroup>
+-	<PropertyGroup>
+-		<RestoreSources>
+-			https://nuget-feed-nightly.avaloniaui.net/v3/index.json;https://api.nuget.org/v3/index.json
+-		</RestoreSources>
+-	</PropertyGroup>
+ 	<ItemGroup>
+ 		<TrimmerRootAssembly Include="Mesen" />
+ 		<TrimmerRootAssembly Include="AvaloniaEdit" />
