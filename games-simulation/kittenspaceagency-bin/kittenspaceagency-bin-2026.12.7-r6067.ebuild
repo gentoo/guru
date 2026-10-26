@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop
+inherit desktop wrapper
 
 DESCRIPTION="A space flight and rocketry simulation"
 HOMEPAGE="https://ksa.ahwoo.com"
@@ -42,7 +42,7 @@ src_install() {
 	doexe "KSA"
 	doexe "Brutal.Monitor.Subprocess"
 
-	dobin "${FILESDIR}"/kittenspaceagency
+	make_wrapper kittenspaceagency ./KSA /opt/kittenspaceagency
 
 	make_desktop_entry --eapi9 "/usr/bin/kittenspaceagency" \
 		-d "kittenspaceagency" \
