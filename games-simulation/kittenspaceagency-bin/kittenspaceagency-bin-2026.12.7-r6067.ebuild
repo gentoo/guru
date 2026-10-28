@@ -34,6 +34,11 @@ src_prepare() {
 	# scanelf: rpath_security_checks(): Security problem NULL DT_RUNPATH in
 	# /var/tmp/portage/.../libRakNetDLL.so
 	patchelf --remove-rpath libRakNetDLL.so || die
+
+	# This should only be needed when debugging the game.  Since it introduces
+	# an additional dependency (dev-util/lttng-ust), it seems simpler to just
+	# remove it.
+	rm --force libcoreclrtraceptprovider.so || die
 }
 
 src_install() {
