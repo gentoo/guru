@@ -28,6 +28,8 @@ RDEPEND="
 	virtual/dotnet-sdk:10.0
 "
 
+QA_PREBUILT="*"
+
 src_prepare() {
 	default
 
