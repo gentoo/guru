@@ -1,0 +1,8 @@
+--- a/src/DSKY/GUI/Widgets/RedrawLock.hpp
++++ b/src/DSKY/GUI/Widgets/RedrawLock.hpp
+@@ -2,6 +2,7 @@
+
++#include <type_traits>
+ #include <wx/weakref.h>
+ #include <wx/window.h>
+

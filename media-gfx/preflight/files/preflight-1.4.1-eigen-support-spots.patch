@@ -1,0 +1,29 @@
+--- a/src/luminary/analysis/support_spots/SupportSpotsGenerator.cpp
++++ b/src/luminary/analysis/support_spots/SupportSpotsGenerator.cpp
+@@ -623,7 +623,8 @@
+ 
+     const Linef axis_at_0_0 = {{0, 0}, axis_direction.cast<double>()};
+ 
+-    const double distance = distance_to_infinite_squared(axis_at_0_0, centroid.cast<double>());
++    const decltype(line_alg::get_a(axis_at_0_0)) centroid_point = centroid.cast<double>();
++    const double distance = distance_to_infinite_squared(axis_at_0_0, centroid_point);
+     return moment_at_0_0 - area * distance;
+ }
+ 
+@@ -741,10 +742,12 @@
+     }
+ 
+     Vec2f centroid = integrals.x_i / integrals.area;
+-    float extreme_fiber_dist =
+-        line_alg::distance_to(Linef(centroid.head<2>().cast<double>(),
+-                                    (centroid.head<2>() + Vec2f(line_dir.y(), -line_dir.x())).cast<double>()),
+-                              extreme_point.head<2>().cast<double>());
++    const Linef distance_line(
++        centroid.head<2>().cast<double>(),
++        (centroid.head<2>() + Vec2f(line_dir.y(), -line_dir.x())).cast<double>());
++    const decltype(line_alg::get_a(distance_line)) query_point = extreme_point.head<2>().cast<double>();
++    const float extreme_fiber_dist =
++        line_alg::distance_to(distance_line, query_point);
+ 
+     float elastic_section_modulus = second_moment_of_area / extreme_fiber_dist;
+ 

@@ -1,0 +1,15 @@
+--- a/src/DSKY/GUI/BackgroundSlicingProcess.cpp
++++ b/src/DSKY/GUI/BackgroundSlicingProcess.cpp
+@@ -1028,7 +1028,11 @@
+ }
+
+ double BackgroundSlicingProcess::preprocessing_timeout_seconds() const
+ {
++#ifdef PREFLIGHT_PYTHON_PREPROCESSOR
+     return m_fff_print != nullptr ? m_fff_print->preprocessing_timeout_seconds() : 0.0;
++#else
++    return 0.0;
++#endif
+ }
+
+ // Write the final G-code to target location (possibly a SD card).

@@ -1,0 +1,10 @@
+--- a/src/DSKY/Utils/Serial.cpp
++++ b/src/DSKY/Utils/Serial.cpp
+@@ -48,7 +48,7 @@
+ #ifndef _WIN32
+ #include <sys/ioctl.h>
+ #include <sys/time.h>
+-#include <sys/unistd.h>
++#include <unistd.h>
+ #include <sys/select.h>
+ #endif

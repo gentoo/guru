@@ -1,0 +1,33 @@
+--- a/src/DSKY/GUI/Plater.cpp
++++ b/src/DSKY/GUI/Plater.cpp
+@@ -8470,6 +8470,7 @@
+ // Runs one Export to Script call on the GUI job worker, so a slow or hung export script never blocks the
+ // UI: the job's cancel button interrupts the script and the preprocessing time limit applies. The job
+ // owns a copy of the G-code text, so a re-slice started meanwhile cannot pull the buffer from under it.
++#ifdef PREFLIGHT_PYTHON_PREPROCESSOR
+ class ExportScriptJob : public Job
+ {
+ public:
+@@ -8519,8 +8520,14 @@
+     double m_timeout_s;
+ };
+ 
++#endif
++
+ void Plater::export_to_script()
+ {
++#ifndef PREFLIGHT_PYTHON_PREPROCESSOR
++    show_error(this, _L("Export scripts are unavailable because Python preprocessor support is disabled in this build."));
++    return;
++#else
+     if (p->model.objects.empty())
+         return;
+ 
+@@ -8574,6 +8581,7 @@
+     replace_job(get_ui_job_worker(),
+                 std::make_unique<ExportScriptJob>(script_path, std::move(gcode_text), output_filename,
+                                                   p->background_process.preprocessing_timeout_seconds()));
++#endif
+ }
+ 
+ void Plater::send_gcode()
