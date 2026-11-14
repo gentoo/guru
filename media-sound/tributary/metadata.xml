@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gilles.dartiguelongue@esiee.org</email>
+		<name>Gilles Dartiguelongue</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">jm2/tributary</remote-id>
+	</upstream>
+</pkgmetadata>
