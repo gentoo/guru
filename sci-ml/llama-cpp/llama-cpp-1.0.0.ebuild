@@ -4,7 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{13..15} )
-ROCM_VERSION=7.2  # controls AMDGPU_TARGETS
+ROCM_VERSION=10.0  # controls AMDGPU_TARGETS
 ROCM_MIN_VERSION=6.1  # src/ggml-hip/CMakeList.txt
 
 inherit cmake cuda flag-o-matic python-any-r1 rocm toolchain-funcs
