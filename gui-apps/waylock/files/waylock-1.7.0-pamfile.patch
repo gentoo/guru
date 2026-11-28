@@ -1,0 +1,13 @@
+diff --git a/build.zig b/build.zig
+index 4144c11..d0f9ef2 100644
+--- a/build.zig
++++ b/build.zig
+@@ -36,8 +36,6 @@ pub fn build(b: *Build) !void {
+         b.getInstallStep().dependOn(&b.addInstallFile(stdout, "share/man/man1/waylock.1").step);
+     }
+ 
+-    b.installLibFile("pam.d/waylock", "pam.d/waylock");
+-
+     const full_version = blk: {
+         if (mem.endsWith(u8, version, "-dev")) {
+             var ret: u8 = undefined;

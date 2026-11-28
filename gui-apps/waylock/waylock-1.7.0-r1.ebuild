@@ -12,7 +12,7 @@ declare -g -r -A ZBS_DEPENDENCIES=(
 )
 
 ZIG_SLOT="0.17"
-inherit zig
+inherit pam zig
 
 SRC_URI="
 	https://codeberg.org/ifreund/waylock/releases/download/v${PV}/${P}.tar.gz
@@ -35,6 +35,9 @@ DEPEND="
 	x11-libs/libxkbcommon[wayland]
 "
 RDEPEND="${DEPEND}"
+PATCHES=(
+	"${FILESDIR}/waylock-1.7.0-pamfile.patch"
+)
 
 src_configure() {
 	local my_zbs_args=(
@@ -49,4 +52,6 @@ src_install() {
 	doman "${FILESDIR}/${PN}.1"
 
 	zig_src_install
+
+	dopamd "${S}/pam.d/${PN}"
 }
