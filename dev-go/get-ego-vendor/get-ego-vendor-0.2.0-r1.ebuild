@@ -1,7 +1,7 @@
-# Copyright 2019-2020 Gentoo Authors
+# Copyright 2019-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=9
 inherit go-module
 
 DESCRIPTION="Utility to generate EGO_SUM data for ebuilds"
@@ -13,10 +13,14 @@ SLOT="0"
 KEYWORDS="~amd64 ~ppc64"
 
 src_compile() {
-	go build ||  die
+	ego build -v ./...
+}
+
+src_test() {
+	ego test -v ./...
 }
 
 src_install() {
-dobin get-ego-vendor
-dodoc README.md
+	dobin get-ego-vendor
+	dodoc README.md
 }
