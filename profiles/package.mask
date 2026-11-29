@@ -77,7 +77,6 @@ app-crypt/certbot-dns-desec
 # Live ebuild only. Unmaintained
 # Removal after 2026-11-23
 net-misc/commons-downloader
-net-vpn/gp-saml-gui
 
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
