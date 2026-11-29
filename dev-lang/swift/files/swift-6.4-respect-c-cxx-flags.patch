@@ -1,0 +1,201 @@
+diff -Naur a/swift/cmake/modules/AddPureSwift.cmake b/swift/cmake/modules/AddPureSwift.cmake
+--- a/swift/cmake/modules/AddPureSwift.cmake	2026-11-27 20:34:25.681887133 +0100
++++ b/swift/cmake/modules/AddPureSwift.cmake	2026-11-27 20:42:04.557259204 +0100
+@@ -110,6 +110,11 @@
+       "-cxx-interoperability-mode=default"
+     )
+   endif()
++
++  separate_arguments(cxxflags NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
++  foreach(flag IN LISTS cxxflags)
++    target_compile_options(${name} PRIVATE "SHELL: -Xcc ${flag}")
++  endforeach()
+ endfunction()
+ 
+ function(_set_pure_swift_link_flags name relpath_to_lib_dir)
+diff -Naur a/swift/stdlib/cmake/modules/SwiftSource.cmake b/swift/stdlib/cmake/modules/SwiftSource.cmake
+--- a/swift/stdlib/cmake/modules/SwiftSource.cmake	2026-11-27 20:34:25.710485550 +0100
++++ b/swift/stdlib/cmake/modules/SwiftSource.cmake	2026-11-27 20:42:04.557687685 +0100
+@@ -142,6 +142,12 @@
+       endif()
+     endif()
+     list(APPEND swift_compile_flags "-color-diagnostics")
++
++    separate_arguments(cxxflags NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
++    foreach(flag IN LISTS cxxflags)
++      list(APPEND swift_compile_flags "-Xcc" "${flag}")
++    endforeach()
++
+     _compile_swift_files(
+         dependency_target
+         module_dependency_target
+diff -Naur a/swift/SwiftCompilerSources/CMakeLists.txt b/swift/SwiftCompilerSources/CMakeLists.txt
+--- a/swift/SwiftCompilerSources/CMakeLists.txt	2026-11-27 20:34:25.678742862 +0100
++++ b/swift/SwiftCompilerSources/CMakeLists.txt	2026-11-27 20:42:04.556951223 +0100
+@@ -228,6 +228,11 @@
+     list(APPEND sdk_option "-I" "${swift_exec_bin_dir}/../lib" "-I" "${sdk_path}/usr/lib")
+   endif()
+ 
++  separate_arguments(cxxflags NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
++  foreach(flag IN LISTS cxxflags)
++    list(APPEND swift_compile_options "-Xcc" "${flag}")
++  endforeach()
++
+   set(all_obj_files)
+   set(all_module_targets)
+   set(all_module_files)
+diff -Naur a/swift/utils/build-script-impl b/swift/utils/build-script-impl
+--- a/swift/utils/build-script-impl	2026-11-27 20:34:25.815354232 +0100
++++ b/swift/utils/build-script-impl	2026-11-27 20:42:04.555056785 +0100
+@@ -1744,10 +1744,10 @@
+ 
+                 cmake_options=(
+                     "${cmake_options[@]}"
+-                    -DCMAKE_C_FLAGS="$(swift_c_flags ${host})"
+-                    -DCMAKE_CXX_FLAGS="$(swift_c_flags ${host})"
+-                    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-O2 -DNDEBUG"
+-                    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -DNDEBUG"
++                    -DCMAKE_C_FLAGS="${CFLAGS} $(swift_c_flags ${host})"
++                    -DCMAKE_CXX_FLAGS="${CXXFLAGS} $(swift_c_flags ${host})"
++                    -DCMAKE_C_FLAGS_RELWITHDEBINFO="${CFLAGS} -O2 -DNDEBUG"
++                    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="${CXXFLAGS} -O2 -DNDEBUG"
+                     -DCMAKE_BUILD_TYPE:STRING="${SWIFT_BUILD_TYPE}"
+                     -DLLVM_ENABLE_ASSERTIONS:BOOL=$(true_false "${SWIFT_ENABLE_ASSERTIONS}")
+                     -DSWIFT_ANALYZE_CODE_COVERAGE:STRING=$(toupper "${SWIFT_ANALYZE_CODE_COVERAGE}")
+@@ -2174,8 +2174,8 @@
+                 cmake_options=(
+                     "${cmake_options[@]}"
+                     -C${LLDB_SOURCE_DIR}/cmake/caches/${cmake_cache}
+-                    -DCMAKE_C_FLAGS="$(llvm_c_flags ${host})"
+-                    -DCMAKE_CXX_FLAGS="$(llvm_c_flags ${host})"
++                    -DCMAKE_C_FLAGS="${CFLAGS} $(llvm_c_flags ${host})"
++                    -DCMAKE_CXX_FLAGS="${CXXFLAGS} $(llvm_c_flags ${host})"
+                     -DCMAKE_BUILD_TYPE:STRING="${LLDB_BUILD_TYPE}"
+                     -DLLDB_SWIFTC:PATH=${SWIFTC_BIN}
+                     -DLLDB_SWIFT_LIBS:PATH="$(build_directory ${LOCAL_HOST} swift)/lib/swift"
+diff -Naur a/swift/utils/swift_build_support/swift_build_support/products/llvm.py b/swift/utils/swift_build_support/swift_build_support/products/llvm.py
+--- a/swift/utils/swift_build_support/swift_build_support/products/llvm.py	2026-11-27 20:34:25.819649731 +0100
++++ b/swift/utils/swift_build_support/swift_build_support/products/llvm.py	2026-11-27 20:42:04.556158289 +0100
+@@ -282,10 +282,10 @@
+         # llvm/tools, e.g. to build LLDB.
+ 
+         llvm_c_flags = ' '.join(self.llvm_c_flags(platform, arch))
+-        llvm_cmake_options.define('CMAKE_C_FLAGS', llvm_c_flags)
+-        llvm_cmake_options.define('CMAKE_CXX_FLAGS', llvm_c_flags)
+-        llvm_cmake_options.define('CMAKE_C_FLAGS_RELWITHDEBINFO', '-O2 -DNDEBUG')
+-        llvm_cmake_options.define('CMAKE_CXX_FLAGS_RELWITHDEBINFO', '-O2 -DNDEBUG')
++        llvm_cmake_options.define('CMAKE_C_FLAGS', ' '.join([os.environ.get('CFLAGS', ''), llvm_c_flags]))
++        llvm_cmake_options.define('CMAKE_CXX_FLAGS', ' '.join([os.environ.get('CXXFLAGS', ''), llvm_c_flags]))
++        llvm_cmake_options.define('CMAKE_C_FLAGS_RELWITHDEBINFO', ' '.join([os.environ.get('CFLAGS', ''), '-O2 -DNDEBUG']))
++        llvm_cmake_options.define('CMAKE_CXX_FLAGS_RELWITHDEBINFO', ' '.join([os.environ.get('CXXFLAGS', ''), '-O2 -DNDEBUG']))
+         llvm_cmake_options.define('CMAKE_BUILD_TYPE:STRING',
+                                   self.args.llvm_build_variant)
+         llvm_cmake_options.define('LLVM_TOOL_SWIFT_BUILD:BOOL', 'FALSE')
+diff -Naur a/swift/utils/swift_build_support/swift_build_support/products/product.py b/swift/utils/swift_build_support/swift_build_support/products/product.py
+--- a/swift/utils/swift_build_support/swift_build_support/products/product.py	2026-11-27 20:34:25.819671605 +0100
++++ b/swift/utils/swift_build_support/swift_build_support/products/product.py	2026-11-27 20:42:04.556605556 +0100
+@@ -472,8 +472,8 @@
+ 
+         (platform, arch) = host_target.split('-')
+         common_c_flags = ' '.join(self.common_cross_c_flags(platform, arch))
+-        self.cmake_options.define('CMAKE_C_FLAGS', common_c_flags)
+-        self.cmake_options.define('CMAKE_CXX_FLAGS', common_c_flags)
++        self.cmake_options.define('CMAKE_C_FLAGS', ' '.join([os.environ.get('CFLAGS', ''), common_c_flags]))
++        self.cmake_options.define('CMAKE_CXX_FLAGS', ' '.join([os.environ.get('CXXFLAGS', ''), common_c_flags]))
+ 
+         toolchain_file = None
+         if self.is_darwin_host(host_target):
+diff -Naur a/swift-driver/Utilities/build-script-helper.py b/swift-driver/Utilities/build-script-helper.py
+--- a/swift-driver/Utilities/build-script-helper.py	2026-11-27 20:45:21.750950301 +0100
++++ b/swift-driver/Utilities/build-script-helper.py	2026-11-27 20:48:37.820470456 +0100
+@@ -18,6 +18,7 @@
+ import json
+ import os
+ import platform
++import shlex
+ import shutil
+ import subprocess
+ import sys
+@@ -194,6 +195,10 @@
+     if args.action == "install":
+         swiftpm_args += ["-Xswiftc", "-no-toolchain-stdlib-rpath"]
+ 
++    cxxflags = shlex.split(os.getenv('CXXFLAGS', ''))
++    for flag in cxxflags:
++      swiftpm_args.extend(['-Xcc', flag])
++
+     return swiftpm_args
+ 
+ 
+@@ -758,9 +763,7 @@
+         ["touch", os.path.join(llbuild_api_dir, "codemodel-v2")]
+     )
+     flags = [
+-        "-DCMAKE_C_COMPILER:=clang",
+-        "-DCMAKE_CXX_COMPILER:=clang++",
+-        "-DCMAKE_CXX_FLAGS=-target %s" % target,
++        "-DCMAKE_CXX_FLAGS=%s -target %s" % (os.getenv("CXXFLAGS", ""), target),
+         "-DLLBUILD_SUPPORT_BINDINGS:=Swift",
+     ]
+     llbuild_cmake_flags = base_cmake_flags + flags
+@@ -881,6 +884,9 @@
+         "Ninja",
+         "-DCMAKE_MAKE_PROGRAM=%s" % args.ninja_bin,
+         "-DCMAKE_BUILD_TYPE:=Release",
++        "-DCMAKE_C_COMPILER:=clang",
++        "-DCMAKE_CXX_COMPILER:=clang++",
++        "-DCMAKE_CXX_FLAGS=" + os.getenv("CXXFLAGS", ""),
+         "-DCMAKE_Swift_FLAGS=" + " ".join(swift_flags),
+         "-DCMAKE_Swift_COMPILER:=%s" % (swiftc_exec),
+     ]
+diff -Naur a/swiftpm/Sources/Build/BuildDescription/ClangModuleBuildDescription.swift b/swiftpm/Sources/Build/BuildDescription/ClangModuleBuildDescription.swift
+--- a/swiftpm/Sources/Build/BuildDescription/ClangModuleBuildDescription.swift	2026-11-27 20:45:28.927863078 +0100
++++ b/swiftpm/Sources/Build/BuildDescription/ClangModuleBuildDescription.swift	2026-11-27 20:50:09.973318700 +0100
+@@ -20,6 +20,7 @@
+ import struct SPMBuildCore.BuildToolPluginInvocationResult
+ import struct SPMBuildCore.CommandPluginResult
+ import enum SPMBuildCore.WarningControlFlags
++import enum TSCBasic.ProcessEnv
+ 
+ @available(*, deprecated, renamed: "ClangModuleBuildDescription")
+ public typealias ClangTargetBuildDescription = ClangModuleBuildDescription
+@@ -366,6 +367,9 @@
+             args += self.buildParameters.toolchain.extraFlags.cxxCompilerFlags.rawFlags
+             // User arguments (from -Xcxx) should follow generated arguments to allow user overrides
+             args += self.buildParameters.flags.cxxCompilerFlags.rawFlags
++            if let cxxflags = ProcessEnv.vars["CXXFLAGS"] {
++                args += cxxflags.split(separator: " ").map(String.init)
++            }
+         }
+ 
+         // Enable the correct lto mode if requested.
+diff -Naur a/swiftpm/Utilities/bootstrap b/swiftpm/Utilities/bootstrap
+--- a/swiftpm/Utilities/bootstrap	2026-11-27 20:45:28.936199390 +0100
++++ b/swiftpm/Utilities/bootstrap	2026-11-27 20:58:15.209724576 +0100
+@@ -22,6 +22,7 @@
+ import pathlib
+ import platform
+ import re
++import shlex
+ import shutil
+ import subprocess
+ import sys
+@@ -572,6 +573,7 @@
+ 
+         cmd = [
+             "env"] + cmake_env + ["MACOSX_DEPLOYMENT_TARGET=%s" % (g_macos_deployment_target),
++            "CXXFLAGS=%s" % os.getenv("CXXFLAGS", ""),
+             args.cmake_path, "-G", "Ninja",
+             "-DCMAKE_MAKE_PROGRAM=%s" % args.ninja_path,
+             "-DCMAKE_BUILD_TYPE:=Debug",
+@@ -958,6 +960,10 @@
+     # Enforce explicit target dependencies
+     # build_flags.extend(["--explicit-target-dependency-import-check", "error"])
+ 
++    cxxflags = shlex.split(os.getenv('CXXFLAGS', ''))
++    for flag in cxxflags:
++        build_flags.extend(['-Xcc', flag])
++
+     return build_flags
+ 
+ if __name__ == '__main__':

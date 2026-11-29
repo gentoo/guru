@@ -1,0 +1,47 @@
+In its current state, swift-certificates imports the _SwiftCrypto module which
+isn't built anymore by swift-crypto >=4.0.0's CMake build. Instead of using the
+old versions, restore the build of _SwiftCrypto (which is now a stub export
+module).
+
+diff --git a/swift-crypto/Sources/CMakeLists.txt b/swift-crypto/Sources/CMakeLists.txt
+index 3803cfe..a9ce602 100644
+--- a/swift-crypto/Sources/CMakeLists.txt
++++ b/swift-crypto/Sources/CMakeLists.txt
+@@ -18,3 +18,4 @@ add_subdirectory(CXKCPShims)
+ add_subdirectory(CryptoBoringWrapper)
+ add_subdirectory(Crypto)
+ add_subdirectory(CryptoExtras)
++add_subdirectory(_CryptoExtras)
+diff --git a/swift-crypto/Sources/_CryptoExtras/CMakeLists.txt b/swift-crypto/Sources/_CryptoExtras/CMakeLists.txt
+new file mode 100644
+index 0000000..7b09a4f
+--- /dev/null
++++ b/Sources/_CryptoExtras/CMakeLists.txt
+@@ -0,0 +1,27 @@
++##===----------------------------------------------------------------------===##
++##
++## This source file is part of the SwiftCrypto open source project
++##
++## Copyright (c) 2023 Apple Inc. and the SwiftCrypto project authors
++## Licensed under Apache License v2.0
++##
++## See LICENSE.txt for license information
++## See CONTRIBUTORS.txt for the list of SwiftCrypto project authors
++##
++## SPDX-License-Identifier: Apache-2.0
++##
++##===----------------------------------------------------------------------===##
++
++add_library(_CryptoExtras
++  "Exports.swift"
++)
++
++target_link_libraries(_CryptoExtras PUBLIC
++  CryptoExtras)
++
++target_compile_options(_CryptoExtras PRIVATE ${SWIFT_CRYPTO_COMPILE_OPTIONS})
++
++set_target_properties(_CryptoExtras PROPERTIES
++  INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_Swift_MODULE_DIRECTORY})
++
++set_property(GLOBAL APPEND PROPERTY SWIFT_CRYPTO_EXPORTS _CryptoExtras)

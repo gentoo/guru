@@ -1,0 +1,12 @@
+diff -Naur a/swift-foundation/Sources/FoundationEssentials/CMakeLists.txt b/swift-foundation/Sources/FoundationEssentials/CMakeLists.txt
+--- a/swift-foundation/Sources/FoundationEssentials/CMakeLists.txt	2026-11-28 20:55:24.540021918 +0100
++++ b/swift-foundation/Sources/FoundationEssentials/CMakeLists.txt	2026-11-28 20:56:29.741231517 +0100
+@@ -95,7 +95,7 @@
+     "SHELL:$<$<COMPILE_LANGUAGE:Swift>:-Xfrontend -enable-experimental-feature -Xfrontend AccessLevelOnImport>"
+     "SHELL:$<$<COMPILE_LANGUAGE:Swift>:-Xfrontend -enable-experimental-feature -Xfrontend StrictConcurrency>"
+     "SHELL:$<$<COMPILE_LANGUAGE:Swift>:-Xfrontend -enable-upcoming-feature -Xfrontend InferSendableFromCaptures>"
+-    "SHELL:$<$<COMPILE_LANGUAGE:Swift>:-Xfrontend -enable-upcoming-feature -Xfrontend MemberImportVisibility>")
++    "SHELL:$<$<COMPILE_LANGUAGE:Swift>:-Xfrontend -enable-upcoming-feature -Xfrontend MemberImportVisibility:migrate>")
+ target_compile_options(FoundationEssentials PRIVATE ${_SwiftFoundation_availability_macros})
+ target_compile_options(FoundationEssentials PRIVATE ${_SwiftFoundation_wasi_libc_flags})
+ target_compile_options(FoundationEssentials PRIVATE -package-name "SwiftFoundation")

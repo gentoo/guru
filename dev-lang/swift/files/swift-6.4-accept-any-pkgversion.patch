@@ -1,0 +1,29 @@
+Let swift-build detect Gentoo's binutils correctly.
+
+https://github.com/swiftlang/swift-build/pull/2020
+
+diff --git a/swift-build/Sources/SWBCore/SpecImplementations/Tools/LinkerTools.swift b/swift-build/Sources/SWBCore/SpecImplementations/Tools/LinkerTools.swift
+index 1df32f7cea..32e83de4a3 100644
+--- a/swift-build/Sources/SWBCore/SpecImplementations/Tools/LinkerTools.swift
++++ b/swift-build/Sources/SWBCore/SpecImplementations/Tools/LinkerTools.swift
+@@ -1982,7 +1982,7 @@
+             return try await producer.discoveredCommandLineToolSpecInfo(delegate, nil, commandLine, { executionResult in
+                 let gnuLD = [
+                     #/GNU ld version (?<version>[\d.]+)-.*/#,
+-                    #/GNU ld \(GNU Binutils.*\) (?<version>[\d.]+)/#,
++                    #/GNU ld \(.*\) (?<version>[\d.]+)/#,
+                 ]
+                 if let match = try gnuLD.compactMap({ try $0.firstMatch(in: String(decoding: executionResult.stdout, as: UTF8.self)) }).first {
+                     return DiscoveredLdLinkerToolSpecInfo(linker: .gnuld, toolPath: toolPath, toolVersion: try Version(String(match.output.version)), architectures: Set())
+@@ -1990,8 +1990,9 @@
+ 
+                 let goLD = [
+                     #/GNU gold version (?<version>[\d.]+)-.*/#,
+-                    #/GNU gold \(GNU Binutils.*\) (?<version>[\d.]+)/#, // Ubuntu "GNU gold (GNU Binutils for Ubuntu 2.38) 1.16", Debian "GNU gold (GNU Binutils for Debian 2.40) 1.16"
+-                    #/GNU gold \(version .*\) (?<version>[\d.]+)/#,     // Fedora "GNU gold (version 2.40-14.fc39) 1.16", RHEL "GNU gold (version 2.35.2-54.el9) 1.16", Amazon "GNU gold (version 2.29.1-31.amzn2.0.1) 1.14"
++                    // Ubuntu "GNU gold (GNU Binutils for Ubuntu 2.38) 1.16", Debian "GNU gold (GNU Binutils for Debian 2.40) 1.16"
++                    // Fedora "GNU gold (version 2.40-14.fc39) 1.16", RHEL "GNU gold (version 2.35.2-54.el9) 1.16", Amazon "GNU gold (version 2.29.1-31.amzn2.0.1) 1.14"
++                    #/GNU gold \(.*\) (?<version>[\d.]+)/#,
+                 ]
+ 
+                 if let match = try goLD.compactMap({ try $0.firstMatch(in: String(decoding: executionResult.stdout, as: UTF8.self)) }).first {
