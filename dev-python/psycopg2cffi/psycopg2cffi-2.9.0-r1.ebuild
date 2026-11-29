@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_12 )
 DISTUTILS_USE_PEP517=setuptools
 inherit databases distutils-r1 edo
 
-DESCRIPTION="Implementation of the psycopg2 module using cffi. Compatible with Psycopg 2.5."
+DESCRIPTION="Implementation of the psycopg2 module using cffi. Compatible with Psycopg 2.5"
 HOMEPAGE="
 	https://pypi.org/project/psycopg2cffi/
 	https://github.com/chtd/psycopg2cffi

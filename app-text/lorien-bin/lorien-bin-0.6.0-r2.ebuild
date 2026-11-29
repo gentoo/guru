@@ -5,7 +5,7 @@ EAPI=8
 
 inherit desktop xdg
 
-DESCRIPTION="Infinite canvas drawing/whiteboarding. Made with Godot."
+DESCRIPTION="Infinite canvas drawing/whiteboarding. Made with Godot"
 HOMEPAGE="https://github.com/mbrlabs/Lorien"
 SRC_URI="https://github.com/mbrlabs/Lorien/releases/download/v${PV}/Lorien_v${PV}_Linux.tar.xz -> ${P}.tar.xz"
 

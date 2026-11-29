@@ -5,7 +5,7 @@ EAPI=8
 
 inherit go-module
 
-DESCRIPTION="An alternative frontend for Imgur. Originally based on rimgu."
+DESCRIPTION="An alternative frontend for Imgur. Originally based on rimgu"
 HOMEPAGE="https://codeberg.org/rimgo/rimgo"
 SRC_URI="https://codeberg.org/${PN}/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 

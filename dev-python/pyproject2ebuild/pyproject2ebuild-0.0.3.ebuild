@@ -8,7 +8,7 @@ DISTUTILS_USE_PEP517=setuptools
 
 inherit distutils-r1 pypi
 
-DESCRIPTION="Convert pyproject.toml to Gentoo ebuilds automatically."
+DESCRIPTION="Convert pyproject.toml to Gentoo ebuilds automatically"
 HOMEPAGE="https://gitlab.com/oz123/pyproject2ebuild"
 
 LICENSE="GPL-3+"

@@ -10,7 +10,7 @@ PYPI_NONORMALIZE=1
 inherit distutils-r1 pypi
 
 MY_PV=${PV/_/}
-DESCRIPTION="Free Google Translate API for Python. Translates totally free of charge."
+DESCRIPTION="Free Google Translate API for Python. Translates totally free of charge"
 HOMEPAGE="https://pypi.org/project/googletrans/ https://github.com/ssut/py-googletrans"
 
 S="${WORKDIR}/${PN}-${MY_PV}"
