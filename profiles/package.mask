@@ -78,7 +78,6 @@ app-crypt/certbot-dns-desec
 # Removal after 2026-11-23
 net-misc/commons-downloader
 net-vpn/gp-saml-gui
-x11-themes/hackerer
 
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
