@@ -9,7 +9,7 @@ MY_PV="$(ver_rs 1- _)"
 MY_P="${PN}_${MY_PV}"
 
 DESCRIPTION="A cyberpunk point-and-click adventure game"
-HOMEPAGE="https://www.wadjeteyegames.com/games/primordia/"
+HOMEPAGE="https://wadjeteyegames.com/games/primordia/"
 SRC_URI="${MY_P}.sh"
 S="${WORKDIR}/data/noarch/game"
 
