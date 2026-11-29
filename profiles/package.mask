@@ -80,7 +80,6 @@ net-misc/commons-downloader
 net-vpn/gp-saml-gui
 x11-themes/hackerer
 x11-themes/juno
-x11-themes/midnight
 
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
