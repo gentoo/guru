@@ -1,0 +1,46 @@
+From: https://github.com/llvm/llvm-project/pull/78088
+From: huqizhi <huqizhi@feysh.com>
+Date: Sun, 14 Jan 2024 15:07:26 +0800
+Subject: [PATCH] [Clang][Sema] fix crash of attribute transform
+
+--- a/llvm-project/clang/include/clang/AST/TypeLoc.h
++++ b/llvm-project/clang/include/clang/AST/TypeLoc.h
+@@ -878,6 +878,10 @@ public:
+     return getInnerTypeLoc();
+   }
+ 
++  TypeLoc getEquivalentTypeLoc() const {
++    return TypeLoc(getTypePtr()->getEquivalentType(), getNonLocalData());
++  }
++
+   /// The type attribute.
+   const Attr *getAttr() const {
+     return getLocalData()->TypeAttr;
+--- a/llvm-project/clang/lib/Sema/TreeTransform.h
++++ b/llvm-project/clang/lib/Sema/TreeTransform.h
+@@ -5970,7 +5970,9 @@ QualType TreeTransform<Derived>::TransformFunctionProtoType(
+       //   "pointer to cv-qualifier-seq X" between the optional cv-qualifer-seq
+       //   and the end of the function-definition, member-declarator, or
+       //   declarator.
+-      Sema::CXXThisScopeRAII ThisScope(SemaRef, ThisContext, ThisTypeQuals);
++      auto *RD = dyn_cast<CXXRecordDecl>(SemaRef.getCurLexicalContext());
++      Sema::CXXThisScopeRAII ThisScope(
++          SemaRef, !ThisContext && RD ? RD : ThisContext, ThisTypeQuals);
+ 
+       ResultType = getDerived().TransformType(TLB, TL.getReturnLoc());
+       if (ResultType.isNull())
+@@ -6898,10 +6900,10 @@ QualType TreeTransform<Derived>::TransformAttributedType(
+   // FIXME: dependent operand expressions?
+   if (getDerived().AlwaysRebuild() ||
+       modifiedType != oldType->getModifiedType()) {
+-    // TODO: this is really lame; we should really be rebuilding the
+-    // equivalent type from first principles.
+-    QualType equivalentType
+-      = getDerived().TransformType(oldType->getEquivalentType());
++    TypeLocBuilder AuxiliaryTLB;
++    AuxiliaryTLB.reserve(TL.getFullDataSize());
++    QualType equivalentType =
++      getDerived().TransformType(AuxiliaryTLB, TL.getEquivalentTypeLoc());
+     if (equivalentType.isNull())
+       return QualType();
+ 
