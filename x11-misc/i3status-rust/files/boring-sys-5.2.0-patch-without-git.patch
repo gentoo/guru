@@ -1,0 +1,52 @@
+Apply patches to src_path with the Rust-equivalent of
+patch -p1 <${cmd_path} instead of git-apply.
+
+From: Lucio Sauer <watermanpaint@posteo.net>
+--- a/build/main.rs
++++ b/build/main.rs
+@@ -5,7 +5,7 @@
+ use std::io::Write;
+ use std::path::{Path, PathBuf};
+ use std::process::ExitCode;
+-use std::process::{Command, Output};
++use std::process::{Command, Output, Stdio};
+ use std::sync::OnceLock;
+ 
+ use crate::config::Config;
+@@ -491,14 +491,9 @@
+ 
+     let mut lock_file = LockFile::open(&config.out_dir.join(".patch_lock"))?;
+     let src_path = get_boringssl_source_path(config);
+-    let has_git = src_path.join(".git").exists();
+ 
+     lock_file.lock()?;
+ 
+-    // NOTE: init git in the copied files, so we can apply patches
+-    if !has_git {
+-        run_command(Command::new("git").arg("init").current_dir(src_path))?;
+-    }
+ 
+     if config.features.allow_crl_extensions_bad_version {
+         println!(
+@@ -541,7 +536,9 @@
+     #[cfg(windows)]
+     let cmd_path = config.manifest_dir.join("patches").join(patch_name);
+ 
+-    let mut args = vec!["apply", "-v", "--whitespace=fix"];
++    let patch_file = fs::File::open(cmd_path)?;
++    
++    let mut args = vec!["-p1"];
+ 
+     // non-bazel versions of BoringSSL have no src/ dir
+     if config.is_bazel {
+@@ -549,8 +546,8 @@
+     }
+ 
+     run_command(
+-        Command::new("git")
++        Command::new("patch")
+             .args(&args)
+-            .arg(cmd_path)
++            .stdin(Stdio::from(patch_file))
+             .current_dir(src_path),
+     )?;

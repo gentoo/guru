@@ -16,5 +16,6 @@
     <flag name="pipewire">
       Enable support for media detection via <pkg>media-video/pipewire</pkg> in the privacy block
     </flag>
+    <flag name="speedtest">Enable support for the speedtest block</flag>
   </use>
 </pkgmetadata>
