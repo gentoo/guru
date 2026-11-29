@@ -5,6 +5,9 @@
 		<email>gentoo-bugzilla@vimja.email</email>
 		<name>Niklaus 'vimja' Hofer</name>
 	</maintainer>
+	<use>
+		<flag name="sentry">Enable support for sentry telemetry</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">matrix-construct/tuwunel</remote-id>
 	</upstream>
