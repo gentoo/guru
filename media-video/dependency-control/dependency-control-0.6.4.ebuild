@@ -24,8 +24,6 @@ LICENSE="ISC MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-
-
 src_install() {
 	local prefix="/usr/share/aegisub/automation"
 	local extra="${WORKDIR}/gentoo-ffi-experiments-1"

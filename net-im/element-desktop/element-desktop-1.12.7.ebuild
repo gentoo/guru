@@ -108,7 +108,6 @@ src_test() {
 	#virtx dbus-launch npx playwright test --ignore-snapshots --reporter html
 }
 
-
 src_install() {
 	unpack dist/${PN}_${PV}_amd64.deb
 	tar -xvf data.tar.xz || die

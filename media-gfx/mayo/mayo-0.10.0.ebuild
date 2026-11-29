@@ -23,7 +23,6 @@ RDEPEND="
 
 DEPEND="${RDEPEND}"
 
-
 src_install() {
 	dobin mayo
 	dobin mayo-conv
