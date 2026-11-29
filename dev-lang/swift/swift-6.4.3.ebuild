@@ -5,7 +5,7 @@ EAPI=8
 
 LLVM_COMPAT=( {17..22} )
 PYTHON_COMPAT=( python3_{13..14} )
-inherit flag-o-matic llvm-r2 multiprocessing python-single-r1
+inherit edo flag-o-matic llvm-r2 multiprocessing python-single-r1
 
 DESCRIPTION="A high-level, general-purpose, multi-paradigm, compiled programming language"
 HOMEPAGE="https://www.swift.org"
@@ -328,13 +328,12 @@ src_compile() {
 
 	local original_path="${PATH}"
 	export PATH="/usr/lib64/${swift_version}/usr/bin:${original_path}"
-	"${S}/swift/utils/build-script" \
+	edo "${S}/swift/utils/build-script" \
 		--preset-file="${S}/swift/utils/build-presets.ini" \
 		--preset-file="${SWIFT_BUILD_PRESETS_INI_PATH}" \
 		--preset="${SWIFT_BUILD_PRESET}" \
 		install_destdir="${S}/${P}" \
-		installable_package="" \
-		|| die
+		installable_package=""
 
 	export PATH="${original_path}"
 }
