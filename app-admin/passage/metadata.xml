@@ -2,8 +2,8 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>hoelbezier@riseup.net</email>
-		<name>Hoël Bézier</name>
+		<email>imoen@labriquerouge.fr</email>
+		<name>Imoen</name>
 	</maintainer>
 	<upstream>
 		<bugs-to>https://github.com/FiloSottile/passage/issues</bugs-to>
