@@ -5,7 +5,7 @@ EAPI=8
 
 LLVM_COMPAT=( {17..21} )
 PYTHON_COMPAT=( python3_{13..14} )
-inherit edo flag-o-matic llvm-r2 multiprocessing python-single-r1
+inherit check-reqs edo flag-o-matic llvm-r2 multiprocessing python-single-r1
 
 DESCRIPTION="A high-level, general-purpose, multi-paradigm, compiled programming language"
 HOMEPAGE="https://www.swift.org"
@@ -108,6 +108,7 @@ BDEPEND="
 "
 
 PKG_PREINST_SWIFT_INTENTIONALLY_SET='true'
+CHECKREQS_DISK_BUILD="17G"
 
 # Adapted from `flag-o-matic.eclass`'s `raw-ldflags`: turns GCC-style flags
 # (`-Wl,-foo`) into Clang-style flags (`-Xlinker -foo`).
@@ -131,6 +132,12 @@ pkg_setup() {
 
 	# Sets up `PATH` to point to the appropriate LLVM toolchain.
 	llvm-r2_pkg_setup
+
+	check-reqs_pkg_setup
+}
+
+pkg_pretend() {
+	check-reqs_pkg_pretend
 }
 
 src_unpack() {
