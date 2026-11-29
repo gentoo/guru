@@ -1,0 +1,36 @@
+Backport of upstream commit 28972ff38240f9c3b18beb567343796fe6dab3b0.
+Bug: https://github.com/tursodatabase/turso/issues/9463
+Upstream: https://github.com/tursodatabase/turso/commit/28972ff38240f9c3b18beb567343796fe6dab3b0
+
+On newer Rust toolchains, DynVec::new_in can resolve to Vec::new_in,
+which expects Global rather than DynAllocator. Explicitly select
+TursoVecInExt::new_in instead.
+
+Only the directory.rs changes apply to the v0.8.4 source tree; the other
+call sites changed by the upstream commit do not exist in this release.
+
+diff --git a/core/index_method/fts/directory.rs b/core/index_method/fts/directory.rs
+--- a/core/index_method/fts/directory.rs
++++ b/core/index_method/fts/directory.rs
+@@ -36,10 +36,8 @@ use tantivy::directory::{
+ use tantivy::HasLen;
+ 
+-#[cfg(not(nightly))]
+-use crate::alloc::TursoVecInExt;
+ use crate::alloc::{
+-    try_arc_slice_from_slice_in, ArcSlice, DynAllocator, DynVec, TursoFromIterator,
++    try_arc_slice_from_slice_in, ArcSlice, DynAllocator, DynVec, TursoFromIterator, TursoVecInExt,
+ };
+ use crate::sync::Arc;
+ 
+ const TANTIVY_META_FILE: &str = "meta.json";
+@@ -342,7 +340,7 @@ impl Directory for BuildDirectory {
+         }
+         let writer: Box<dyn TerminatingWrite + Send + Sync> = Box::new(CaptureWriter {
+             path: path.to_path_buf(),
+-            buffer: DynVec::new_in(self.allocator.clone()),
++            buffer: <DynVec<u8> as TursoVecInExt<u8, DynAllocator>>::new_in(self.allocator.clone()),
+             inner: Arc::clone(&self.inner),
+         });
+         Ok(BufWriter::new(writer))
+
