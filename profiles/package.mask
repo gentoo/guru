@@ -73,11 +73,6 @@ sci-mathematics/pyromaths
 # Removal after 2026-11-23
 app-crypt/certbot-dns-desec
 
-# David Roman <stkw0@disroot.org> (2026-10-23)
-# Live ebuild only. Unmaintained
-# Removal after 2026-11-23
-net-misc/commons-downloader
-
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
 # archived by the owner on May 3, 2026
