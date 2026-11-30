@@ -1,4 +1,4 @@
-# Copyright 2021-2025 Gentoo Authors
+# Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -21,6 +21,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
+	dev-python/bidict[${PYTHON_USEDEP}]
 	dev-python/dbus-fast[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
@@ -37,5 +38,5 @@ EPYTEST_DESELECT=(
 	tests/test_callbacks
 	tests/test_sync_api
 )
-EPYTEST_PLUGINS=( bidict pytest-asyncio )
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
