@@ -301,7 +301,7 @@ src_compile() {
 		--no-assertions \
 		--build-subdir="Ninja-Release" \
 		--install-destdir="${S}/stage1" \
-		"${jobs_flag}" \
+		--jobs=$(get_makeopts_jobs)
 		--extra-cmake-options="${extra_cmake_options}" \
 		--cmark --skip-test-cmark \
 		--foundation --skip-test-foundation \
@@ -325,7 +325,7 @@ src_compile() {
 		--no-assertions \
 		--build-subdir="Ninja-Release" \
 		--install-destdir="${S}/stage2" \
-		"${jobs_flag}" \
+		--jobs=$(get_makeopts_jobs)
 		--extra-cmake-options="${extra_cmake_options}" \
 		--foundation --skip-test-foundation \
 		--indexstore-db --skip-test-indexstore-db \
