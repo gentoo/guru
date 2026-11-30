@@ -60,6 +60,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-6.2-backtracing-noexecstack.patch"
 	"${FILESDIR}/${PN}-6.2-disable-libdispatch-private-header-check.patch"
 	"${FILESDIR}/${PN}-6.2-disable-libdispatch-werror.patch"
+	"${FILESDIR}/${PN}-6.4-dont-error-on-memberimportvisibility.patch"
 	"${FILESDIR}/${PN}-6.3-fix-issues-caused-by-build-system-updates.patch"
 	"${FILESDIR}/${PN}-6.3-link-ncurses-tinfo.patch"
 	"${FILESDIR}/${PN}-6.2-link-with-lld.patch"
