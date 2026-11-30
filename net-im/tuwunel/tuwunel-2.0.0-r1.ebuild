@@ -16,30 +16,30 @@ declare -A GIT_CRATES=(
 	[jevmalloc-sys]='https://github.com/matrix-construct/jevmalloc;0f6de6abd9d9731a29c2032f54ee5bd40628d849;jevmalloc-%commit%/jevmalloc-sys'
 	[jevmalloc]='https://github.com/matrix-construct/jevmalloc;0f6de6abd9d9731a29c2032f54ee5bd40628d849;jevmalloc-%commit%/jevmalloc'
 	[resolv-conf]='https://github.com/matrix-construct/resolv-conf;ab5c3e44016bc76b8798ec837a5a9cf9d88bf233;resolv-conf-%commit%'
-	[ruma-appservice-api]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-appservice-api'
-	[ruma-client-api]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-client-api'
-	[ruma-common]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-common'
-	[ruma-events]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-events'
-	[ruma-federation-api]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-federation-api'
-	[ruma-identifiers-validation]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-identifiers-validation'
-	[ruma-identity-service-api]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-identity-service-api'
-	[ruma-macros]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-macros'
-	[ruma-push-gateway-api]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-push-gateway-api'
-	[ruma-signatures]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma-signatures'
-	[ruma]='https://github.com/matrix-construct/ruma;fc0d9808182aa013a8f0f1b8f0e9963a89acdcfc;ruma-%commit%/crates/ruma'
+	[ruma-appservice-api]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-appservice-api'
+	[ruma-client-api]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-client-api'
+	[ruma-common]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-common'
+	[ruma-events]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-events'
+	[ruma-federation-api]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-federation-api'
+	[ruma-identifiers-validation]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-identifiers-validation'
+	[ruma-identity-service-api]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-identity-service-api'
+	[ruma-macros]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-macros'
+	[ruma-push-gateway-api]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-push-gateway-api'
+	[ruma-signatures]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma-signatures'
+	[ruma]='https://github.com/matrix-construct/ruma;834cbeacbf961926a83968aa16eb56f864985835;ruma-%commit%/crates/ruma'
 	[rust-librocksdb-sys]='https://github.com/matrix-construct/rust-rocksdb;24dad4d15b47d932b9f060c1b9520c0d1e6b1fe5;rust-rocksdb-%commit%/librocksdb-sys'
 	[rust-rocksdb]='https://github.com/matrix-construct/rust-rocksdb;24dad4d15b47d932b9f060c1b9520c0d1e6b1fe5;rust-rocksdb-%commit%'
 	[rustls-platform-verifier-android]='https://github.com/matrix-construct/rustls-platform-verifier;c68093b6ac7d739e6b3aefb809c646a5e0210306;rustls-platform-verifier-%commit%/android-release-support'
 	[rustls-platform-verifier]='https://github.com/matrix-construct/rustls-platform-verifier;c68093b6ac7d739e6b3aefb809c646a5e0210306;rustls-platform-verifier-%commit%/rustls-platform-verifier'
 	[rustyline-async]='https://github.com/matrix-construct/rustyline-async;879968ba99c2558ae234fd67a057b7ea6f761fd3;rustyline-async-%commit%'
-	[synapse-admin-api]='https://github.com/matrix-construct/synapse-admin-api;9e509d6c68274c7852034d0df913c1874329a691;synapse-admin-api-%commit%'
+	[synapse-admin-api]='https://github.com/matrix-construct/synapse-admin-api;df608b8ae41a6987a5f27402e35c079e28580d9d;synapse-admin-api-%commit%'
 )
 
-LLVM_COMPAT=( 21 )
+LLVM_COMPAT=( 21 22 23 )
 # grep rust-version Cargo.toml
 RUST_MIN_VER="1.95.0"
 
-inherit cargo llvm-r2 linux-info
+inherit check-reqs cargo llvm-r2 linux-info
 
 DESCRIPTION="High Performance Matrix Homeserver in Rust!"
 HOMEPAGE="
@@ -72,7 +72,8 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="jemalloc gzip zstd lz4 bzip2 systemd brotli ldap io-uring"
+IUSE="gzip zstd lz4 bzip2 systemd brotli ldap io-uring test"
+RESTRICT="!test? ( test )"
 
 # bzip2 looks difficult to un-bundle:
 #   https://wiki.gentoo.org/wiki/Project:Rust/sys_crates#bzip2-sys
@@ -80,7 +81,7 @@ IUSE="jemalloc gzip zstd lz4 bzip2 systemd brotli ldap io-uring"
 #   https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds#Unbundling_C_libraries
 COMMON_DEPEND="
 	io-uring? ( sys-libs/liburing:= )
-	jemalloc? ( dev-libs/jemalloc:= )
+	dev-libs/jemalloc:=
 	app-arch/snappy:=
 	zstd? (
 		app-arch/zstd:=
@@ -102,7 +103,10 @@ DEPEND="
 
 # Required for pkg-config crate:
 #   https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds#pkg-config_crate
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	${COMMON_DEPEND}
+	virtual/pkgconfig
+"
 
 # rust does not use *FLAGS from make.conf, silence portage warning
 # update with proper path to binaries this crate installs, omit leading /
@@ -110,7 +114,16 @@ QA_FLAGS_IGNORED="usr/bin/${PN}"
 
 DOCS=( ../../{README,RELEASE,CONTRIBUTING,CODE_OF_CONDUCT}.md )
 
+# Building the tests uses an excessive amount of disk space.
+CHECKREQS_DISK_BUILD="36G"
+
+pkg_pretend() {
+	use test && check-reqs_pkg_pretend
+}
+
 pkg_setup() {
+	use test && check-reqs_pkg_setup
+
 	CONFIG_CHECK=""
 
 	# IO-Uring requires kernel support.
@@ -163,6 +176,9 @@ src_prepare() {
 	rmdir "${rocksdb_path}" || die
 	mv "${WORKDIR}"/rocksdb-${ROCKSDB_GIT_COMMIT} "${rocksdb_path}" || die
 
+	# See https://github.com/matrix-construct/tuwunel/issues/650
+	eapply "${FILESDIR}/0001-admin_grant_registration-Set-recursion_limit-to-256.patch"
+
 	eapply_user
 }
 
@@ -184,21 +200,44 @@ src_configure() {
 	# unbundling it is not an option at this point.
 
 	local myfeatures=(
-		element_hacks
-		media_thumbnail
-		release_max_log_level
-		url_preview
-
-		$(usev io-uring io_uring)
-		$(usev systemd)
-		$(usev jemalloc)
-		$(usev ldap)
-		$(usev jemalloc jemalloc_conf)
-		$(usev zstd zstd_compression)
-		$(usev lz4 lz4_compression)
-		$(usev gzip gzip_compression)
-		$(usev bzip2 bzip2_compression)
 		$(usev brotli brotli_compression)
+		$(usev bzip2 bzip2_compression)
+		console
+		cpu_affinity
+		direct_tls
+		element_hacks
+		email
+		gcs_storage
+		$(usev gzip gzip_compression)
+		$(usev io-uring io_uring)
+		jemalloc
+		jemalloc_conf
+		jwt_login
+		$(usev ldap)
+		$(usev lz4 lz4_compression)
+		markdown
+		mas
+		media_thumbnail
+		oidc
+		release_max_log_level
+		s3_storage
+		sentry_telemetry
+		synapse_admin
+		$(usev systemd)
+		url_preview
+		$(usev zstd zstd_compression)
+		tuwunel-admin/default
+		tuwunel-api/default
+		tuwunel-api-admin?/default
+		tuwunel-api-client/default
+		tuwunel-api-federation/default
+		tuwunel-api-mas?/default
+		tuwunel-api-oidc?/default
+		tuwunel-core/default
+		tuwunel-database/default
+		tuwunel-matrix/default
+		tuwunel-router/default
+		tuwunel-service/default
 	)
 
 	rust_pkg_setup

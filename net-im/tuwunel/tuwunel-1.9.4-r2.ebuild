@@ -35,7 +35,7 @@ declare -A GIT_CRATES=(
 	[synapse-admin-api]='https://github.com/matrix-construct/synapse-admin-api;9e509d6c68274c7852034d0df913c1874329a691;synapse-admin-api-%commit%'
 )
 
-LLVM_COMPAT=( 21 )
+LLVM_COMPAT=( 21 22 23 )
 # grep rust-version Cargo.toml
 RUST_MIN_VER="1.95.0"
 
@@ -72,7 +72,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="jemalloc gzip zstd lz4 bzip2 systemd brotli ldap io-uring test"
+IUSE="gzip zstd lz4 bzip2 systemd brotli ldap io-uring test"
 RESTRICT="!test? ( test )"
 
 # bzip2 looks difficult to un-bundle:
@@ -81,7 +81,7 @@ RESTRICT="!test? ( test )"
 #   https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds#Unbundling_C_libraries
 COMMON_DEPEND="
 	io-uring? ( sys-libs/liburing:= )
-	jemalloc? ( dev-libs/jemalloc:= )
+	dev-libs/jemalloc:=
 	app-arch/snappy:=
 	zstd? (
 		app-arch/zstd:=
@@ -103,7 +103,10 @@ DEPEND="
 
 # Required for pkg-config crate:
 #   https://wiki.gentoo.org/wiki/Writing_Rust_ebuilds#pkg-config_crate
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	${COMMON_DEPEND}
+	virtual/pkgconfig
+"
 
 # rust does not use *FLAGS from make.conf, silence portage warning
 # update with proper path to binaries this crate installs, omit leading /
@@ -201,12 +204,12 @@ src_configure() {
 		media_thumbnail
 		release_max_log_level
 		url_preview
+		jemalloc
+		jemalloc_conf
 
 		$(usev io-uring io_uring)
 		$(usev systemd)
-		$(usev jemalloc)
 		$(usev ldap)
-		$(usev jemalloc jemalloc_conf)
 		$(usev zstd zstd_compression)
 		$(usev lz4 lz4_compression)
 		$(usev gzip gzip_compression)
