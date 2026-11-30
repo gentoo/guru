@@ -20,7 +20,7 @@ SRC_URI="
 S="${WORKDIR}/${PN}-python-${PV}"
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 BDEPEND="
 	test? (
