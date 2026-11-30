@@ -43,7 +43,7 @@ DEPEND="
 	dev-libs/libsodium:=
 	dev-libs/libbsd
 	dev-libs/openssl:=
-	dev-libs/randomx
+	dev-libs/randomx:=
 	dev-libs/rapidjson
 	dev-libs/supercop
 	net-dns/unbound:=[threads(+)]

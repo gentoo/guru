@@ -26,7 +26,7 @@ IUSE="daemon"
 DEPEND="
 	dev-libs/libsodium:=
 	dev-libs/libuv:=
-	dev-libs/randomx
+	dev-libs/randomx:=
 	net-libs/zeromq:=
 	net-misc/curl
 	daemon? (
