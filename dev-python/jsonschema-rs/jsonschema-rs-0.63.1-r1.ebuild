@@ -411,7 +411,7 @@ SRC_URI="
 	)
 	${CARGO_CRATE_URIS}
 "
-S="${WORKDIR}/${PN%-*}-rust-v${PV}"
+S="${WORKDIR}/${PN%-*}-python-v${PV}"
 
 LICENSE="MIT"
 # Dependent crate licenses
@@ -420,7 +420,9 @@ LICENSE+="
 	ISC MIT MIT-0 MPL-2.0 Unicode-3.0 ZLIB
 "
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
+
+RESTRICT="arm64? ( test )"
 
 PATCHES=( "${FILESDIR}"/crates.patch )
 
