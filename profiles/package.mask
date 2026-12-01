@@ -63,11 +63,6 @@ net-news/gfeeds
 x11-misc/i3-restore
 x11-misc/picom-jonaburg
 
-# David Roman <stkw0@disroot.org> (2026-10-30)
-# Unmaintained. Not compatible with py3.13
-# Removal after 2026-11-30
-sci-mathematics/pyromaths
-
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
 # archived by the owner on May 3, 2026
