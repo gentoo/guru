@@ -36,10 +36,7 @@ RDEPEND="
 	net-print/cups
 	sys-apps/util-linux
 	sys-apps/dbus
-	|| (
-		sys-apps/systemd
-		sys-apps/systemd-utils
-	)
+	virtual/libudev
 	x11-libs/cairo
 	x11-libs/gtk+:3
 	x11-libs/libnotify
