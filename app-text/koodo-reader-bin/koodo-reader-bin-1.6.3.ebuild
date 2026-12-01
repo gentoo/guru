@@ -33,6 +33,12 @@ RDEPEND="${DEPEND}"
 
 QA_PREBUILT="opt/*"
 
+src_prepare(){
+	default
+	sed -i -E "s|^(MimeType=.+)application/vnd.amazon.ebook;(.+)|\1\2|" usr/share/applications/koodo-reader.desktop ||
+	die
+}
+
 src_install() {
 	insinto /opt
 	doins -r "${S}"/opt/Koodo\ Reader
