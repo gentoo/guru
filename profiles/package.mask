@@ -61,7 +61,6 @@ dev-python/pyqtdarktheme
 media-gfx/superpaper
 net-news/gfeeds
 x11-misc/i3-restore
-x11-misc/picom-jonaburg
 
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
 # Hard depend on systemd
