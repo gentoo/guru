@@ -6,7 +6,7 @@ EAPI=8
 inherit rpm xdg
 DESCRIPTION="A modern ebook manager and reader with sync and backup capacities"
 HOMEPAGE="https://koodo.960960.xyz/"
-SRC_URI="https://github.com/troyeguo/koodo-reader/releases/download/v${PV}/Koodo.Reader-${PV}-x86_64.rpm"
+SRC_URI="https://github.com/koodo-reader/koodo-reader/releases/download/v${PV}/Koodo.Reader-${PV}-x86_64.rpm"
 S="${WORKDIR}"
 
 LICENSE="AGPL-3"
