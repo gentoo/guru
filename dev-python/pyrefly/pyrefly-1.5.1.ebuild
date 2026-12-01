@@ -502,6 +502,8 @@ src_test() {
 
 	local -x COVERAGE_TEST_PATH="${S}/lib/test/coverage/test_files"
 	local -x SHAPE_DSL_TEST_PATH="${WORKDIR}/${P}/tensor-shapes"
+	local -x RUST_MIN_STACK=16777216
+	local -x PYREFLY_STACK_SIZE=33554432
 
 	cargo_src_test --no-fail-fast
 }
