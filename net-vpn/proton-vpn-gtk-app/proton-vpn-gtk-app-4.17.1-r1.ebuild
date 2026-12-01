@@ -25,7 +25,7 @@ RDEPEND="
 		dev-python/packaging[${PYTHON_USEDEP}]
 		dev-python/proton-core[${PYTHON_USEDEP}]
 		dev-python/proton-keyring-linux[${PYTHON_USEDEP}]
-		>=dev-python/proton-vpn-api-core-0.46.0[${PYTHON_USEDEP}]
+		>=dev-python/proton-vpn-api-core-4.19[${PYTHON_USEDEP}]
 		dev-python/proton-vpn-local-agent[${PYTHON_USEDEP}]
 		dev-python/proton-vpn-network-manager[${PYTHON_USEDEP}]
 		dev-python/pycairo[${PYTHON_USEDEP}]
