@@ -37,10 +37,7 @@ RDEPEND="
 	media-libs/mesa[gbm(+)]
 	net-print/cups
 	sys-apps/dbus
-	|| (
-		sys-apps/systemd
-		sys-apps/systemd-utils
-	)
+	virtual/libudev
 	sys-libs/glibc
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
