@@ -9,6 +9,11 @@
 		<email>salah.coronya@gmail.com</email>
 		<name>Christopher Byrne</name>
 	</maintainer>
+	<use>
+		<flag name="iscsi">Enable userspace iSCSI initator support</flag>
+		<flag name="nbd">Enable userspace NBD client support</flag>
+		<flag name="nfs">Enable userspace NFS client support</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">ublk-org/ublksrv</remote-id>
 	</upstream>

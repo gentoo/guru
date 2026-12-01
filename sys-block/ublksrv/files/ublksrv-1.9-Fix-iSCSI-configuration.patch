@@ -1,0 +1,32 @@
+From 33b91687b665e3e59cc863f1827f9f4fd4f6cb07 Mon Sep 17 00:00:00 2001
+From: Christopher Byrne <salah.coronya@gmail.com>
+Date: Mon, 30 Nov 2026 20:30:11 -0600
+Subject: [PATCH] configure.ac: Fix iSCSI configuration
+
+Because [libiscsi] was in lower case, Automake
+wasn't picking up on it. Capitalize it to [LIBISCSI]
+and Automake builds and install it if enabled automatically
+
+Closes #210
+
+Signed-off-by: Christopher Byrne <salah.coronya@gmail.com>
+---
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index fab33d8..cec4d07 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -139,7 +139,7 @@ AC_ARG_WITH([libiscsi],
+ )
+ if test "x$with_libiscsi" != "xno"; then
+     	AC_MSG_CHECKING([for libiscsi])
+-        PKG_CHECK_MODULES([libiscsi], [libiscsi],
++        PKG_CHECK_MODULES([LIBISCSI], [libiscsi],
+ 	[AC_MSG_RESULT([yes])
+          AC_SUBST([LIBISCSI_CFLAGS])
+          AC_SUBST([LIBISCSI_LIBS])
+-- 
+2.56.1
+
