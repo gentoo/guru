@@ -12,7 +12,7 @@ HOMEPAGE="https://github.com/greshake/i3status-rust/"
 SRC_URI="
 	https://github.com/greshake/i3status-rust/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/greshake/i3status-rust/releases/download/v${PV}/i3status-rs.1 -> ${P}-man.1
-	https://github.com/gentoo-crate-dist/i3status-rust/releases/download/v${PV}/${PN}-0.40.0-crates.tar.xz
+	https://github.com/gentoo-crate-dist/i3status-rust/releases/download/v0.40.0/${PN}-0.40.0-crates.tar.xz
 "
 
 BORING_SYS_S="${ECARGO_VENDOR}/boring-sys-5.2.0"
