@@ -1,6 +1,19 @@
 # Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# This ebuild carries the last upstream release before the first upstream Git
+# commit with Claude <noreply@anthropic.com> as the author.
+#
+# Maintainers, please preserve this ebuild for as long as practically possible
+# to provide a choice for users who do not prefer software with LLM-generated
+# code.
+#
+# Users, please be advised that this release still has commits co-authored by a
+# Claude model.  The last release without any commit that is known to have
+# involved Claude is v2026.01.02.  This ebuild's maintainer only noticed
+# upstream's LLM-assisted development activities after the aforementioned
+# release's ebuild had been cleaned up.
+
 EAPI=8
 
 inherit autotools toolchain-funcs xdg
