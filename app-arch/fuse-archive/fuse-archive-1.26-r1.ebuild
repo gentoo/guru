@@ -30,7 +30,7 @@ IUSE="fuse2"
 
 DEPEND="
 	fuse2? ( >=sys-fs/fuse-2.9:0 )
-	!fuse2? ( >=sys-fs/fuse-3.1:3 )
+	!fuse2? ( >=sys-fs/fuse-3.1:3= )
 	>=app-arch/libarchive-3.7
 "
 BDEPEND="virtual/pkgconfig"
