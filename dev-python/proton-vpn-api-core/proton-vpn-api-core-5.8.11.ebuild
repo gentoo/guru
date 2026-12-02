@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -22,8 +22,6 @@ KEYWORDS="~amd64"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
-BDEPEND="test? ( dev-python/pytest-asyncio[${PYTHON_USEDEP}] )"
-
 RDEPEND="
 	dev-python/cryptography[${PYTHON_USEDEP}]
 	dev-python/distro[${PYTHON_USEDEP}]
@@ -31,6 +29,7 @@ RDEPEND="
 	dev-python/pynacl[${PYTHON_USEDEP}]
 "
 
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_sphinx docs
 distutils_enable_tests pytest
 
