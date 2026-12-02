@@ -20,6 +20,8 @@ LICENSE="MIT"
 SLOT="0"
 
 DEPEND="
+	acct-group/greetd
+	acct-user/greetd
 	dev-cpp/tomlplusplus
 	dev-cpp/nlohmann_json
 	dev-libs/glib:2
@@ -56,7 +58,7 @@ src_prepare() {
 	default
 
 	# replace greetd user
-	sed -E -i 's/^(\S+\s+\S+\s+\S+\s+)greeter(\s+)greeter(\s+)/\1greetd\2greetd\3/' data/tmpfiles.d/${PN}.conf
+	sed -i 's/greeter\( \|:\)greeter/greetd\1greetd/' data/tmpfiles.d/${PN}.conf || die
 }
 
 src_install() {
