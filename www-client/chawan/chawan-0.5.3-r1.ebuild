@@ -22,8 +22,8 @@ LICENSE="Unlicense"
 SLOT="0"
 
 DEPEND="
-	app-arch/brotli
-	dev-libs/openssl
+	app-arch/brotli:=
+	dev-libs/openssl:=
 	net-libs/libssh2
 "
 BDEPEND="
