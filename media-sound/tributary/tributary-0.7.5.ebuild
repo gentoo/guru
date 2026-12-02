@@ -26,11 +26,19 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64"
 
+IUSE="test"
+RESTRICT="!test? ( test )"
+
 DEPEND="
 	>=gui-libs/gtk-4.16:4
 	>=gui-libs/libadwaita-1.6:1
 	>=media-libs/gstreamer-1.16:1.0
 	sys-apps/dbus
+	test? (
+		media-plugins/gst-plugins-base:1.0
+		media-plugins/gst-plugins-flac:1.0
+		media-plugins/gst-plugins-soup:1.0
+	)
 "
 RDEPEND="${DEPEND}
 	media-plugins/gst-plugins-meta:1.0
