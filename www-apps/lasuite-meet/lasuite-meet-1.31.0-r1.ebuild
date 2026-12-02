@@ -17,8 +17,8 @@ HOMEPAGE="
 # Deps tarballs generated with app-portage/nodebuild::2xsaiko.
 SRC_URI="
 	https://github.com/suitenumerique/meet/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://dblsaiko.net/pub/dist/${P}-frontend-deps.tar.xz
-	https://dblsaiko.net/pub/dist/${P}-mail-deps.tar.xz
+	https://www.knifepoint.net/pub/dist/${P}-frontend-deps.tar.xz
+	https://www.knifepoint.net/pub/dist/${P}-mail-deps.tar.xz
 "
 
 PATCHES=( "${FILESDIR}"/unrestrict-uv-version.patch )

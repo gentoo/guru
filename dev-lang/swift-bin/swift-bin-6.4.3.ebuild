@@ -10,7 +10,7 @@ inherit llvm-r2 python-single-r1 unpacker
 DESCRIPTION="A high-level, general-purpose, multi-paradigm, compiled programming language"
 HOMEPAGE="https://www.swift.org"
 SWIFT_PF="${PF/-bin/}"
-SRC_URI="https://dblsaiko.net/pub/dist/${SWIFT_PF}.gpkg.tar"
+SRC_URI="https://www.knifepoint.net/pub/dist/${SWIFT_PF}.gpkg.tar"
 S="${WORKDIR}"
 
 LICENSE="Apache-2.0 GPL-2"
