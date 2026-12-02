@@ -19,6 +19,9 @@ KEYWORDS="~amd64"
 RESTRICT="test"
 
 RDEPEND="
+	gnome-base/librsvg:2
+	gui-libs/gtk:4[introspection]
+	x11-libs/libnotify[introspection]
 	$(python_gen_cond_dep '
 		dev-python/dbus-python[${PYTHON_USEDEP}]
 		dev-python/distro[${PYTHON_USEDEP}]
