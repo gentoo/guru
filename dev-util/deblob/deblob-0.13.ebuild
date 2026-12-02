@@ -22,7 +22,7 @@ else
 			test? ( https://distfiles.hacktivis.me/releases/deblob-test/deblob-test-${MY_TEST_V}.tar.gz.sign )
 		)
 	"
-	KEYWORDS="~amd64 ~arm64 ~riscv"
+	#KEYWORDS="~amd64 ~arm64 ~riscv"
 
 	VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/signify-keys/signify-keys-lanodan-2026.pub"
 fi
