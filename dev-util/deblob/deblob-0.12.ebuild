@@ -37,6 +37,7 @@ RESTRICT="!test? ( test )"
 
 DEPEND="
 	>=dev-lang/hare-0.25.2:=
+	<dev-lang/hare-0.26.3
 	>=dev-hare/hare-json-0.25.2.0
 "
 
