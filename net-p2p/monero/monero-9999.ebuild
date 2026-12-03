@@ -46,6 +46,7 @@ DEPEND="
 	hw-wallet? (
 		dev-libs/hidapi
 		dev-libs/protobuf:=
+		virtual/libudev
 		virtual/libusb:1
 	)
 "
