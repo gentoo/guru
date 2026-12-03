@@ -22,6 +22,7 @@ RDEPEND="app-admin/himitsu:="
 DEPEND="
 	${RDEPEND}
 	>=dev-lang/hare-0.25.2:=
+	<dev-lang/hare-0.26.3
 "
 BDEPEND="app-text/scdoc"
 
