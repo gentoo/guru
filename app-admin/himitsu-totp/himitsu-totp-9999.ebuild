@@ -1,7 +1,7 @@
 # Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit toolchain-funcs
 
@@ -21,7 +21,7 @@ SLOT="0"
 RDEPEND="app-admin/himitsu:="
 DEPEND="
 	${RDEPEND}
-	>=dev-lang/hare-0.25.2:=
+	>=dev-lang/hare-0.26.3:=
 "
 BDEPEND="app-text/scdoc"
 
