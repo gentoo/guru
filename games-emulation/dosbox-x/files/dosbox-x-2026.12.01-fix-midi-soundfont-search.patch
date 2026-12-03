@@ -1,0 +1,32 @@
+From c369900f0d1325edb9ffd6ed67d4707e12adc9cd Mon Sep 17 00:00:00 2001
+From: Yuan Liao <liaoyuan@gmail.com>
+Date: Wed, 2 Dec 2026 21:12:19 -0500
+Subject: [PATCH] midi_synth.h: Prevent soundfont search from choosing a
+ directory
+
+---
+ src/gui/midi_synth.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/gui/midi_synth.h b/src/gui/midi_synth.h
+index d0a974cd4..5634845d9 100644
+--- a/src/gui/midi_synth.h
++++ b/src/gui/midi_synth.h
+@@ -122,6 +122,14 @@ std::string Find_SoundFont(const std::string& sf /* Should not include path sepa
+ 
+     for(size_t d = 0; d < sizeof(directories) / sizeof(directories[0]); d++) {
+         for(size_t i = 0; i < sizeof(soundfonts) / sizeof(soundfonts[0]); i++) {
++            if(soundfonts[i][0] == '\0') {
++                // Prevent calling fopen() on a directory
++                // (std::string(directories[d]) + "" still evaluates to that
++                // directory itself); on Linux, calling fopen() on a directory
++                // may be successful and thus would let the directory be
++                // returned as the found soundfont
++                continue;
++            }
+             const std::string path = std::string(directories[d]) + soundfonts[i];
+             if(FILE* file = fopen(path.c_str(), "r")) {
+                 fclose(file);
+-- 
+2.56.1
+
