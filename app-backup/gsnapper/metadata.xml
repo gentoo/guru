@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>neotrax70@gmail.com</email>
+		<name>N3oTraX</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="codeberg">NoBodyZ/gsnapper</remote-id>
+		<bugs-to>https://codeberg.org/NoBodyZ/gsnapper/issues</bugs-to>
+	</upstream>
+	<use>
+		<flag name="cron">Install <pkg>sys-process/cronie</pkg>, which runs the timeline and the plans on systems without systemd</flag>
+		<flag name="systemd">Install the systemd units of the helper and of the plans; when disabled, require <pkg>sys-auth/elogind</pkg></flag>
+	</use>
+	<longdescription lang="en">
+		gsnapper is a graphical manager for snapper built with GTK4 and
+		libadwaita. It lists the snapshots of every snapper config with the
+		pre/post pairs created around emerge by gpkg, creates, edits, mounts
+		and deletes snapshots, compares two snapshots and restores files,
+		edits retention, quotas, filters and schedules of each config, and
+		checks whether a rollback is possible on the system. Changes go
+		through gsnapper-helper, a root D-Bus service authorised by polkit.
+	</longdescription>
+</pkgmetadata>
