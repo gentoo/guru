@@ -21,6 +21,7 @@ LICENSE="GPL-3"
 
 DEPEND="
 	>=dev-lang/hare-0.26.0:=
+	<dev-lang/hare-0.26.3
 "
 PDEPEND="
 	|| (
