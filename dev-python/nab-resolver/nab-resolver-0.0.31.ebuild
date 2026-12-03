@@ -29,7 +29,7 @@ distutils_enable_tests pytest
 
 src_prepare() {
 	# skit test that expects monorepo
-	rm tests/property/test_crosshair_ranges.py
+	rm tests/property/test_crosshair_ranges.py || die
 
 	eapply_user
 }
