@@ -10,7 +10,7 @@ inherit distutils-r1 optfeature edo readme.gentoo-r1 prefix
 DESCRIPTION="Easy-to-use, feature-packed, protable file server"
 HOMEPAGE="https://github.com/9001/copyparty"
 
-SRC_URI="https://github.com/9001/copyparty/releases/download/v${PV}/copyparty-${PV}.tar.gz"
+SRC_URI="https://github.com/9001/copyparty/releases/download/v${PV}/${P}.tar.gz"
 
 LICENSE="MIT"  # TODO: licenses of copyparty/web/deps
 SLOT="0"
