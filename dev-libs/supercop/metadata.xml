@@ -3,6 +3,7 @@
 <pkgmetadata>
   <!-- maintainer-needed -->
   <upstream>
+    <bugs-to>https://github.com/monero-project/supercop/issues</bugs-to>
     <remote-id type="github">monero-project/supercop</remote-id>
   </upstream>
 </pkgmetadata>
