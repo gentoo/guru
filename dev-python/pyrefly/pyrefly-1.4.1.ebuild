@@ -462,11 +462,11 @@ inherit cargo
 DESCRIPTION="A fast type checker and language server for Python with powerful IDE features"
 HOMEPAGE="
 	https://pyrefly.org/
-	https://github.com/facebook/pyrefly
+	https://github.com/pyrefly-org/pyrefly
 	https://pypi.org/project/pyrefly/
 "
 SRC_URI="
-	https://github.com/facebook/pyrefly/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/pyrefly-org/pyrefly/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
