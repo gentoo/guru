@@ -5,17 +5,22 @@ EAPI=8
 
 inherit cmake flag-o-matic
 
-MY_REV="633500ad8c8759995049ccd022107d1fa8a1bbc9"
+if [[ ${PV} == 9999 ]]; then
+	inherit git-r3
+	EGIT_REPO_URI="https://github.com/monero-project/supercop.git"
+	EGIT_BRANCH=monero
+else
+	MY_REV=""
+	SRC_URI="https://github.com/monero-project/supercop/archive/${MY_REV}.tar.gz -> ${PN}-${MY_REV}.tar.gz"
+	KEYWORDS="-* ~amd64"
+	S="${WORKDIR}"/${PN}-${MY_REV}
+fi
 
 DESCRIPTION="Fast cryptographic operations for Monero wallets"
 HOMEPAGE="https://github.com/monero-project/supercop"
-SRC_URI="https://github.com/monero-project/supercop/archive/${MY_REV}.tar.gz -> ${PN}-${MY_REV}.tar.gz"
-
-S="${WORKDIR}"/${PN}-${MY_REV}
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="-* ~amd64"
 
 src_configure() {
 	append-flags -fPIC #785376
