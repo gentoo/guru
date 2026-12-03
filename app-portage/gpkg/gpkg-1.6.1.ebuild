@@ -458,13 +458,14 @@ LICENSE="GPL-2"
 LICENSE+=" Apache-2.0 BSD ISC MIT MPL-2.0 Unicode-3.0"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+sourceview +vte btrfs dracut appindicator grub2 kerneltools limine refind systemd systemd-boot"
+IUSE="+sourceview +vte btrfs dracut appindicator grub2 gsnapper kerneltools limine refind systemd systemd-boot"
 REQUIRED_USE="
 	kerneltools? ( ^^ ( limine grub2 systemd-boot refind ) )
 	btrfs? ( kerneltools )
 	dracut? ( kerneltools )
 	limine? ( kerneltools )
 	grub2? ( kerneltools )
+	gsnapper? ( btrfs )
 	systemd-boot? ( kerneltools )
 	refind? ( kerneltools )
 "
@@ -496,6 +497,7 @@ RDEPEND="
 	)
 	dracut? ( sys-kernel/dracut )
 	btrfs? ( app-backup/snapper )
+	gsnapper? ( app-backup/gsnapper )
 	appindicator? ( gnome-extra/gnome-shell-extension-appindicator )
 "
 BDEPEND="
@@ -518,6 +520,7 @@ src_configure() {
 		$(usev refind)
 		$(usev btrfs)
 		$(usev dracut)
+		$(usev gsnapper)
 	)
 	cargo_src_configure
 }
@@ -535,7 +538,7 @@ src_install() {
 	# everything with correct per-crate feature resolution; cargo install
 	# would fail because gpkg-daemon doesn't define the GUI features).
 	# cargo.eclass honors USE=debug: target/debug/ when debug is set,
-	# target/release/ otherwise — see bug 975866.
+	# target/release/ otherwise, see bug 975866.
 	dobin "$(cargo_target_dir)/"gpkg{,-daemon}
 
 	# D-Bus system bus configuration
@@ -553,7 +556,7 @@ src_install() {
 	# Desktop file
 	domenu data/org.gentoo.PkgMngt.desktop
 
-	# Icons — all sizes (PNG) + scalable SVGs + systray status icons
+	# Icons: all sizes (PNG) + scalable SVGs + systray status icons
 	insinto /usr/share/icons
 	doins -r data/icons/hicolor
 
@@ -566,8 +569,11 @@ src_install() {
 	doins data/style/style.css
 
 	# Locale
-	insinto /usr/share/locale/fr/LC_MESSAGES
-	newins po/fr.mo gpkg.mo
+	local lang
+	for lang in bg de es fr it ja pt_BR ru zh_CN; do
+		insinto "/usr/share/locale/${lang}/LC_MESSAGES"
+		newins "po/${lang}.mo" gpkg.mo
+	done
 
 	# Kernel tools (USE=kerneltools)
 	if use kerneltools; then
@@ -577,9 +583,20 @@ src_install() {
 		exeinto /usr/lib/kernel/install.d
 		use limine && doexe data/kernel/hooks/95-limine-gentoo.install
 
-		# Portage hook for auto-compile on emerge *-sources
+		# Portage hooks: the bashrc wrapper sources bashrc.d/*.sh. /etc is
+		# protected, so a bashrc of the user is never overwritten.
 		insinto /etc/portage
-		newins data/kernel/hooks/portage-bashrc bashrc
+		newins data/kernel/hooks/bashrc-wrapper bashrc
+		insinto /etc/portage/bashrc.d
+		newins data/kernel/hooks/portage-bashrc 50-gpkg-kernel.sh
+
+		# 05 is sourced before 50: it defines the phase functions that call
+		# the snapshot hook and the kernel hook.
+		if use btrfs; then
+			newins data/kernel/hooks/portage-snapper 05-btrfs-snapshot.sh
+			# Bootable snapshot entries in limine.conf
+			use limine && newbin data/kernel/scripts/limine-snapshots.sh limine-snapshots
+		fi
 
 		insinto /etc/kernel
 		doins data/kernel/configs/auto-compile.conf

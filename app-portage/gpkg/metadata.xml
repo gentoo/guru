@@ -14,6 +14,7 @@
 		<flag name="dracut">Enable dracut initramfs configuration editing (requires kerneltools)</flag>
 		<flag name="appindicator">Install AppIndicator extension for GNOME systray icon support (SNI protocol)</flag>
 		<flag name="grub2">GRUB2 bootloader support in kernel configuration (beta)</flag>
+		<flag name="gsnapper">Add a button that opens a Btrfs snapshot in <pkg>app-backup/gsnapper</pkg> (requires btrfs, and so kerneltools)</flag>
 		<flag name="kerneltools">Enable kernel configuration tab with auto-compile hooks, bootloader management, and kernel tools</flag>
 		<flag name="limine">Limine bootloader support in kernel configuration</flag>
 		<flag name="refind">rEFInd bootloader support in kernel configuration (beta)</flag>
