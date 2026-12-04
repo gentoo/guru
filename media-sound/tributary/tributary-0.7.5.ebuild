@@ -35,7 +35,7 @@ DEPEND="
 	>=media-libs/gstreamer-1.16:1.0
 	sys-apps/dbus
 	test? (
-		media-plugins/gst-plugins-base:1.0
+		media-libs/gst-plugins-base:1.0
 		media-plugins/gst-plugins-flac:1.0
 		media-plugins/gst-plugins-soup:1.0
 	)
