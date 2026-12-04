@@ -9,7 +9,7 @@ inherit llvm-r2 python-single-r1 unpacker
 
 DESCRIPTION="A high-level, general-purpose, multi-paradigm, compiled programming language"
 HOMEPAGE="https://www.swift.org"
-SWIFT_PF="${PF/-bin/}"
+SWIFT_PF="${P/-bin/}"
 SRC_URI="https://www.knifepoint.net/pub/dist/${SWIFT_PF}.gpkg.tar"
 S="${WORKDIR}"
 
@@ -24,6 +24,7 @@ RDEPEND="
 	${PYTHON_DEPS}
 	!dev-lang/swift:${SLOT}
 	!~dev-lang/swift-5.10.1:0
+	>=sys-libs/glibc-2.44
 	>=app-arch/zstd-1.5
 	>=app-eselect/eselect-swift-1.0-r1
 	>=dev-db/sqlite-3
