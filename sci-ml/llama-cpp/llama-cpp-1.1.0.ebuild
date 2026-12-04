@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{13..15} )
 ROCM_VERSION=10.0  # controls AMDGPU_TARGETS
-ROCM_MIN_VERSION=6.1  # src/ggml-hip/CMakeList.txt
+ROCM_MIN_VERSION=6.3  # src/ggml-hip/CMakeList.txt
 
 inherit cmake cuda flag-o-matic python-any-r1 rocm toolchain-funcs
 
@@ -20,7 +20,7 @@ if [[ ${PV} == *9999* ]]; then
 	EGIT_REPO_URI="https://github.com/ggml-org/llama.cpp.git"
 	LLAMA_BUILD_IS_DEV=ON
 	LLAMA_BUILD_NUMBER="b0000"
-	LLAMA_UI_VERSION="b12359"
+	LLAMA_UI_VERSION="b12774"
 	MY_PV="${PV}"
 else
 	if [[ $(ver_cut 4) == "p" ]]; then
@@ -31,7 +31,7 @@ else
 	else
 		LLAMA_BUILD_IS_DEV=OFF
 		# Set from https://github.com/ggml-org/llama.cpp/releases/download/v${PV}/nightly-tag.txt
-		LLAMA_BUILD_NUMBER="b12359"
+		LLAMA_BUILD_NUMBER="b12774"
 		MY_PV="v${PV}"
 		S="${WORKDIR}/${MY_PN}-${PV}"
 	fi
