@@ -1,0 +1,20 @@
+--- armips-0.11.0.orig/Core/ExpressionFunctions.cpp
++++ armips-0.11.0/Core/ExpressionFunctions.cpp
+@@ -5,6 +5,7 @@
+ #if ARMIPS_REGEXP
+ #include <regex>
+ #endif
++#include <limits>
+ 
+ bool getExpFuncParameter(const std::vector<ExpressionValue>& parameters, size_t index, int64_t& dest,
+ 	const std::wstring& funcName, bool optional)
+--- armips-0.11.0.orig/stdafx.h
++++ armips-0.11.0/stdafx.h
+@@ -2,7 +2,6 @@
+ #pragma once
+ 
+ #define _CRT_SECURE_NO_WARNINGS
+-#undef __STRICT_ANSI__
+ 
+ #if defined(__clang__)
+ #if __has_feature(cxx_exceptions)

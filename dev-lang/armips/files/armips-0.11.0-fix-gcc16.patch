@@ -1,0 +1,18 @@
+--- armips-0.11.0.orig/Core/ELF/ElfFile.h
++++ armips-0.11.0/Core/ELF/ElfFile.h
+@@ -2,6 +2,7 @@
+ 
+ #include "Util/ByteArray.h"
+ #include "ElfTypes.h"
++#include <cstdint>
+ #include <vector>
+ 
+ enum ElfPart { ELFPART_SEGMENTTABLE, ELFPART_SECTIONTABLE, ELFPART_SEGMENTS, ELFPART_SEGMENTLESSSECTIONS }; 
+--- armips-0.11.0.orig/Core/FileManager.h
++++ armips-0.11.0/Core/FileManager.h
+@@ -1,4 +1,5 @@
+ #pragma once
++#include <cstdint>
+ #include <vector>
+ #include "../Util/FileClasses.h"
+ #include "SymbolData.h"
