@@ -1,7 +1,9 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
+
+inherit toolchain-funcs
 
 if [[ "${PV}" == 9999 ]]; then
 	inherit git-r3
@@ -22,8 +24,8 @@ LICENSE="MPL-2.0"
 DEPEND=">=dev-lang/hare-0.25.2"
 RDEPEND="${DEPEND}"
 
-src_prepare() {
-	default
-
+src_configure() {
 	sed -i 's;^PREFIX=.*;PREFIX=/usr;' Makefile || die
+
+	tc-export AS LD CC AR
 }
