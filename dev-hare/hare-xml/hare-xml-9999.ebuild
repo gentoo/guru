@@ -21,7 +21,7 @@ HOMEPAGE="https://git.sr.ht/~sircmpwn/hare-xml"
 
 LICENSE="MPL-2.0"
 
-DEPEND=">=dev-lang/hare-0.25.2"
+DEPEND=">=dev-lang/hare-0.26.3"
 RDEPEND="${DEPEND}"
 
 src_configure() {
