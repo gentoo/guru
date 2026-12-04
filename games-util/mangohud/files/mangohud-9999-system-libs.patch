@@ -188,3 +188,38 @@ index 90fd381..1339058 100644
  #include "../common/json.h"
  #include "../common/table_structs.h"
  #include "../common/helpers.hpp"
+
+diff --git a/mangohud-next/ipc/client.h b/mangohud-next/ipc/client.h
+index 841aee4e..a1a05871 100644
+--- a/mangohud-next/ipc/client.h
++++ b/mangohud-next/ipc/client.h
+@@ -17,7 +17,7 @@
+ #include "../render/renderer.h"
+ #include "protocol.h"
+ #include <poll.h>
+-#include <sd-bus.h>
++#include <basu/sd-bus.h>
+
+ constexpr size_t   FT_MAX = 200;
+ constexpr uint64_t KEEP_NS = 500000000ULL;
+
+diff --git a/mangohud-next/ipc/ipc.h b/mangohud-next/ipc/ipc.h
+index 69bc3ee1..dfaf6e99 100644
+--- a/mangohud-next/ipc/ipc.h
++++ b/mangohud-next/ipc/ipc.h
+@@ -1,5 +1,5 @@
+ #pragma once
+-#include <sd-bus.h>
++#include <basu/sd-bus.h>
+ #include <cstdint>
+ #include <vector>
+ #include <drm/drm_fourcc.h>
+
+diff --git a/mangohud-next/ipc/meson.build b/mangohud-next/ipc/meson.build
+index abc50776..b25058e6 100644
+--- a/mangohud-next/ipc/meson.build
++++ b/mangohud-next/ipc/meson.build
+@@ -1,5 +1,4 @@
+-subproject('basu', default_options: ['default_library=static', 'werror=false', 'libcap=disabled'])
+-sdbus_dep = dependency('basu')
++sdbus_dep = dependency('basu', fallback: ['basu'], required: true)

@@ -43,7 +43,7 @@ fi
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="+dbus elogind mangoapp mangohudctl mangoplot next systemd test video_cards_nvidia wayland +X xnvctrl"
+IUSE="+dbus mangoapp mangohudctl mangoplot next test video_cards_nvidia wayland +X xnvctrl"
 RESTRICT="test" # tests aren't enabled upstream
 
 REQUIRED_USE="
@@ -63,16 +63,15 @@ DEPEND="
 	${PYTHON_DEPS}
 	next? (
 		dev-cpp/yaml-cpp:=[${MULTILIB_USEDEP}]
-		=media-libs/imgui-1.91.6*:=[opengl,vulkan,${MULTILIB_USEDEP}]
+		=media-libs/imgui-1.92.5*:=[opengl,vulkan,${MULTILIB_USEDEP}]
+		sys-libs/basu[${MULTILIB_USEDEP}]
 		media-libs/mesa[opengl,${MULTILIB_USEDEP}]
-		elogind? ( sys-auth/elogind )
-		systemd? ( sys-apps/systemd[${MULTILIB_USEDEP}] )
 		wayland? ( dev-libs/wayland-protocols )
 	)
 	dev-libs/spdlog:=[${MULTILIB_USEDEP}]
 	dev-libs/libfmt:=[${MULTILIB_USEDEP}]
-	=media-libs/imgui-1.91.6*:=[${MULTILIB_USEDEP}]
-	=media-libs/implot-0.16*:=[${MULTILIB_USEDEP}]
+	=media-libs/imgui-1.92.5*:=[${MULTILIB_USEDEP}]
+	=media-libs/implot-0.17*:=[${MULTILIB_USEDEP}]
 	x11-libs/libdrm[${MULTILIB_USEDEP}]
 	x11-libs/libxkbcommon:=[${MULTILIB_USEDEP}]
 	dbus? ( sys-apps/dbus[${MULTILIB_USEDEP}] )
@@ -85,7 +84,7 @@ DEPEND="
 		dev-libs/wayland[${MULTILIB_USEDEP}]
 	)
 	mangoapp? (
-		=media-libs/imgui-1.91.6*[glfw,opengl,${MULTILIB_USEDEP}]
+		=media-libs/imgui-1.92.5*[glfw,opengl,${MULTILIB_USEDEP}]
 		media-libs/glfw[X(+)?,wayland(+)?,${MULTILIB_USEDEP}]
 		x11-libs/libXi[${MULTILIB_USEDEP}]
 	)
@@ -145,9 +144,6 @@ src_prepare() {
 	popd || die
 	mv packagefiles/vk-bootstrap/* vk-bootstrap || die
 	mv packagefiles/wlr-protocols/* wlr-protocols-${WLR_PROTOCOLS_COMMIT} || die
-
-	# save some space when using FEATURES=installsources
-	rm -rf "*.wrap" "{packagefiles/imgui-0.16}" || die
 	popd || die
 }
 
