@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>fkobi@pm.me</email>
+		<name>Filip Kobierski</name>
+	</maintainer>
+	<upstream>
+		<maintainer>
+			<email>fkobi@pm.me</email>
+			<name>Filip Kobierski</name>
+		</maintainer>
+		<remote-id type="codeberg">fkobi/sd2</remote-id>
+	</upstream>
+</pkgmetadata>
