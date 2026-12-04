@@ -18,7 +18,10 @@ else
 		https://distfiles.hacktivis.me/releases/badwolf/${MY_P}.tar.gz
 		verify-sig? ( https://distfiles.hacktivis.me/releases/badwolf/${MY_P}.tar.gz.sign )
 	"
-	KEYWORDS="~amd64 ~arm64 ~ppc64"
+	# https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=656b738160fbddb79abf086964a9329869a96bb9
+	# ~ppc64 was dropped after this commit, because per-profile masks are currently unsupported in overlays
+	# Should still work with ppc64le profiles.
+	KEYWORDS="~amd64 ~arm64"
 	S="${WORKDIR}/${MY_P}"
 fi
 
