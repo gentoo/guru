@@ -53,8 +53,7 @@ pkg_postinst() {
 
 	# Apply the udev rules
 	if use msr-user-access; then
-		udev_reload
-		udevadm trigger --action=add --subsystem-match=msr || die
+		udev_reload && udevadm trigger --action=add --subsystem-match=msr
 	fi
 
 	einfo ""
