@@ -27,7 +27,7 @@ BDEPEND="
 
 src_prepare() {
 	# Otherwise pyroaring (the only reverse dependency) isn't able to #include
-	sed -i 's:I${includedir}:I${includedir}/roaring:' roaring.pc.in
+	sed -i 's:I${includedir}:I${includedir}/roaring:' roaring.pc.in || die
 
 	cmake_src_prepare
 }
