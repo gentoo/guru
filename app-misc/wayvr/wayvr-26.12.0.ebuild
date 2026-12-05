@@ -70,7 +70,7 @@ src_unpack()
 {
 	cargo_src_unpack
 
-	ln -s "${WORKDIR}/vendor/"* "${CARGO_HOME}/gentoo/"
+	ln -s "${WORKDIR}/vendor/"* "${CARGO_HOME}/gentoo/" || die
 
 	sed -i "${ECARGO_HOME}/config.toml" -e '/source.crates-io/d'  || die
 	sed -i "${ECARGO_HOME}/config.toml" -e '/replace-with = "gentoo"/d'  || die
