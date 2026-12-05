@@ -1,18 +1,16 @@
 certificate version 0.1
-pusher Patrick Nicolas <patricknicolas@laposte.net> 1796490802 +0100
-pushee git.gentoo.org:repo/proj/guru.git
-nonce 1796490802-eeded983e2d83147c75a491ebc4f1a1158a1704b
+pusher 64DA0EF748DCFAB0D2661171005C84091F5630E0 1796490931 +0500
+pushee git+ssh://git.gentoo.org/repo/proj/guru.git
+nonce 1796490931-405cd32e7989574c6d1ddee211d612b93fea33a5
 
-6b465f24d8dfcea5a9b0918db1ec594b63433cd0 737469f3aba32cb8a2aa15c11fd12fbf61b24ed1 refs/heads/dev
+737469f3aba32cb8a2aa15c11fd12fbf61b24ed1 0c1623cd35123b0dd2f53feaa560c4795bd5e69e refs/heads/dev
 -----BEGIN PGP SIGNATURE-----
 
-iQFrBAABCABVFiEEtlDT7QTOnujTI8BaTTI8o2F85ZMFAmsURjIbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyGxxwYXRyaWNrbmljb2xhc0BsYXBvc3RlLm5ldAAK
-CRBNMjyjYXzlk8fzB/wKfm4rIjiCmgCaMB1ww63hyYvc4g7fqLZAFdF2pLCqaatc
-GPhZy2/Hz1bhhieotSHpPuaQCrRyaUOaY+IXiZunO2BseGyQmg9HF3E0/QVPQfsA
-AgU+A4zAx7zCdZdpIborqBLkGCsl4fXIsyk1mPdgGjzCb2DPZcMwH3hfoLHbtGdf
-0tSYAqxk0KeNRSXVh7K2Ndte0Ir9z1MjnIXkmj6lj72HliNWPOzXRsu10dvlV/7q
-hSniKBqGYVgw+cZC7l2h9NNgouj/QR2qiVkW0O09Kt5oSo5uFx/qU57ltktLpOLV
-oPZDEgpN/Aw+4iv7qBc27nDpitBpDgo3zSnlnJ9s
-=AIj4
+iPEEABMIAJkWIQRk2g73SNz6sNJmEXEAXIQJH1Yw4AUCaxRGsxsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMu
+b3BlbnBncC5maWZ0aGhvcnNlbWFuLm5ldDY0REEwRUY3NDhEQ0ZBQjBEMjY2MTE3
+MTAwNUM4NDA5MUY1NjMwRTAACgkQAFyECR9WMOBrWQEAtLqYIWufaCIPM1a4X0sa
+Spr6wDYg3iy5m1Mj1HlwKfQBAM+MhD/Stu4wwbvFfl2lmg3SVVFLTElihPj9bhyk
+rQzi
+=oHCr
 -----END PGP SIGNATURE-----
