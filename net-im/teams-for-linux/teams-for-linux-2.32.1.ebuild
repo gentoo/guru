@@ -54,6 +54,7 @@ RDEPEND="
 	x11-libs/libXrandr
 	x11-libs/pango
 "
+BDEPEND="app-arch/rpm[lzma]"
 
 QA_PREBUILT="opt/teams-for-linux/*"
 QA_DESKTOP_FILE="usr/share/applications/teams-for-linux.desktop"
