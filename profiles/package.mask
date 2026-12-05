@@ -18,6 +18,13 @@
 
 # New entries go on top.
 
+# Lucio Sauer <watermanpaint@posteo.net> (2026-12-05)
+# This plugin has reached end of life and will receive no updates absent
+# critical security issues. It got incorporated into
+# >=net-mail/dovecot-2.4.x. Please upgrade.
+# Removal on 2027-02-05. Bug #987990.
+net-mail/dovecot-fts-flatcurve
+
 # ingenarel (NeoJesus) <ingenarel_neojesus@disroot.org> (2026-11-25)
 # uses EAPI 7, was a dependency of www-apps/whoogle-search which got treecleaned in
 # cf834adc3ca8dc0c41c270133c63622960596f62
