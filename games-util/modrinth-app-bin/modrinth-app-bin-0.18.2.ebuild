@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -47,7 +47,7 @@ src_unpack() {
 
 src_prepare() {
 	mv "${S}/usr/share/applications/Modrinth App.desktop"\
-		"${S}/usr/share/applications/${PN}.desktop"
+		"${S}/usr/share/applications/${PN}.desktop" || die
 
 	default
 

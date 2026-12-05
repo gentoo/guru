@@ -43,7 +43,7 @@ src_unpack() {
 
 src_prepare() {
 	mv "${S}/usr/share/applications/Modrinth App.desktop"\
-		"${S}/usr/share/applications/${PN}.desktop"
+		"${S}/usr/share/applications/${PN}.desktop" || die
 
 	default
 
