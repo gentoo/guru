@@ -8,34 +8,36 @@ CRATES="
 	ab_glyph@0.2.32
 	ab_glyph_rasterizer@0.1.10
 	adler2@2.0.1
-	ahash@0.8.12
+	ahash@0.8.16
 	aho-corasick@1.1.5
 	alloca@0.4.0
-	allocator-api2@0.2.21
+	allocator-api2@0.2.22
 	alsa@0.11.0
 	alsa-sys@0.4.0
 	android-activity@0.6.1
 	android-properties@0.2.2
-	android_system_properties@0.1.6
+	android_system_properties@0.1.7
 	anes@0.1.6
 	annotate-snippets@0.11.5
-	anstyle@1.0.14
-	anyhow@1.0.104
+	anstyle@1.0.15
+	anyhow@1.0.105
 	anymap3@1.1.0
 	approx@0.5.1
 	ar_archive_writer@0.5.5
 	argon2@0.6.0
 	array-init@2.1.0
 	arrayref@0.3.9
-	arrayvec@0.7.8
+	arrayvec@0.7.9
 	ash@0.38.0+1.3.281
-	ashpd@0.14.2
+	ashpd@0.14.3
 	as-raw-xcb-connection@1.0.1
 	async-trait@0.1.92
 	atomic-waker@1.1.2
 	audiopus@0.2.0
 	audiopus_sys@0.1.8
 	autocfg@1.5.1
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
 	base16ct@1.0.0
 	base64@0.22.1
 	base64@0.23.1
@@ -44,10 +46,10 @@ CRATES="
 	bindgen@0.72.1
 	bitflags@1.3.2
 	bitflags@2.13.2
-	bit-set@0.10.0
+	bit-set@0.11.1
 	bit-set@0.5.3
+	bit-vec@0.10.2
 	bit-vec@0.6.3
-	bit-vec@0.9.1
 	bitvec@1.1.1
 	blake2@0.11.0
 	block2@0.5.1
@@ -58,14 +60,14 @@ CRATES="
 	by_address@1.2.1
 	bytemuck@1.25.2
 	bytemuck_derive@1.12.1
-	byteorder@1.5.0
+	byteorder@1.5.1
 	byteorder-lite@0.1.0
 	bytes@1.12.2
 	calloop@0.13.0
 	calloop-wayland-source@0.3.0
 	cast@0.3.0
 	castaway@0.2.4
-	cc@1.11.3
+	cc@1.13.0
 	cexpr@0.6.0
 	cfg_aliases@0.2.2
 	cfg-expr@0.20.11
@@ -76,9 +78,10 @@ CRATES="
 	ciborium-io@0.2.2
 	ciborium-ll@0.2.2
 	clang-sys@1.9.1
-	clap@4.6.9
-	clap_builder@4.6.7
+	clap@4.6.10
+	clap_builder@4.6.10
 	clap_lex@1.1.2
+	cmake@0.1.58
 	cmov@0.5.4
 	codespan-reporting@0.13.1
 	colored@3.1.1
@@ -90,6 +93,7 @@ CRATES="
 	convert_case@0.10.0
 	cookie-factory@0.3.3
 	coreaudio-rs@0.14.2
+	core_detect@1.0.0
 	core-foundation@0.9.4
 	core-foundation-sys@0.8.7
 	core-graphics@0.23.2
@@ -98,7 +102,7 @@ CRATES="
 	cpubits@0.1.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
-	crc32fast@1.5.5
+	crc32fast@1.5.6
 	criterion@0.8.2
 	criterion-plot@0.8.2
 	critical-section@1.2.0
@@ -143,10 +147,12 @@ CRATES="
 	drm-ffi@0.9.1
 	drm-fourcc@2.2.0
 	drm-sys@0.8.1
+	dunce@1.0.5
 	easyfft@0.4.2
 	ecdsa@0.17.0
 	either@1.19.0
 	elliptic-curve@0.14.3
+	encoding_rs@0.8.44
 	endi@1.1.1
 	enum-primitive-derive@0.3.0
 	equivalent@1.0.3
@@ -158,7 +164,7 @@ CRATES="
 	fdeflate@0.3.7
 	ff@0.14.0
 	filedescriptor@0.8.3
-	find-msvc-tools@0.1.15
+	find-msvc-tools@0.1.17
 	finl_unicode@1.5.1
 	fixedbitset@0.4.2
 	flate2@1.1.11
@@ -168,6 +174,7 @@ CRATES="
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
 	form_urlencoded@1.2.3
+	fs_extra@1.3.0
 	funty@2.0.0
 	futures@0.3.34
 	futures-channel@0.3.34
@@ -191,22 +198,27 @@ CRATES="
 	gl@0.14.0
 	gl_generator@0.14.0
 	glob@0.3.4
-	glow@0.17.0
+	glow@0.18.0
 	glutin_wgl_sys@0.6.1
 	gpu-allocator@0.28.0
 	group@0.14.0
 	half@2.7.1
 	hashbrown@0.14.5
 	hashbrown@0.16.1
-	hashbrown@0.17.1
+	hashbrown@0.17.2
 	heck@0.5.0
 	hermit-abi@0.5.3
 	hex@0.4.3
 	hkdf@0.13.0
 	hmac@0.13.0
-	http@1.5.0
+	http@1.6.0
 	httparse@1.10.1
+	http-body@1.1.0
+	http-body-util@0.1.5
+	httpdate@1.0.3
 	hybrid-array@0.4.15
+	hyper@1.13.0
+	hyper-util@0.1.21
 	iana-time-zone@0.1.65
 	iana-time-zone-haiku@0.1.2
 	icu_collections@2.4.0
@@ -221,7 +233,7 @@ CRATES="
 	idna@1.1.0
 	idna_adapter@1.2.2
 	image@0.25.10
-	image-webp@0.2.4
+	image-webp@0.2.5
 	indexmap@2.14.2
 	indoc@2.0.8
 	instability@0.3.14
@@ -256,16 +268,19 @@ CRATES="
 	linux-raw-sys@0.4.15
 	linux-raw-sys@0.9.4
 	litemap@0.8.3
-	litrs@1.0.1
+	litrs@1.1.0
 	lock_api@0.4.14
 	log@0.4.35
 	lru@0.18.5
-	mac_address@1.2.1
+	mac_address@1.2.2
 	mach2@0.6.0
+	macro_rules_attribute@0.2.3
+	macro_rules_attribute-proc_macro@0.2.3
 	memchr@2.8.3
 	memmap2@0.9.12
 	memmem@0.1.1
 	memoffset@0.9.1
+	mime@0.3.18
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
@@ -274,14 +289,16 @@ CRATES="
 	module-lattice@0.2.4
 	moxcms@0.8.1
 	mp4@0.14.0
-	naga@30.0.2
-	naga-types@30.0.2
+	multer@3.1.0
+	multiversion_no_op@1.0.0
+	naga@31.0.1
+	naga-types@31.0.1
 	nasm-rs@0.3.2
 	ndk@0.9.0
 	ndk-context@0.1.1
 	ndk-sys@0.6.0+11769913
 	nix@0.29.0
-	nix@0.31.4
+	nix@0.32.0
 	nnnoiseless@0.5.2
 	nom@7.1.3
 	nom@8.0.0
@@ -301,7 +318,6 @@ CRATES="
 	objc2-app-kit@0.3.2
 	objc2-audio-toolbox@0.3.2
 	objc2-avf-audio@0.3.2
-	objc2-av-foundation@0.3.2
 	objc2-cloud-kit@0.2.2
 	objc2-contacts@0.2.2
 	objc2-core-audio@0.3.2
@@ -322,6 +338,7 @@ CRATES="
 	objc2-metal@0.3.2
 	objc2-quartz-core@0.2.2
 	objc2-quartz-core@0.3.2
+	objc2-screen-capture-kit@0.3.2
 	objc2-symbols@0.2.2
 	objc2-ui-kit@0.2.2
 	objc2-uniform-type-identifiers@0.2.2
@@ -352,10 +369,10 @@ CRATES="
 	pastey@0.2.3
 	pem-rfc7468@1.0.0
 	percent-encoding@2.3.2
-	pest@2.9.6
-	pest_derive@2.9.6
-	pest_generator@2.9.6
-	pest_meta@2.9.6
+	pest@2.9.7
+	pest_derive@2.9.7
+	pest_generator@2.9.7
+	pest_meta@2.9.7
 	pest_stack_guard@1.0.1
 	phc@0.6.1
 	phf@0.11.3
@@ -365,7 +382,7 @@ CRATES="
 	phf_shared@0.11.3
 	pin-project@1.2.0
 	pin-project-internal@1.2.0
-	pin-project-lite@0.2.18
+	pin-project-lite@0.2.19
 	pipewire@0.10.1
 	pipewire-sys@0.10.1
 	pkcs8@0.11.0
@@ -375,7 +392,7 @@ CRATES="
 	plotters-backend@0.3.7
 	plotters-svg@0.3.7
 	png@0.18.1
-	polling@3.11.0
+	polling@3.12.0
 	pollster@1.0.3
 	portable-atomic@1.15.0
 	portable-atomic-util@0.2.8
@@ -409,7 +426,7 @@ CRATES="
 	ratatui@0.30.2
 	ratatui-core@0.1.2
 	ratatui-crossterm@0.1.2
-	ratatui-image@11.1.0
+	ratatui-image@12.0.0
 	ratatui-termina@0.1.0
 	ratatui-termwiz@0.1.2
 	ratatui-widgets@0.3.2
@@ -435,13 +452,13 @@ CRATES="
 	ring@0.17.14
 	ringbuf@0.6.0
 	rustc-hash@1.1.0
-	rustc-hash@2.1.3
+	rustc-hash@2.1.4
 	rustc_version@0.4.1
 	rustfft@6.4.1
 	rust_h265@0.4.1
 	rustix@0.38.44
 	rustix@1.1.6
-	rustls@0.23.46
+	rustls@0.23.48
 	rustls-pki-types@1.16.0
 	rustls-webpki@0.103.17
 	rustversion@1.0.23
@@ -462,14 +479,14 @@ CRATES="
 	serde_repr@0.1.21
 	serde_spanned@1.1.3
 	sha2@0.10.9
-	sha2@0.11.1
+	sha2@0.11.3
 	sha3@0.12.0
 	shake@0.1.0
 	shlex@1.3.0
 	shlex@2.0.1
 	signal-hook@0.3.18
 	signal-hook-mio@0.2.5
-	signal-hook-registry@1.4.8
+	signal-hook-registry@1.4.9
 	signature@3.0.0
 	simd-adler32@0.3.10
 	simd_cesu8@1.2.0
@@ -482,6 +499,7 @@ CRATES="
 	smithay-client-toolkit@0.19.2
 	smol_str@0.2.2
 	socket2@0.6.5
+	spin@0.9.9
 	spirv@0.4.0+sdk-1.4.341.0
 	spki@0.8.1
 	sponge-cursor@0.1.0
@@ -537,10 +555,10 @@ CRATES="
 	tokio-macros@2.7.2
 	tokio-socks@0.5.3
 	tokio-stream@0.1.19
-	toml@1.2.2+spec-1.1.0
+	toml@1.2.3+spec-1.1.0
 	toml_datetime@1.1.3+spec-1.1.0
-	toml_edit@0.25.20+spec-1.1.0
-	toml_parser@1.1.6+spec-1.1.0
+	toml_edit@0.25.21+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
 	toml_writer@1.2.0+spec-1.1.0
 	tracing@0.1.44
 	tracing-attributes@0.1.31
@@ -555,8 +573,8 @@ CRATES="
 	unicode-truncate@2.0.1
 	unicode-width@0.2.3
 	untrusted@0.9.0
-	ureq@3.5.2
-	ureq-proto@0.7.1
+	ureq@3.6.0
+	ureq-proto@0.7.2
 	url@2.5.9
 	utf8_iter@1.1.0
 	utf8parse@0.2.2
@@ -596,14 +614,16 @@ CRATES="
 	wezterm-dynamic@0.2.1
 	wezterm-dynamic-derive@0.1.1
 	wezterm-input-types@0.1.0
-	wgpu@30.0.2
-	wgpu-core@30.0.2
-	wgpu-core-deps-apple@30.0.2
-	wgpu-core-deps-emscripten@30.0.2
-	wgpu-core-deps-windows-linux-android@30.0.2
-	wgpu-hal@30.0.2
-	wgpu-naga-bridge@30.0.2
-	wgpu-types@30.0.2
+	wgpu@31.0.1
+	wgpu-core@31.0.1
+	wgpu-core-deps-apple@31.0.1
+	wgpu-core-deps-emscripten@31.0.1
+	wgpu-core-deps-linux-android-bsd@31.0.1
+	wgpu-core-deps-windows@31.0.1
+	wgpu-hal@31.0.1
+	wgpu-naga-bridge@31.0.1
+	wgpu-sync@31.0.1
+	wgpu-types@31.0.1
 	wide@1.7.1
 	widestring@1.2.1
 	winapi@0.3.9
@@ -612,32 +632,46 @@ CRATES="
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	wincode@0.6.3
 	wincode-derive@0.5.1
+	windows@0.101.0
 	windows@0.58.0
 	windows@0.62.2
 	windows_aarch64_gnullvm@0.52.6
 	windows_aarch64_msvc@0.52.6
+	windows-collections@0.101.0
 	windows-collections@0.3.2
+	windows-core@0.101.0
 	windows-core@0.58.0
 	windows-core@0.62.2
+	windows-future@0.101.0
 	windows-future@0.3.2
 	windows_i686_gnu@0.52.6
 	windows_i686_gnullvm@0.52.6
 	windows_i686_msvc@0.52.6
+	windows-implement@0.101.0
 	windows-implement@0.58.0
 	windows-implement@0.60.2
+	windows-interface@0.101.0
 	windows-interface@0.58.0
 	windows-interface@0.59.3
+	windows-link@0.101.0
 	windows-link@0.2.1
+	windows-numerics@0.101.0
 	windows-numerics@0.3.1
+	windows-reference@0.101.0
+	windows-result@0.101.0
 	windows-result@0.2.0
 	windows-result@0.4.1
 	windows-strings@0.1.0
+	windows-strings@0.101.0
 	windows-strings@0.5.1
+	windows-sys@0.101.0
 	windows-sys@0.52.0
 	windows-sys@0.59.0
 	windows-sys@0.61.2
 	windows-targets@0.52.6
+	windows-threading@0.101.0
 	windows-threading@0.2.1
+	windows-time@0.101.0
 	windows_x86_64_gnu@0.52.6
 	windows_x86_64_gnullvm@0.52.6
 	windows_x86_64_msvc@0.52.6
@@ -651,20 +685,20 @@ CRATES="
 	x11-dl@2.21.0
 	x11rb@0.13.2
 	x11rb-protocol@0.13.2
-	xcap@0.9.10
+	xcap@0.9.11
 	xcb@1.7.1
-	xcursor@0.3.11
+	xcursor@0.3.12
 	xkbcommon-dl@0.4.2
 	xkeysym@0.2.1
 	xml-rs@0.8.29
 	yoke@0.8.4
 	yoke-derive@0.8.4
-	zbus@6.5.0
-	zbus_macros@6.5.0
-	zbus_utils@6.1.0
+	zbus@6.6.0
+	zbus_macros@6.6.0
+	zbus_utils@6.2.0
 	zcheapstr@1.4.0
-	zerocopy@0.8.64
-	zerocopy-derive@0.8.64
+	zerocopy@0.8.66
+	zerocopy-derive@0.8.66
 	zerofrom@0.1.8
 	zerofrom-derive@0.1.8
 	zeroize@1.9.2
@@ -672,10 +706,10 @@ CRATES="
 	zerotrie@0.2.5
 	zerovec@0.11.9
 	zerovec-derive@0.11.7
-	zlib-rs@0.6.8
+	zlib-rs@0.6.9
 	zmij@1.0.23
 	zruntime@0.2.4
-	zune-core@0.5.3
+	zune-core@0.5.4
 	zune-jpeg@0.5.15
 "
 
