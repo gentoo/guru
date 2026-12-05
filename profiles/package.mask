@@ -19,6 +19,17 @@
 # New entries go on top.
 
 # Lucio Sauer <watermanpaint@posteo.net> (2026-12-05)
+# Remnants of the Hypr suite, where in the first case, development has
+# ceased upstream two years ago and the second one is unmaintained
+# downstream.
+# The Hypr suite on Gentoo moved to
+# https://codeberg.org/hyproverlay/hyproverlay.git.
+# Removal on 2027-01-05. Bug #975157, #975177, #945222, #975810
+gui-apps/hyprnome
+gui-apps/hyprswitch
+# gui-apps/hyprmoncfg -- waiting for an answer from inactive maintainer
+
+# Lucio Sauer <watermanpaint@posteo.net> (2026-12-05)
 # This plugin has reached end of life and will receive no updates absent
 # critical security issues. It got incorporated into
 # >=net-mail/dovecot-2.4.x. Please upgrade.
