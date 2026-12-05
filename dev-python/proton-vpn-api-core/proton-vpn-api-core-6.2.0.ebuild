@@ -475,7 +475,7 @@ python_install() {
 	distutils-r1_python_install
 
 	into $(python_get_sitedir)/proton/vpn/
-	newlib.so target/release/libproton_vpn_platform.so platform.abi3.so
+	newlib.so "$(cargo_target_dir)"/libproton_vpn_platform.so platform.abi3.so
 }
 
 python_test() {
