@@ -12,7 +12,7 @@ else
 	inherit verify-sig
 	SRC_URI="https://codeberg.org/emersion/${PN}/releases/download/v${PV}/${P}.tar.gz
 		verify-sig? ( https://codeberg.org/emersion/${PN}/releases/download/v${PV}/${P}.tar.gz.sig )
-		https://github.com/ingenarel/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
+		https://github.com/gentoo-golang-dist/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
 	"
 	VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/openpgp-keys/emersion.asc"
 	BDEPEND="verify-sig? ( sec-keys/openpgp-keys-emersion )"
