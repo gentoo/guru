@@ -5,6 +5,10 @@
                 <name>Torben Kahnert</name>
                 <email>torben@tmak2002.dev</email>
         </maintainer>
+        <maintainer type="person">
+                <name>HelixNebula</name>
+                <email>gentoo.vcm40p@helixnebula.tech</email>
+        </maintainer>
         <upstream>
                 <bugs-to>https://github.com/GrapheneOS/hardened_malloc/issues/</bugs-to>
                 <changelog>https://github.com/GrapheneOS/hardened_malloc/releases</changelog>
