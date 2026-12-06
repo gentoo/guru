@@ -20,7 +20,7 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	>=dev-libs/tfdn-1.12.0:=[ssl]
+	>=dev-libs/tfdn-1.14.0:=[ssl]
 	gui? (
 		media-libs/libsdl3
 		X? ( x11-libs/libX11 )
