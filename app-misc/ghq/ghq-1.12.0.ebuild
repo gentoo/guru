@@ -14,7 +14,7 @@ if [[ "${PV}" == 9999 ]]; then
 else
 	SRC_URI="
 		https://github.com/x-motemen/ghq/archive/v${PV}.tar.gz -> ${P}.tar.gz
-		https://github.com/ingenarel/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
+		https://github.com/gentoo-golang-dist/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
 	"
 	KEYWORDS="~amd64"
 	#bump the CURRENT_REVISION on the next release
