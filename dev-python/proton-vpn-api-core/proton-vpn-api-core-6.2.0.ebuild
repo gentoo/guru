@@ -394,7 +394,7 @@ HOMEPAGE="https://github.com/ProtonVPN/python-proton-vpn-api-core"
 # Package and missing submodule
 SRC_URI="
 	https://github.com/ProtonVPN/python-proton-vpn-api-core/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/ProtonVPN/protun/archive/refs/tags/v2.2.1.tar.gz -> protun.tar.gz
+	https://github.com/ProtonVPN/protun/archive/refs/tags/v2.2.1.tar.gz -> protun-2.2.1.tar.gz
 "
 # Dependent crates
 SRC_URI+="
