@@ -75,12 +75,6 @@ dev-python/ascim
 dev-python/asyncinotify
 dev-python/devtools
 
-# Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-19)
-# Hard depend on systemd
-# archived by the owner on May 3, 2026
-# Removal after 2026-11-19
-sys-power/envycontrol
-
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
 # Removal not before 2027-01-29
