@@ -20,7 +20,7 @@ KEYWORDS="~amd64"
 IUSE="test"
 
 RESTRICT="test"
-PROPERTIES="test_network"
+PROPERTIES="test? ( test_network )"
 
 BDEPEND="
 	test? (
