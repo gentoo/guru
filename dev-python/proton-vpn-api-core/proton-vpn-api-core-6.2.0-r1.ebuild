@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_EXT=1
 PYTHON_COMPAT=( python3_{13,14} )
 
 CRATES="
@@ -427,6 +428,7 @@ KEYWORDS="~amd64"
 DEPEND="
 	net-libs/libmnl
 	net-libs/libnftnl
+	dev-python/dbus-fast[${PYTHON_USEDEP}]
 "
 
 RDEPEND="
@@ -472,16 +474,22 @@ src_compile() {
 python_install() {
 	distutils-r1_python_install
 
-	into $(python_get_sitedir)/proton/vpn/
-	newlib.so "$(cargo_target_dir)"/libproton_vpn_platform.so platform.abi3.so
+	# `cp` is used here as `new*`/`*into` don't correctly install
+	# to that directory (plus trigger pkgcheck warnings)
+	cp	"$(cargo_target_dir)"/libproton_vpn_platform.so \
+		"${D}"/"$(python_get_sitedir)"/proton/vpn/platform.abi3.so || die
 }
 
 python_test() {
-	# VPN connection cannot be tested within sandbox
+	# These violate the sandboxed environment
+	# (rely on your actual internet subsystem)
 	local EPYTEST_IGNORE=(
-		tests/connection
-		tests/core/refresher
-		tests/core/test_{connection,settings}.py
+		tests/python/test_logging.py
+		tests/python/connection
+		tests/python/core/refresher
+		tests/python/core/test_{connection,settings}.py
+		tests/python/core/test_usage.py
+		tests/python/networkmanager
 	)
 
 	XDG_RUNTIME_DIR="${T}/python_test" epytest
