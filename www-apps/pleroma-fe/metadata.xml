@@ -5,4 +5,8 @@
 		<email>contact@hacktivis.me</email>
 		<name>Haelwenn (lanodan) Monnier</name>
 	</maintainer>
+	<maintainer type="person">
+		<email>phantasm+gentoo@phnt.org</email>
+		<name>Phantasm</name>
+	</maintainer>
 </pkgmetadata>
