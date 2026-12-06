@@ -5,13 +5,12 @@
 
 EAPI=8
 
-LLVM_COMPAT=( 22 )
-RUST_MIN_VER="1.96.0"
+RUST_MIN_VER="1.98.0"
 declare -A GIT_CRATES=(
-	[html2gtk]="https://gitlab.com/news-flash/html2gtk;b2ea44c9cab8f8d5f25961dd530fcf12d00c223c;html2gtk-%commit%"
+	[html2gtk]="https://gitlab.com/news-flash/html2gtk;cd2664b55b56e3efc91f512607d1f8a8a82d9b82;html2gtk-%commit%"
 )
 
-inherit cargo gnome2-utils llvm-r2 meson xdg
+inherit cargo gnome2-utils meson xdg
 
 DESCRIPTION="RSS reader that complements web-based feed services"
 HOMEPAGE="
@@ -25,16 +24,16 @@ LICENSE="GPL-3"
 # Dependent crate licenses
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD
-	CDLA-Permissive-2.0 GPL-3+ ISC MIT MPL-2.0 UoI-NCSA Unicode-3.0
+	CDLA-Permissive-2.0 GPL-3+ IJG ISC MIT MPL-2.0 UoI-NCSA Unicode-3.0
 	Unlicense ZLIB
+	|| ( 0BSD CC0-1.0 )
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 DEPEND="
 	dev-db/sqlite:3
-	>=dev-libs/glib-2.86:2
-	dev-libs/libxml2:=
+	>=dev-libs/glib-2.88:2
 	dev-libs/openssl:=
 	>=gui-libs/gtk-4.22:4[wayland]
 	gui-libs/gtksourceview:5
@@ -48,6 +47,7 @@ DEPEND="
 	>=net-libs/webkit-gtk-2.42.0:6
 	virtual/libintl
 	x11-libs/cairo
+	x11-libs/pango
 	kernel_linux? ( sys-libs/libseccomp )
 "
 RDEPEND="
@@ -65,14 +65,12 @@ BDEPEND="
 	dev-util/blueprint-compiler
 	sys-devel/gettext
 	virtual/pkgconfig
-	$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}')
 "
 
 # Rust-binaries: LDFLAGS aren't always respected
 QA_FLAGS_IGNORED="usr/bin/io.gitlab.news_flash.NewsFlash"
 
 pkg_setup() {
-	llvm-r2_pkg_setup
 	rust_pkg_setup
 }
 
@@ -88,6 +86,9 @@ src_prepare() {
 }
 
 src_configure() {
+	local emesonargs=(
+		-Dlibc=$(usex elibc_glibc true false)
+	)
 	export CARGO_NET_OFFLINE=true
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	meson_src_configure
