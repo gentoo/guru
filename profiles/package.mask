@@ -47,12 +47,6 @@ acct-user/whoogle
 # Removal on 2026-12-24
 net-mail/mox-bin
 
-# dsaf <ghostyn678+git@gmail.com> (2026-11-01)
-# Archived upstream.
-# No reverse dependencies.
-# Removal on 2026-12-01.
-gui-apps/labwc-tweaks-gtk
-
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
 # Removal not before 2027-01-29
