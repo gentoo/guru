@@ -13,7 +13,7 @@ CRATES="
 	aho-corasick@1.1.3
 	anyhow@1.0.104
 	ar@0.9.0
-	bpaf@0.9.27
+	bpaf@0.9.28
 	bpaf_derive@0.5.26
 	camino@1.1.11
 	capstone-sys@0.18.0
