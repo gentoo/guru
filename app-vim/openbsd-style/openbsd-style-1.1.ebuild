@@ -6,10 +6,10 @@ EAPI=8
 VIM_PLUGIN_VIM_VERSION="7.1"
 inherit vim-plugin
 
-MY_PN=${PN%-style}
+COMMIT="ada52fd8f1660def82270ff5d970a7f5e52afcf3"
 DESCRIPTION="vim plugin: indent code according to the OpenBSD and FreeBSD style(9)"
 HOMEPAGE="https://wiki.freebsd.org/DevTools"
-SRC_URI="https://cvsweb.openbsd.org/cgi-bin/cvsweb/~checkout~/ports/editors/vim/files/${MY_PN}.vim?rev=${PV} -> ${P}.vim"
+SRC_URI="https://github.com/openbsd/ports/raw/${COMMIT}/editors/vim/files/openbsd.vim -> ${P}.vim"
 
 LICENSE="BSD-2"
 SLOT="0"
