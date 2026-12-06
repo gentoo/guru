@@ -57,7 +57,6 @@ gui-apps/labwc-tweaks-gtk
 # Dependencies of net-misc/maestral, marked for removal.
 # Not used by anything else.
 # Removal on 2026-12-01.
-dev-python/survey
 dev-python/sphinx-paramlinks
 
 # David Roman <stkw0@disroot.org> (2026-05-21)
