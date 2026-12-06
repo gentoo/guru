@@ -81,13 +81,6 @@ dev-python/devtools
 # Removal after 2026-11-19
 sys-power/envycontrol
 
-# Paul Zander <negril.nx+gentoo@gmail.com> (2026-10-03)
-# Unmaintained
-# Doesn't build with dev-libs/libcsv::gentoo (requires pkgconfig)
-# Doesn't fetch because it was renamed upstream #975791
-# Removal after 2026-11-03
-dev-db/psequel
-
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
 # Removal not before 2027-01-29
