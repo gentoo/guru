@@ -8,7 +8,7 @@ inherit go-module shell-completion
 DESCRIPTION="Render markdown on the CLI, with pizzazz!"
 HOMEPAGE="https://github.com/charmbracelet/glow"
 SRC_URI="https://github.com/charmbracelet/glow/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/ingenarel/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
+	https://github.com/gentoo-golang-dist/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
 "
 
 LICENSE="MIT"
