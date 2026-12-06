@@ -9,14 +9,14 @@ PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 linux-info
 
-DESCRIPTION="Helper tool for developing and building postmarketOS"
+DESCRIPTION="Sophisticated chroot / build / flash tool to develop and install Nura"
 HOMEPAGE="
-	https://wiki.postmarketos.org/wiki/Pmbootstrap
-	https://gitlab.postmarketos.org/postmarketOS/pmbootstrap
+	https://wiki.nura.eco/wiki/Pmbootstrap
+	https://gitlab.nura.eco/nura/pmbootstrap
 "
-SRC_URI="https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/archive/${PV}/${P}.tar.bz2"
+SRC_URI="https://gitlab.nura.eco/nura/pmbootstrap/-/archive/${PV}/${P}.tar.bz2"
 
-LICENSE="GPL-3"
+LICENSE="GPL-3+"
 SLOT="0"
 
 # According to upstream README either x86, amd64 or arm64 are required. I
@@ -26,7 +26,9 @@ SLOT="0"
 KEYWORDS="-alpha ~amd64 -arm -hppa -ppc -ppc64 -riscv -sparc"
 RESTRICT="mirror"
 
+# see docs/installation.rst
 RDEPEND="
+	dev-libs/openssl
 	dev-vcs/git
 	sys-fs/multipath-tools
 "
@@ -47,7 +49,7 @@ pkg_pretend() {
 	fi
 }
 
-# Without this, emerge errors with an "EPYTHON not set" error.
 pkg_setup() {
+	linux-info_pkg_setup
 	python-single-r1_pkg_setup
 }
