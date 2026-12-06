@@ -1,13 +1,14 @@
 certificate version 0.1
-pusher bsign 1796541721 +0000
-pushee git+ssh://git.gentoo.org/repo/proj/guru.git
-nonce 1796541720-6d7057cb5dca0c52ce2f7cd22c7d96ddeb85a50f
+pusher D7475BA08F7705F5 1796556928 +0100
+pushee git.gentoo.org:repo/proj/guru.git
+nonce 1796556928-7317a87647cdc1d537c3a28471c2648311a7aeb6
 
-f5270c2020e118ccea2692afda6ba7048e769329 7bf3434a5957a74f43c5cbdda0f9a9903b587daf refs/heads/dev
+7bf3434a5957a74f43c5cbdda0f9a9903b587daf ea2924a446a197ca7ef904a0c4b3664b4b48d524 refs/heads/dev
 -----BEGIN PGP SIGNATURE-----
 
-iQB1BAAWCgAdFiEEjD55F1aufU07zBtm31Q0Qt3ez5QFAmsVDRkACgkQ31Q0Qt3ez5QLJQD+NORe
-ysrK2d5n+cDx/a7ALFy52xYra4lkVUMumylArecA/0Nsmsm9ljzq8kaLPKzPAg0R2F1Y5xWrdqhR
-SYQATkUO
-=3C0c
+iJEEABYKADkWIQQTKccLsTyR2+jUC2fXR1ugj3cF9QUCaxVIgBsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIACgkQ10dboI93BfUXtAEA/rsiEhBd03l1iSvyBzXY
+1ySkPIQ7wmCxDblLRR+OgUEA/19JQBxM8Fn4q3EO7NWf4wDGan1YdUQOfaBneJTs
+phYO
+=zfpl
 -----END PGP SIGNATURE-----
