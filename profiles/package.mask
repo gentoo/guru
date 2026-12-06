@@ -18,6 +18,11 @@
 
 # New entries go on top.
 
+# Anna (cybertailor) Vyalkova <cyber+gentoo@sysrq.in> (2026-12-06)
+# Unmaintained in ::guru.
+# Removal on 2027-01-29.
+net-p2p/gridcoin
+
 # Lucio Sauer <watermanpaint@posteo.net> (2026-12-05)
 # Remnants of the Hypr suite, where in the first case, development has
 # ceased upstream two years ago and the second one is unmaintained
