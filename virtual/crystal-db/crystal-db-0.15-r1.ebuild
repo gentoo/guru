@@ -14,7 +14,7 @@ RDEPEND="
 	<dev-crystal/crystal-db-0.16
 	postgres? (
 		>=dev-crystal/crystal-pg-0.31
-		<dev-crystal/crystal-pg-0.32
+		<dev-crystal/crystal-pg-0.33
 	)
 	sqlite? (
 		>=dev-crystal/crystal-sqlite3-0.24.0
