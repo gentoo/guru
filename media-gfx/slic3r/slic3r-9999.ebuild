@@ -42,6 +42,7 @@ RDEPEND="
 	dev-libs/expat
 	dev-libs/miniz:=
 	dev-perl/Encode-Locale[${PERL_USEDEP}]
+	dev-perl/local-lib[${PERL_USEDEP}]
 	dev-perl/Moo[${PERL_USEDEP}]
 	gui-libs/gtk
 	media-libs/admesh
