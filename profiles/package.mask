@@ -73,7 +73,6 @@ net-misc/maestral-qt
 dev-libs/zfp
 dev-python/ascim
 dev-python/asyncinotify
-dev-python/devtools
 
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
