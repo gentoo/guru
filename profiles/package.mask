@@ -65,7 +65,6 @@ dev-python/sphinx-paramlinks
 # >=dev-python/dropbox-dev-python/dropbox-12.2.2
 # Removal on 2026-12-01.
 net-misc/maestral
-net-misc/maestral-qt
 
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
