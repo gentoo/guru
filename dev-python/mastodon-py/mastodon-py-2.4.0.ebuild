@@ -6,6 +6,8 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 PYPI_PN="Mastodon.py"
+PYPI_VERIFY_REPO="https://github.com/halcy/Mastodon.py"
+
 inherit distutils-r1 pypi
 
 DESCRIPTION="Python wrapper for the Mastodon API"
@@ -17,7 +19,7 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="blurhash crypt grapheme"
+IUSE="blurhash crypt grapheme websocket"
 
 RDEPEND="
 	>=dev-python/decorator-4.0.0[${PYTHON_USEDEP}]
@@ -31,12 +33,20 @@ RDEPEND="
 	grapheme? (
 		>=dev-python/grapheme-0.7.2[${PYTHON_USEDEP}]
 	)
+	websocket? (
+		dev-python/websocket-client[${PYTHON_USEDEP}]
+	)
 "
 BDEPEND="
 	test? (
+		>=dev-python/blurhash-1.1.4[${PYTHON_USEDEP}]
+		>=dev-python/cryptography-1.6.0[${PYTHON_USEDEP}]
+		>=dev-python/grapheme-0.7.2[${PYTHON_USEDEP}]
+		>=dev-python/http-ece-1.0.5[${PYTHON_USEDEP}]
 		dev-python/python-magic[${PYTHON_USEDEP}]
 		dev-python/pytz[${PYTHON_USEDEP}]
 		dev-python/vcrpy[${PYTHON_USEDEP}]
+		dev-python/websocket-client[${PYTHON_USEDEP}]
 	)
 "
 
@@ -53,9 +63,5 @@ distutils_enable_sphinx docs \
 	dev-python/sphinx-rtd-theme
 
 python_test() {
-	local EPYTEST_IGNORE=()
-	use grapheme ||
-		EPYTEST_IGNORE+=( tests/test_status_length.py )
-
 	epytest -o addopts=
 }
