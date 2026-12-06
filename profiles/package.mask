@@ -67,11 +67,6 @@ dev-python/sphinx-paramlinks
 net-misc/maestral
 net-misc/maestral-qt
 
-# David Roman <stkw0@disroot.org> (2026-10-31)
-# Unmaintained and/or abandoned. Not compatible with py3.13 or higher
-# Removal after 2026-11-31
-dev-libs/zfp
-
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
 # Removal not before 2027-01-29
