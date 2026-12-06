@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>cedk@gentoo.org</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">flake8-isort</remote-id>
+		<remote-id type="github">gforcada/flake8-isort</remote-id>
+	</upstream>
+</pkgmetadata>
