@@ -53,12 +53,6 @@ net-mail/mox-bin
 # Removal on 2026-12-01.
 gui-apps/labwc-tweaks-gtk
 
-# Viorel Munteanu <ceamac@gentoo.org> (2026-11-01)
-# Dependencies of net-misc/maestral, marked for removal.
-# Not used by anything else.
-# Removal on 2026-12-01.
-dev-python/sphinx-paramlinks
-
 # David Roman <stkw0@disroot.org> (2026-05-21)
 # Depends on masked Qt5. Progress is being done, see #975836
 # Removal not before 2027-01-29
