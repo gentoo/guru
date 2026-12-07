@@ -6,10 +6,10 @@ inherit go-module desktop systemd xdg
 
 DESCRIPTION="geteduroam Linux client" #TODO: replace with a better description, this is currently what upstream has.
 HOMEPAGE="https://github.com/geteduroam/linux-app https://get.eduroam.org/"
-SRC_URI="https://github.com/geteduroam/linux-app/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
-# pkgcheck complains about this but this isn't from upstream, because
-# upstream doesn't bundle their vendor tarbal in their releases
-SRC_URI+=" https://codeberg.org/AshyPinguin/vendor-tarballs/releases/download/${P}/${P}-vendor.tar.xz"
+SRC_URI="
+	https://github.com/geteduroam/linux-app/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/gentoo-golang-dist/${PN}/releases/download/${PV}/${P}-vendor.tar.xz
+"
 S="${WORKDIR}/linux-app-${PV}"
 
 # BSD-3 is the license of the project rest are depend.
