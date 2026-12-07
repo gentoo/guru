@@ -13,7 +13,7 @@ CRATES="
 inherit cargo shell-completion desktop xdg
 
 DESCRIPTION="A beautiful and configurable TUI client for MPD"
-HOMEPAGE="https://mierak.github.io/rmpc/"
+HOMEPAGE="https://rmpc.mierak.dev/"
 LICENSE="BSD"
 
 # Dependent crate licenses
