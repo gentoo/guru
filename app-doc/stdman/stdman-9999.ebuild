@@ -1,7 +1,7 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 DESCRIPTION="Formatted C++ stdlib man pages (cppreference)"
 HOMEPAGE="https://github.com/jeaye/stdman https://cppreference.com"
