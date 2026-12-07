@@ -5,16 +5,10 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.88.0"
+RUST_MIN_VER="1.97.1"
 
-# apply-crates-fixes start
-LLVM_COMPAT=( {19..22} )
-# apply-crates-fixes end
-CRATES=" "
-
-# apply-crates-fixes start
-inherit llvm-r2
-# apply-crates-fixes end
+CRATES="
+"
 
 inherit cargo shell-completion desktop xdg
 
@@ -24,8 +18,8 @@ LICENSE="BSD"
 
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD CC0-1.0 CDLA-Permissive-2.0 ISC LGPL-3+ MIT
-	UoI-NCSA openssl Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
+	Apache-2.0 BSD CC0-1.0 CDLA-Permissive-2.0 ISC LGPL-3+ MIT
+	Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
 "
 
 if [[ "${PV}" == *9999* ]]; then
@@ -33,6 +27,7 @@ if [[ "${PV}" == *9999* ]]; then
 	EGIT_REPO_URI="https://github.com/mierak/${PN}"
 else
 	SRC_URI="https://github.com/mierak/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+		https://github.com/ingenarel/${PN}/releases/download/v${PV}/${P}-crates.tar.xz
 		${CARGO_CRATE_URIS}"
 	KEYWORDS="~amd64"
 	RESTRICT="mirror"
@@ -40,11 +35,7 @@ fi
 
 SLOT="0"
 # apply-crates-fixes start
-DEPEND="
-	$(llvm_gen_dep 'llvm-runtimes/compiler-rt-sanitizers:${LLVM_SLOT}[libfuzzer]')
-"
 BDEPEND="
-	$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}')
 	virtual/pkgconfig
 "
 # apply-crates-fixes end
@@ -61,9 +52,6 @@ src_unpack() {
 }
 # apply-crates-fixes start
 src_compile(){
-	CUSTOM_LIBFUZZER_PATH="$(clang --print-file-name "libclang_rt.fuzzer-${CHOST%%-*}.a" )"
-	[[ -f "${CUSTOM_LIBFUZZER_PATH}" ]] || die "trying to set CUSTOM_LIBFUZZER_PATH failed"
-	export CUSTOM_LIBFUZZER_PATH
 	export AWS_LC_SYS_CFLAGS="${CFLAGS} -O0"
 	# aws-lc-sys bundles aws-lc, which bundles quite a lot of dependencies, jitterentropy among them
 	# https://github.com/aws/aws-lc-rs/issues/936 -> "Please add support to use system-provided aws-lc library"
@@ -74,7 +62,7 @@ src_compile(){
 # apply-crates-fixes end
 
 src_install() {
-	cargo_src_install
+	dobin "$(cargo_target_dir)/${PN}"
 	einstalldocs
 	doman target/man/*
 	newbashcomp target/completions/"${PN}".bash "${PN}"
