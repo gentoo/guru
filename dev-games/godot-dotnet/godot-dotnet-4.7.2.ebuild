@@ -235,7 +235,7 @@ IUSE="
 	+gui pulseaudio raycast speech test +sdl +theora +tools +udev +upnp
 	+vulkan wayland +webp
 "
-REQUIRED_USE="wayland? ( gui )"
+REQUIRED_USE="wayland? ( gui ) tools"
 # TODO: tests still need more figuring out
 RESTRICT="test"
 
