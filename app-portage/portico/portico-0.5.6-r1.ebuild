@@ -19,8 +19,10 @@ KEYWORDS="~amd64"
 BDEPEND=">=dev-lang/go-1.25.0"
 
 RDEPEND="
+	app-admin/sudo
 	app-eselect/eselect-repository
 	app-portage/gentoolkit
+	sys-apps/portage
 "
 
 src_compile() {
