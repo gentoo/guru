@@ -333,7 +333,7 @@ DEPEND="
 "
 
 RDEPEND="${DEPEND}
-	!x11-terms/alacritty
+	!gui-terms/alacritty
 	media-libs/mesa[X?,wayland?]
 	virtual/zlib
 	sys-libs/ncurses:0
