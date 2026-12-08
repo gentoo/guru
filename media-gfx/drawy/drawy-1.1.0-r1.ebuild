@@ -6,7 +6,7 @@ EAPI=8
 ECM_HANDBOOK="forceoptional"
 KFMIN="6.19.0"
 QTMIN="6.10.0"
-KDE_ORG_COMMIT="0974febca42e3722b77dbb150967ee4bfab064a8" # it is tagged but no release
+KDE_ORG_COMMIT="9619187240c70538906be8c01c9c4a97fd882685" # it is tagged but no release
 inherit kde.org ecm xdg
 
 DESCRIPTION="Your handy, infinite brainstorming tool!"
