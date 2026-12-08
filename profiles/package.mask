@@ -18,6 +18,14 @@
 
 # New entries go on top.
 
+# Paul Zander <negril.nx+gentoo@gmail.com> (2026-12-08)
+# unmaintained, fast moving, not maintainable in ::guru
+# Leave mask in place til further notice
+# Removal after 2026-12-15
+app-office/gridcraft
+app-office/pdfcraft
+app-office/wordcraft
+
 # Anna (cybertailor) Vyalkova <cyber+gentoo@sysrq.in> (2026-12-06)
 # Unmaintained in ::guru.
 # Removal on 2027-01-29.
