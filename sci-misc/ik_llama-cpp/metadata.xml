@@ -13,10 +13,11 @@
 		<email>gilles.dartiguelongue@esiee.org</email>
 		<name>Gilles Dartiguelongue</name>
 	</maintainer>
-	<use>
-		<flag name="rocm">Build a HIP (ROCm) backend</flag>
-	</use>
 	<upstream>
 		<remote-id type="github">ikawrakow/ik_llama.cpp</remote-id>
 	</upstream>
+	<use>
+		<flag name="openssl">Use openssl to support HTTPS</flag>
+		<flag name="rocm">Build a HIP (ROCm) backend</flag>
+	</use>
 </pkgmetadata>
