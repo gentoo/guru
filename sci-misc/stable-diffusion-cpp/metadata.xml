@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
+	<maintainer type="person">
+		<email>candrews@gentoo.org</email>
+		<name>Craig Andrews</name>
+	</maintainer>
+	<maintainer type="person">
+		<email>negril.nx+gentoo@gmail.com</email>
+		<name>Paul Zander</name>
+	</maintainer>
+	<maintainer type="person">
+		<email>gilles.dartiguelongue@esiee.org</email>
+		<name>Gilles Dartiguelongue</name>
+	</maintainer>
 	<upstream>
 		<remote-id type="github">leejet/stable-diffusion.cpp</remote-id>
 	</upstream>
@@ -11,8 +23,4 @@
 		<flag name="rocm">Build a HIP (ROCm) backend</flag>
 		<flag name="webm">Support the webm audiovisual media file format</flag>
 	</use>
-	<maintainer type="person">
-		<email>candrews@gentoo.org</email>
-		<name>Craig Andrews</name>
-	</maintainer>
 </pkgmetadata>
