@@ -133,6 +133,6 @@ src_install() {
 	exeinto /usr/bin
 	newexe - slic3r <<-EOF || die
 		#!/bin/sh
-		exec /usr/bin/perl -I/usr/libexec/slic3r/lib /usr/libexec/slic3r/slic3r.pl "\$@"
+		exec ${EPREFIX}/usr/bin/perl -I${EPREFIX}/usr/libexec/slic3r/lib ${EPREFIX}/usr/libexec/slic3r/slic3r.pl "\$@"
 	EOF
 }
