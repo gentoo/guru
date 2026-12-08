@@ -432,8 +432,8 @@ src_compile() {
 	"${EPYTHON}" modules/mono/build_scripts/build_assemblies.py \
 		--godot-output-dir "${S}/bin" \
 		--precision="$(usex double-precision double single)" \
-		$(usex debug --dev-debug "") \
-		$(usex deprecated "" --no-deprecated) \
+		$(usev debug --dev-debug) \
+		$(usev !deprecated --no-deprecated) \
 		--push-nupkgs-local="${T}/.nuget/packages" \
 		|| die "Failed to build mono assemblies"
 }
