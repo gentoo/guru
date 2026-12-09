@@ -15,7 +15,7 @@ VK_BOOTSTRAP_VER="1.4.328"
 # Check subprojects/vulkan-headers.wrap for this value
 VK_HEADERS_VER="1.4.346"
 # Check subprojects/vkroots.wrap for this value
-VKROOTS_COMMIT="5106d8a0df95de66cc58dc1ea37e69c99afc9540"
+VKROOTS_COMMIT="20733b938267dcac60f6ac105dbb757f9cc8df9c"
 # Check subprojects/wlr-protocols.wrap for this value
 WLR_PROTOCOLS_COMMIT="bf4fc79abc359eea5a0edec0ac6d4a2b2955f82a"
 
@@ -140,7 +140,7 @@ src_prepare() {
 	mv packagefiles/vkroots/* vkroots || die
 	pushd vkroots || die
 	eapply ../packagefiles/vkroots-queue-flags.patch || die
-	eapply ../packagefiles/vkroots-shared-lock.patch || die
+	eapply ../packagefiles/vkroots-inline.patch || die
 	popd || die
 	mv packagefiles/vk-bootstrap/* vk-bootstrap || die
 	mv packagefiles/wlr-protocols/* wlr-protocols-${WLR_PROTOCOLS_COMMIT} || die

@@ -215,6 +215,20 @@ index 69bc3ee1..dfaf6e99 100644
  #include <vector>
  #include <drm/drm_fourcc.h>
 
+diff --git a/mangohud-next/ipc/work_signal.h b/mangohud-next/ipc/work_signal.h
+index 3858f20d..0ad80819 100644
+--- a/mangohud-next/ipc/work_signal.h
++++ b/mangohud-next/ipc/work_signal.h
+@@ -4,7 +4,7 @@
+ #include <cerrno>
+ #include <cstdint>
+ #include <poll.h>
+-#include <sd-bus.h>
++#include <basu/sd-bus.h>
+ #include <sys/eventfd.h>
+ #include <time.h>
+ #include "../server/common/helpers.hpp"
+
 diff --git a/mangohud-next/ipc/meson.build b/mangohud-next/ipc/meson.build
 index abc50776..b25058e6 100644
 --- a/mangohud-next/ipc/meson.build
