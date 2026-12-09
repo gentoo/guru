@@ -229,17 +229,7 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64"
 
-BDEPEND="
-	virtual/pkgconfig
-	>=dev-build/meson-1.8.0
-	dev-libs/appstream
-	dev-libs/appstream-glib
-	sys-auth/polkit
-"
-
-DEPEND="${RDEPEND}"
-
-RDEPEND+="
+RDEPEND="
 	>=dev-libs/glib-2.75.0:2
 	>=gui-libs/gtk-4.17.1:4
 	>=gui-libs/libadwaita-1.8_alpha:1
@@ -248,13 +238,17 @@ RDEPEND+="
 	x11-libs/gdk-pixbuf
 	x11-libs/pango
 	net-libs/libsoup:3.0
-	"
+	sys-auth/polkit
+"
 
-QA_FLAGS_IGNORED="
-	usr/bin/resources
-	usr/libexec/resources/resources-kill
-	usr/libexec/resources/resources-processes
-	usr/libexec/resources/resources-adjust
+DEPEND="${RDEPEND}"
+
+BDEPEND="
+	virtual/pkgconfig
+	>=dev-build/meson-1.8.0
+	dev-libs/appstream
+	dev-libs/appstream-glib
+	sys-devel/gettext
 "
 
 src_prepare() {
