@@ -143,5 +143,6 @@ DEPEND="
 	x11-libs/libxkbcommon
 "
 RDEPEND="${DEPEND}"
+BDEPEND="virtual/pkgconfig"
 
 QA_FLAGS_IGNORED="usr/bin/canoe"
