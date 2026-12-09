@@ -20,7 +20,9 @@ LICENSE="GPL-3"
 SLOT="0"
 
 DEPEND=">=dev-libs/libevdev-1.12.0"
-RDEPEND=${DEPEND}
+RDEPEND="${DEPEND}
+	virtual/udev
+"
 BDEPEND="virtual/pkgconfig"
 
 CONFIG_CHECK="~I2C_CHARDEV"
