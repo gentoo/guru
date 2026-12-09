@@ -18,6 +18,13 @@
 
 # New entries go on top.
 
+# ruby R53 <ruby.53@tutamail.com> (2026-12-09)
+# Package got deprecated by upstream as its functionality got merged into
+# dev-python/proton-vpn-api-core, since version 4.14.0 (released December
+# 2025).
+# Removal on 2027-01-09
+dev-python/proton-vpn-network-manager
+
 # Paul Zander <negril.nx+gentoo@gmail.com> (2026-12-08)
 # unmaintained, fast moving, not maintainable in ::guru
 # Leave mask in place til further notice
@@ -94,10 +101,3 @@ sys-libs/gcompat
 # (See also top comment)
 # Sorry for the inconvenience.
 app-office/lotus123r3
-
-# ruby R53 <ruby.53@tutamail.com> (2026-12-09)
-# Package got deprecated by upstream as its functionality got merged into
-# dev-python/proton-vpn-api-core, since version 4.14.0 (released December
-# 2025).
-# Removal on 2027-01-09
-dev-python/proton-vpn-network-manager
