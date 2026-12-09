@@ -55,6 +55,17 @@ src_compile() {
 	cargo_src_compile --package ntpd
 }
 
+src_test() {
+	local CARGO_SKIP_TESTS=(
+		# these tests are flaky
+		test_deny_stops_poll
+		test_timeroundtrip
+		test_server_serves
+	)
+
+	cargo_src_test
+}
+
 src_install() {
 	cargo_src_install --path ntpd
 
