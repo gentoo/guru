@@ -361,6 +361,7 @@ BDEPEND="
 "
 
 pkg_setup() {
+	[[ ${MERGE_TYPE} == binary ]] && return
 	python-any-r1_pkg_setup
 	use mono && dotnet-pkg_pkg_setup
 }
@@ -417,9 +418,7 @@ src_compile() {
 		progress=no
 		verbose=yes
 
-		target=$(usex tools editor template_$(usex debug{,} release))
 		dev_build=$(usex debug)
-		tests=$(usex tools $(usex test)) # bakes in --test in final binary
 
 		# TODO?: libgodot requires a separate build given the executable
 		# the library are mutally exculsive and so, unless we really need
@@ -440,7 +439,6 @@ src_compile() {
 		udev=$(usex udev)
 		use_sowrap=no
 		use_volk=no # unnecessary when linking directly to libvulkan
-		vulkan=$(usex gui $(usex vulkan))
 		wayland=$(usex wayland)
 		# TODO: retry to add optional USE=X, wayland support is new
 		# and gui build is not well wired to handle USE="-X wayland" yet
@@ -455,7 +453,6 @@ src_compile() {
 		builtin_brotli=no
 		builtin_certs=no
 		builtin_clipper2=yes # not packaged
-		builtin_embree=$(usex !gui yes $(usex !tools yes $(usex !raycast)))
 		builtin_enet=yes # bundled copy is patched for IPv6+DTLS support
 		builtin_freetype=no
 		builtin_glslang=yes #879111 (for now, may revisit if more stable)
@@ -485,9 +482,6 @@ src_compile() {
 		# modules with optional dependencies, "possible" to disable more but
 		# gets messy and breaks all sorts of features (expected enabled)
 		module_mono_enabled=$(usex mono)
-		# note raycast is only enabled on amd64+arm64 and USE should
-		# be masked for other keywords if added, see raycast/config.py
-		module_raycast_enabled=$(usex gui $(usex tools $(usex raycast)))
 		module_theora_enabled=$(usex theora)
 		module_upnp_enabled=$(usex upnp)
 		module_webp_enabled=$(usex webp)
@@ -498,6 +492,41 @@ src_compile() {
 		optimize=custom
 		use_static_cpp=no
 	)
+
+	if use tools; then
+		esconsargs+=( target=editor )
+	elif use debug; then
+		esconsargs+=( target=template_debug )
+	else
+		esconsargs+=( target=template_release )
+	fi
+
+	# bakes in --test in final binary
+	if use tools && use test; then
+		esconsargs+=( tests=yes )
+	else
+		esconsargs+=( tests=no )
+	fi
+
+	if use gui && use vulkan; then
+		esconsargs+=( vulkan=yes )
+	else
+		esconsargs+=( vulkan=no )
+	fi
+
+	if use gui && use tools && use raycast; then
+		esconsargs+=( builtin_embree=no )
+	else
+		esconsargs+=( builtin_embree=yes )
+	fi
+
+	# note raycast is only enabled on amd64+arm64 and USE should
+	# be masked for other keywords if added, see raycast/config.py
+	if use gui && use tools && use raycast; then
+		esconsargs+=( module_raycast_enabled=yes )
+	else
+		esconsargs+=( module_raycast_enabled=no )
+	fi
 
 	escons "${esconsargs[@]}"
 
@@ -520,8 +549,8 @@ src_compile() {
 		"${EPYTHON}" modules/mono/build_scripts/build_assemblies.py \
 			--godot-output-dir "${S}/bin" \
 			--precision="$(usex double-precision double single)" \
-			$(usex debug --dev-debug "") \
-			$(usex deprecated "" --no-deprecated) \
+			$(usev debug --dev-debug) \
+			$(usev !deprecated --no-deprecated) \
 			--push-nupkgs-local="${T}/.nuget/packages" \
 			|| die "Failed to build mono assemblies"
 	fi
