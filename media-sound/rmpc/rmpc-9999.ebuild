@@ -42,6 +42,8 @@ BDEPEND="
 
 DOCS=( README.md CHANGELOG.md )
 
+QA_FLAGS_IGNORED="usr/bin/${PN}"
+
 src_unpack() {
 	if [[ "${PV}" == *9999* ]];then
 		git-r3_src_unpack
