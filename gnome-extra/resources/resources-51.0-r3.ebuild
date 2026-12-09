@@ -274,6 +274,11 @@ src_configure() {
 
 src_install() {
 	meson_src_install
+
+	# https://gitlab.gnome.org/GNOME/Incubator/resources/-/work_items/737
+	sed -i -E \
+		-e '/^Keywords/s/(Resources|Systeembronnen|Ressources|Erőforrások|Baliabideak|Recursos|Risorse|Kaynaklar|Resurse|resurssit|منابع|资源|Ресурсы|Zasoby|Resurser|Zdroje|viri|ressorsas);//gi' \
+		"${ED}/usr/share/applications/org.gnome.Resources.desktop" || die
 }
 
 pkg_postinst() {
