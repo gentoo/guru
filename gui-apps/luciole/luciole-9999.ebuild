@@ -24,6 +24,7 @@ IUSE="debug test"
 RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
+	>=dev-cpp/tomlplusplus-3.4.0
 	app-arch/libarchive:=
 	app-arch/xz-utils
 	dev-libs/glib:2
@@ -44,11 +45,9 @@ COMMON_DEPEND="
 "
 DEPEND="
 	${COMMON_DEPEND}
-	>=dev-cpp/tomlplusplus-3.4.0
 	>=dev-libs/stb-20240201
 	>=dev-libs/wayland-protocols-1.49
 	dev-cpp/nlohmann_json
-	test? ( media-libs/libwebp:= )
 "
 RDEPEND="
 	${COMMON_DEPEND}
@@ -65,6 +64,7 @@ BDEPEND="
 		app-arch/7zip
 		app-text/poppler[utils]
 		dev-libs/glib:2
+		media-libs/libwebp
 		media-video/ffmpeg[x264]
 		sys-apps/dbus
 	)
@@ -75,7 +75,8 @@ pkg_pretend() {
 }
 
 pkg_setup() {
-	[[ ${MERGE_TYPE} != binary ]] && tc-check-min_ver gcc 14
+	[[ ${MERGE_TYPE} == binary ]] && return
+	tc-check-min_ver gcc 14
 	use test && python-any-r1_pkg_setup
 }
 
@@ -121,6 +122,7 @@ pkg_postinst() {
 	optfeature "DNS-SD discovery" "gnome-base/gvfs[zeroconf]"
 	optfeature "removable drives" "gnome-base/gvfs[udisks]"
 	optfeature "admin:// access" "gnome-base/gvfs[policykit]"
+	optfeature "iOS devices" "gnome-base/gvfs[ios]"
 
 	optfeature_header
 	optfeature "video thumbnails and metadata" media-video/ffmpeg
