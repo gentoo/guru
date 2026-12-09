@@ -94,3 +94,10 @@ sys-libs/gcompat
 # (See also top comment)
 # Sorry for the inconvenience.
 app-office/lotus123r3
+
+# ruby R53 <ruby.53@tutamail.com> (2026-12-09)
+# Package got deprecated by upstream as its functionality got merged into
+# dev-python/proton-vpn-api-core, since version 4.14.0 (released December
+# 2025).
+# Removal on 2027-01-09
+dev-python/proton-vpn-network-manager
