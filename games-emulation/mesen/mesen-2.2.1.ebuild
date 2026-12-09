@@ -68,7 +68,7 @@ S="${WORKDIR}/MesenCE-${PV}"
 
 LICENSE="GPL-3+ MIT public-domain"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64"
 
 RDEPEND="
 	dev-libs/libevdev
