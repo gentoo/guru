@@ -71,6 +71,12 @@ src_install() {
 }
 
 src_test() {
+	local -a EMESON_SKIP_TESTS=(
+		# requires working EGL on Wayland, fails headless (needs real GPU/DRI)
+		# https://github.com/noctalia-dev/noctalia-greeter/issues/176
+		greeter-frame-loop
+	)
+
 	LIBGL_ALWAYS_SOFTWARE=1 meson_src_test
 }
 
