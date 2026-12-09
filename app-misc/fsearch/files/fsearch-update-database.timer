@@ -1,0 +1,9 @@
+[Unit]
+Description=FSearch - Periodically update database
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=6h
+
+[Install]
+WantedBy=default.target

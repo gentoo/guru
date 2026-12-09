@@ -1,0 +1,8 @@
+# https://github.com/cboxdoerfer/fsearch/wiki/Database-update
+# heavily modified
+[Unit]
+Description=FSearch - Update database
+
+[Service]
+Type=oneshot
+ExecStart=fsearch --update-database
