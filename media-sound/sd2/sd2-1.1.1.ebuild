@@ -33,4 +33,4 @@ RDEPEND="
 	media-libs/libsndfile:=
 "
 DEPEND="${RDEPEND}"
-BDEPEND="test? ( media-sound/sox )"
+BDEPEND="test? ( media-sound/sox[flac] )"
