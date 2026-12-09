@@ -361,7 +361,6 @@ BDEPEND="
 "
 
 pkg_setup() {
-	[[ ${MERGE_TYPE} == binary ]] && return
 	python-any-r1_pkg_setup
 	use mono && dotnet-pkg_pkg_setup
 }
@@ -514,18 +513,18 @@ src_compile() {
 		esconsargs+=( vulkan=no )
 	fi
 
-	if use gui && use tools && use raycast; then
-		esconsargs+=( builtin_embree=no )
-	else
-		esconsargs+=( builtin_embree=yes )
-	fi
-
 	# note raycast is only enabled on amd64+arm64 and USE should
 	# be masked for other keywords if added, see raycast/config.py
 	if use gui && use tools && use raycast; then
-		esconsargs+=( module_raycast_enabled=yes )
+		esconsargs+=(
+			builtin_embree=no
+			module_raycast_enabled=yes
+		)
 	else
-		esconsargs+=( module_raycast_enabled=no )
+		esconsargs+=(
+			builtin_embree=yes
+			module_raycast_enabled=no
+		)
 	fi
 
 	escons "${esconsargs[@]}"
