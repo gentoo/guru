@@ -6,6 +6,7 @@
 EAPI=8
 
 CRATES="
+	libwebp-sys@0.14.2
 "
 
 RUST_MIN_VER="1.90"
@@ -18,6 +19,7 @@ SRC_URI="
 	https://github.com/getzola/zola/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 	https://github.com/gentoo-crate-dist/zola/releases/download/v${PV}/${P}-crates.tar.xz
+	${CARGO_CRATE_URIS}
 "
 
 # Code prior to version 0.22 is MIT
@@ -45,6 +47,22 @@ BDEPEND="virtual/pkgconfig"
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.22.1-always-build-manpages.patch
 )
+
+src_prepare() {
+	default
+
+	# update libwebp-sys in webp crate
+	local libwebp_PV=0.14.2 webp_P=webp-0.3.1
+
+	sed -i "s/0.9.3/${libwebp_PV}/" \
+		"${ECARGO_VENDOR}/${webp_P}"/Cargo.toml || die
+
+	cargo_update_crates "${ECARGO_VENDOR}/${webp_P}"/Cargo.toml
+
+	# now default to dynamic linking
+	sed -i "/${libwebp_PV}/a features = [\"system-dylib\"]" \
+		"${ECARGO_VENDOR}/${webp_P}"/Cargo.toml || die
+}
 
 src_configure() {
 	# Use system libraries
