@@ -12,38 +12,33 @@ HOMEPAGE="
 	https://github.com/MikePopoloski/slang
 "
 
-if [[ "${PV}" == "9999" ]] ; then
-	inherit git-r3
-	EGIT_REPO_URI="https://github.com/MikePopoloski/${PN}.git"
-else
-	SRC_URI="https://github.com/MikePopoloski/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
-	S="${WORKDIR}/${P}"
-fi
+SRC_URI="https://github.com/MikePopoloski/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/${P}"
 
 LICENSE="MIT"
 SLOT="0"
+KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
 IUSE="python test"
 REQUIRED_USE=" ${PYTHON_REQUIRED_USE} "
 RESTRICT="!test? ( test )"
 
 RDEPEND="
 	${PYTHON_DEPS}
-	$(python_gen_cond_dep '
-		>=dev-python/pybind11-2.10[${PYTHON_USEDEP}]
-	')
-	>=dev-libs/libfmt-12.1:=
+	dev-cpp/tomlplusplus
+	>=dev-libs/boost-1.87
+	>=dev-libs/libfmt-12:=
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
-	>=dev-libs/libfmt-12.1
-	test? ( >=dev-cpp/catch-3.13:0 )
+	test? ( >=dev-cpp/catch-3.16:0 )
+	$(python_gen_cond_dep '
+		dev-python/nanobind[${PYTHON_USEDEP}]
+	')
 "
 
 PATCHES=(
-	# bug 975580
-	"${FILESDIR}/${PN}-11.0-catch2-3.13.patch"
-	"${FILESDIR}/${PN}-11.0-fmt-12.2.patch"
+	"${FILESDIR}/${PN}-12.1-export-literalbase.patch"
+	"${FILESDIR}/${PN}-12.1-nanobind-non-split.patch"
 )
 
 src_prepare() {
@@ -53,17 +48,25 @@ src_prepare() {
 src_configure() {
 	python_setup
 	local mycmakeargs=(
-		-D CMAKE_INSTALL_LIBDIR="${EPREFIX}/usr/$(get_libdir)"
+		-D CMAKE_INSTALL_LIBDIR="$(get_libdir)"
 		-D BUILD_SHARED_LIBS=ON
 		-D SLANG_INCLUDE_PYLIB=$(usex python)
 		-D SLANG_INCLUDE_TESTS=$(usex test)
 		-D SLANG_USE_MIMALLOC=OFF
+		-D SLANG_USE_SYSTEM_FMT=ON
+		-D SLANG_USE_SYSTEM_BOOST=ON
+		-D SLANG_USE_SYSTEM_TOMLPLUSPLUS=ON
 	)
 	cmake_src_configure
 }
 
 src_install() {
 	cmake_src_install
+
+	# pkg-config consumers do not inherit the CMake target's
+	# SLANG_USE_SYSTEM_BOOST definition.
+	sed -i 's|^Cflags: |Cflags: -DSLANG_USE_SYSTEM_BOOST |' \
+		"${ED}/usr/share/pkgconfig/sv-lang.pc" || die
 
 	if use python; then
 		# CMake installs pyslang files flat into /usr/; relocate them into
@@ -73,6 +76,7 @@ src_install() {
 		mv "${D}"/usr/pyslang* "${pydir}" || die
 		mv "${D}"/usr/__init__.py "${pydir}" || die
 		mv "${D}"/usr/py.typed "${pydir}" || die
+		mv "${D}"/usr/*.pyi "${pydir}" || die
 		python_optimize "${D}/$(python_get_sitedir)"
 	fi
 }
