@@ -1,4 +1,4 @@
-# Copyright 2025 Gentoo Authors
+# Copyright 2025-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -20,8 +20,8 @@ HOMEPAGE="https://sr.ht/~sircmpwn/hare-update"
 LICENSE="EUPL-1.2"
 SLOT="0"
 
-# binaries are hare-built
-QA_FLAGS_IGNORED="usr/bin/.*"
+# binary is hare-built
+QA_FLAGS_IGNORED="usr/libexec/hare/hare-update"
 
 src_prepare() {
 	default
