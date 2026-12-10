@@ -21,7 +21,7 @@ else
 	M_PN=Satty
 	SRC_URI="
 		https://github.com/Satty-org/Satty/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-		https://github.com/ingenarel/Satty/releases/download/v${PV}/${M_PN}-${PV}-crates.tar.xz ->
+		https://github.com/gentoo-crate-dist/Satty/releases/download/v${PV}/${M_PN}-${PV}-crates.tar.xz ->
 		${P}-crates.tar.xz
 		${CARGO_CRATE_URIS}
 	"
