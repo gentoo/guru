@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 LLVM_COMPAT=( {18..21} )
 
 inherit cmake python-any-r1 llvm-r2
@@ -22,6 +22,7 @@ RDEPEND="
 	dev-libs/boost:=
 	dev-libs/libffi:=
 	dev-lang/tcl:=
+	dev-python/click
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}=
 	')
