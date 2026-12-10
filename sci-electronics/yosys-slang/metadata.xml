@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>vowstar@gmail.com</email>
+		<name>Huang Rui</name>
+	</maintainer>
+	<upstream>
+		<bugs-to>https://github.com/povik/sv-elab/issues</bugs-to>
+		<remote-id type="github">povik/sv-elab</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		SystemVerilog frontend for Yosys built on the slang library. The ebuild
+		installs the slang.so plugin into the Yosys plugin directory and uses
+		the system slang and fmt libraries instead of the bundled submodules.
+	</longdescription>
+	<longdescription lang="zh">
+		基于 slang 库的 Yosys SystemVerilog 前端。该 ebuild 把 slang.so 插件安装到
+		Yosys 插件目录，并使用系统 slang 与 fmt 库而不是内置子模块。
+	</longdescription>
+</pkgmetadata>

@@ -1,0 +1,18 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -65,14 +65,13 @@
+ endif()
+ 
+ set(SLANG_USE_MIMALLOC OFF)
+-add_subdirectory(third_party/slang)
++find_package(slang CONFIG REQUIRED)
+ 
+ # We're statically linking slang (and fmt) into our plugin, which itself is a shared library.
+ # Unless we build the dependencies as PIC, linking will fail.
+ if (TARGET fmt)
+     set_target_properties(fmt PROPERTIES POSITION_INDEPENDENT_CODE ${BUILD_AS_PLUGIN})
+ endif()
+-set_target_properties(slang_slang PROPERTIES POSITION_INDEPENDENT_CODE ${BUILD_AS_PLUGIN})
+ 
+ add_subdirectory(src)
+ 
