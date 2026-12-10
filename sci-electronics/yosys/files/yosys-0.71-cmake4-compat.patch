@@ -1,0 +1,16 @@
+--- a/libs/cxxopts/test/add-subdirectory-test/CMakeLists.txt	2024-02-20 00:39:52.000000000 -0800
++++ b/libs/cxxopts/test/add-subdirectory-test/CMakeLists.txt	2026-12-10 01:13:51.843230787 -0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.1)
++cmake_minimum_required(VERSION 3.10)
+ 
+ project(cxxopts-test)
+ 
+--- a/libs/cxxopts/test/find-package-test/CMakeLists.txt	2024-02-20 00:39:52.000000000 -0800
++++ b/libs/cxxopts/test/find-package-test/CMakeLists.txt	2026-12-10 01:13:51.843322374 -0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.1)
++cmake_minimum_required(VERSION 3.10)
+ 
+ project(cxxopts-test)
+ 

@@ -41,8 +41,9 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-0.67-respect-flags.patch
-	"${FILESDIR}"/${PN}-0.67-cmake4-compat.patch
+	"${FILESDIR}"/${PN}-0.71-respect-flags.patch
+	"${FILESDIR}"/${PN}-0.71-cmake4-compat.patch
+	"${FILESDIR}"/${PN}-0.71-abc-no-lto.patch
 )
 
 pkg_setup() {

@@ -1,0 +1,10 @@
+--- a/cmake/YosysAbc.cmake	2026-11-11 22:59:14.000000000 -0800
++++ b/cmake/YosysAbc.cmake	2026-12-10 01:19:09.652278214 -0800
+@@ -80,6 +80,7 @@
+ 	)
+ 
+ 	target_safe_compile_options(${arg_LIBNAME} PRIVATE
++		-fno-lto
+ 		-fpermissive
+ 		-fno-exceptions
+ 		-Wno-write-strings
