@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 
-inherit distutils-r1 xdg
+inherit distutils-r1 xdg optfeature
 
 DESCRIPTION="A program to help you securely download and run Tor Browser"
 HOMEPAGE="https://gitlab.torproject.org/tpo/applications/torbrowser-launcher"
@@ -55,7 +55,6 @@ RDEPEND="
 	dev-python/requests[${PYTHON_USEDEP}]
 
 	app-crypt/gnupg
-	net-vpn/tor
 
 	${BROWSER_RDEPEND}
 "
@@ -70,8 +69,6 @@ distutils_enable_tests import-check
 
 pkg_postinst() {
 	xdg_pkg_postinst
-}
 
-pkg_postrm() {
-	xdg_pkg_postrm
+	optfeature "using tor to download the browser" net-vpn/tor
 }
