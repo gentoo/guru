@@ -112,7 +112,6 @@ src_install() {
 		LICENSES.chromium.html
 		beepertexts.png
 		resources/app.asar.unpacked/build/ff{mpeg,probe}
-		resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds/linuxmusl-x64.node
 		usr
 	)
 	rm -r "${toremove[@]}" || die
