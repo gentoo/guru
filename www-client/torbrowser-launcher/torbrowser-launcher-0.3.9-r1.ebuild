@@ -67,6 +67,15 @@ BDEPEND="
 
 distutils_enable_tests import-check
 
+src_install() {
+	distutils-r1_src_install
+
+	rm apparmor/license.txt
+	mv apparmor apparmor.d
+	insinto /etc
+	doins -r apparmor.d
+}
+
 pkg_postinst() {
 	xdg_pkg_postinst
 
