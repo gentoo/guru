@@ -1,0 +1,225 @@
+# Downstream patch: make the tree-sitter grammar imports optional.
+#
+# llm-git 6.0.2 declares 13 PyPI tree-sitter grammar modules and
+# tree-sitter-language-pack as hard dependencies. Most of these are not
+# available in ::gentoo as Python distributions, and GURU must not carry
+# dev-libs/tree-sitter-* shadows of packages that are in ::gentoo. Without
+# this patch llm-git cannot be installed from GURU with only ::gentoo
+# dependencies.
+#
+# Syntax-aware formatting is available only for grammars that are installed;
+# line-based formatting still works. The upstream test suite assumes the full
+# grammar set; the ebuild sets RESTRICT=test. Remove this patch when the
+# grammar Python bindings are in ::gentoo or upstream provides optional extras.
+diff --git a/lgit/rebase_workers.py b/lgit/rebase_workers.py
+index 419e036..6b2727f 100644
+--- a/lgit/rebase_workers.py
++++ b/lgit/rebase_workers.py
+@@ -689,8 +689,7 @@ def _apply_edits(file: TextFilePacket, units: Sequence[EditUnit], proposals: Pro
+         from .syntax_tree import parse
+ 
+         root = parse(data, "rust", allow_errors=True)
+-        assert root is not None
+-        issue = "invalid rust syntax" if root.has_error else None
++        issue = "invalid rust syntax" if root is not None and root.has_error else None
+     else:
+         issue = validate_scoped_syntax(file.path, data)
+     if issue and (
+diff --git a/lgit/syntax_tree.py b/lgit/syntax_tree.py
+index df549e4..2b309da 100644
+--- a/lgit/syntax_tree.py
++++ b/lgit/syntax_tree.py
+@@ -7,26 +7,28 @@ The line lexer in [`reformat`](reformat.py) cannot see that such a reorder is fo
+ 
+ from __future__ import annotations
+ 
++import importlib
+ from collections.abc import Callable
+ from dataclasses import dataclass
+ from functools import cache
++from types import ModuleType
+ from typing import TypeIs, get_args
+ 
+-import tree_sitter_c
+-import tree_sitter_c_sharp
+-import tree_sitter_cpp
+-import tree_sitter_go
+-import tree_sitter_html
+-import tree_sitter_java
+-import tree_sitter_javascript
+-import tree_sitter_kdl
+-import tree_sitter_kotlin
+-import tree_sitter_python
+-import tree_sitter_rust
+-import tree_sitter_swift
+-import tree_sitter_typescript
+ from tree_sitter import Language, Node, Parser
+-from tree_sitter_language_pack import SupportedLanguage, get_parser
++
++
++def _load_grammar(name: str) -> ModuleType | None:
++    try:
++        return importlib.import_module(name)
++    except ImportError:
++        return None
++
++
++try:
++    from tree_sitter_language_pack import SupportedLanguage, get_parser
++except ImportError:
++    SupportedLanguage = str
++    get_parser = None
+ 
+ # A run item: `[start, end)` source lines, covering leading comments/attributes and a trailing comment.
+ type Item = tuple[int, int]
+@@ -42,29 +44,58 @@ class _Grammar:
+ 
+ 
+ _JS_ITEMS = frozenset({"import_statement"})
+-_GRAMMARS = {
+-    "rust": _Grammar(tree_sitter_rust.language, frozenset({"use_declaration", "extern_crate_declaration", "mod_item"})),
+-    "javascript": _Grammar(tree_sitter_javascript.language, _JS_ITEMS),
+-    "typescript": _Grammar(tree_sitter_typescript.language_typescript, _JS_ITEMS),
+-    "tsx": _Grammar(tree_sitter_typescript.language_tsx, _JS_ITEMS),
+-    "python": _Grammar(tree_sitter_python.language, frozenset({"import_statement", "import_from_statement"})),
+-    "go": _Grammar(tree_sitter_go.language, frozenset({"import_spec"})),
+-    "java": _Grammar(tree_sitter_java.language, frozenset({"import_declaration"})),
+-    "kotlin": _Grammar(tree_sitter_kotlin.language, frozenset({"import"})),
+-    "swift": _Grammar(tree_sitter_swift.language, frozenset({"import_declaration"})),
+-    "c_sharp": _Grammar(tree_sitter_c_sharp.language, frozenset({"using_directive"})),
+-    "c": _Grammar(tree_sitter_c.language, frozenset({"preproc_include"}), blank_breaks=True),
+-    "cpp": _Grammar(tree_sitter_cpp.language, frozenset({"preproc_include"}), blank_breaks=True),
+-    "html": _Grammar(tree_sitter_html.language),
+-    "kdl": _Grammar(tree_sitter_kdl.language),
+-}
++_GRAMMARS: dict[str, _Grammar] = {}
++
++
++def _add_grammar(
++    language: str,
++    module: str,
++    items: frozenset[str] = frozenset(),
++    *,
++    attr: str = "language",
++    blank_breaks: bool = False,
++) -> None:
++    mod = _load_grammar(module)
++    if mod is not None:
++        _GRAMMARS[language] = _Grammar(getattr(mod, attr), items, blank_breaks)
++
++
++_add_grammar(
++    "rust",
++    "tree_sitter_rust",
++    frozenset({"use_declaration", "extern_crate_declaration", "mod_item"}),
++)
++_add_grammar("javascript", "tree_sitter_javascript", _JS_ITEMS)
++_add_grammar(
++    "typescript", "tree_sitter_typescript", _JS_ITEMS, attr="language_typescript"
++)
++_add_grammar("tsx", "tree_sitter_typescript", _JS_ITEMS, attr="language_tsx")
++_add_grammar(
++    "python",
++    "tree_sitter_python",
++    frozenset({"import_statement", "import_from_statement"}),
++)
++_add_grammar("go", "tree_sitter_go", frozenset({"import_spec"}))
++_add_grammar("java", "tree_sitter_java", frozenset({"import_declaration"}))
++_add_grammar("kotlin", "tree_sitter_kotlin", frozenset({"import"}))
++_add_grammar("swift", "tree_sitter_swift", frozenset({"import_declaration"}))
++_add_grammar("c_sharp", "tree_sitter_c_sharp", frozenset({"using_directive"}))
++_add_grammar(
++    "c", "tree_sitter_c", frozenset({"preproc_include"}), blank_breaks=True
++)
++_add_grammar(
++    "cpp", "tree_sitter_cpp", frozenset({"preproc_include"}), blank_breaks=True
++)
++_add_grammar("html", "tree_sitter_html")
++_add_grammar("kdl", "tree_sitter_kdl")
+ # Nodes that belong to the item they precede (or, on the same line, follow).
+ _LEADERS = frozenset({"comment", "line_comment", "block_comment", "multiline_comment", "attribute_item"})
+ 
+ 
+ @cache
+-def _parser(grammar: str) -> Parser:
+-    return Parser(Language(_GRAMMARS[grammar].language()))
++def _parser(grammar: str) -> Parser | None:
++    spec = _GRAMMARS.get(grammar)
++    return Parser(Language(spec.language())) if spec is not None else None
+ 
+ 
+ @dataclass(slots=True)
+@@ -82,7 +113,8 @@ def _last_row(node: Node) -> int:
+ def _orders(node: Node, grammar: str) -> bool:
+     """Whether the order of `node` among its siblings is insignificant."""
+ 
+-    if node.type not in _GRAMMARS[grammar].items:
++    spec = _GRAMMARS.get(grammar)
++    if spec is None or node.type not in spec.items:
+         return False
+     if grammar == "rust" and node.type == "mod_item":
+         return node.child_by_field_name("body") is None
+@@ -93,6 +125,9 @@ def _orders(node: Node, grammar: str) -> bool:
+ 
+ 
+ def _runs_of(parent: Node, grammar: str) -> list[list[Item]]:
++    spec = _GRAMMARS.get(grammar)
++    if spec is None:
++        return []
+     runs: list[list[Item]] = []
+     run: _Run | None = None
+     leaders: list[Node] = []
+@@ -129,7 +164,7 @@ def _runs_of(parent: Node, grammar: str) -> list[list[Item]]:
+             close()
+         if not reorderable:
+             continue
+-        if run is not None and _GRAMMARS[grammar].blank_breaks and next_row > run.last_row + 1:
++        if run is not None and spec.blank_breaks and next_row > run.last_row + 1:
+             close()
+         if run is None:
+             run = _Run([])
+@@ -141,11 +176,16 @@ def _runs_of(parent: Node, grammar: str) -> list[list[Item]]:
+ 
+ def parse(text: str | bytes, grammar: str, *, allow_errors: bool = False) -> Node | None:
+     """Return a complete tree, or a recovery tree when requested for diagnostics."""
+-    root = _parser(grammar).parse(text.encode() if isinstance(text, str) else text).root_node
++    parser = _parser(grammar)
++    if parser is None:
++        return None
++    root = parser.parse(text.encode() if isinstance(text, str) else text).root_node
+     return None if root.has_error and not allow_errors else root
+ 
+ 
+-_PACKED_LANGUAGES = frozenset(get_args(SupportedLanguage))
++_PACKED_LANGUAGES = (
++    frozenset(get_args(SupportedLanguage)) if get_parser is not None else frozenset()
++)
+ 
+ 
+ def _is_packed_language(grammar: str) -> TypeIs[SupportedLanguage]:
+@@ -154,13 +194,15 @@ def _is_packed_language(grammar: str) -> TypeIs[SupportedLanguage]:
+ 
+ @cache
+ def _packed_parser(grammar: str) -> Parser:
+-    if not _is_packed_language(grammar):
++    if get_parser is None or not _is_packed_language(grammar):
+         raise ValueError(f"unregistered bundled grammar: {grammar}")
+     return get_parser(grammar)
+ 
+ 
+ def parse_packed(text: str, grammar: str) -> Node | None:
+     """Parse with an offline bundled grammar; reject incomplete or malformed trees."""
++    if get_parser is None or grammar not in _PACKED_LANGUAGES:
++        return None
+     root = _packed_parser(grammar).parse(text.encode()).root_node
+     return None if root.has_error else root
+ 
+@@ -170,6 +212,8 @@ def unordered_runs(root: Node, grammar: str) -> list[list[Item]]:
+ 
+     An intervening statement or a detached comment ends a run; blank lines end some languages' runs.
+     """
++    if grammar not in _GRAMMARS:
++        return []
+     runs: list[list[Item]] = []
+     stack = [root]
+     while stack:
