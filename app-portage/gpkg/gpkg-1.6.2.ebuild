@@ -39,6 +39,7 @@ CRATES="
 	cfg-expr@0.20.6
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
+	chacha20@0.10.2
 	chrono@0.4.44
 	color_quant@1.1.0
 	concurrent-queue@2.5.0
@@ -48,6 +49,7 @@ CRATES="
 	core-graphics@0.23.2
 	core-text@20.1.0
 	cpufeatures@0.2.17
+	cpufeatures@0.3.2
 	crc32fast@1.5.0
 	crossbeam-utils@0.8.21
 	crypto-common@0.1.7
@@ -99,7 +101,6 @@ CRATES="
 	gdk4@0.10.3
 	generic-array@0.14.7
 	getrandom@0.2.17
-	getrandom@0.3.4
 	getrandom@0.4.1
 	gettext-rs@0.7.7
 	gettext-sys@0.26.0
@@ -227,17 +228,17 @@ CRATES="
 	proc-macro-crate@3.4.0
 	proc-macro2@1.0.106
 	quick-xml@0.37.5
-	quinn-proto@0.11.13
+	quinn-proto@0.11.19
 	quinn-udp@0.5.14
 	quinn@0.11.9
 	quote@1.0.44
 	r-efi@5.3.0
+	rand@0.10.5
 	rand@0.8.5
-	rand@0.9.2
 	rand_chacha@0.3.1
-	rand_chacha@0.9.0
+	rand_core@0.10.1
 	rand_core@0.6.4
-	rand_core@0.9.5
+	rand_pcg@0.10.3
 	redox_syscall@0.5.18
 	redox_syscall@0.7.1
 	redox_users@0.4.6
@@ -252,7 +253,7 @@ CRATES="
 	rustc_version@0.4.1
 	rustix@1.1.4
 	rustls-pki-types@1.14.0
-	rustls-webpki@0.103.9
+	rustls-webpki@0.103.17
 	rustls@0.23.37
 	rustversion@1.0.22
 	ryu@1.0.23
