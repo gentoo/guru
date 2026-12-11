@@ -36,12 +36,20 @@ inherit distutils-r1
 # @DEFAULT_UNSET
 # @REQUIRED
 # @DESCRIPTION:
-# The path of the OpenAPI spec file relative to ${STAINLESS_SPEC_BASE_URI}.
+# If STAINLESS_LOCAL_SPEC is set, the local path to the OpenAPI spec file.
+# If STAINLESS_LOCAL_SPEC is unset, the path of the OpenAPI spec file relative
+# to ${STAINLESS_SPEC_BASE_URI} (deprecated).
+
+# @ECLASS_VARIABLE: STAINLESS_LOCAL_SPEC
+# @PRE_INHERIT
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# See STAINLESS_SPEC_PATH.
 
 # @ECLASS_VARIABLE: STAINLESS_SPEC_DISTNAME
 # @PRE_INHERIT
 # @DESCRIPTION:
-# The target filename of the OpenAPI spec file in ${DISTDIR}.
+# The target filename of the OpenAPI spec file in ${DISTDIR}. (deprecated)
 : "${STAINLESS_SPEC_DISTNAME:=${PN}-openapi-spec-${PV}.yml}"
 
 # @ECLASS_VARIABLE: STAINLESS_MOCK_SERVER_VERSION
@@ -103,8 +111,10 @@ STAINLESS_MOCK_SERVER_DISTFILES=()
 # The port the mock server actually bound to.
 
 _stainless_set_globals() {
-	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
-		die "STAINLESS_SPEC_PATH undefined."
+	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
+		[[ -n ${STAINLESS_SPEC_PATH} ]] ||
+			die "STAINLESS_SPEC_PATH undefined."
+	fi
 	[[ -n ${STAINLESS_MOCK_SERVER_VERSION} ]] ||
 		die "STAINLESS_MOCK_SERVER_VERSION undefined."
 	[[ -n ${STAINLESS_MOCK_SERVER_PACKAGE_JSON} ]] ||
@@ -113,10 +123,15 @@ _stainless_set_globals() {
 	local stdy_base_uri="https://registry.npmjs.org/@stdy"
 	local stdy_pv="${STAINLESS_MOCK_SERVER_VERSION}"
 
+	local spec_src_uri
+	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
+		spec_src_uri="${STAINLESS_SPEC_BASE_URI}/${STAINLESS_SPEC_PATH}
+			-> ${STAINLESS_SPEC_DISTNAME}"
+	fi
+
 	SRC_URI="
 		test? (
-			${STAINLESS_SPEC_BASE_URI}/${STAINLESS_SPEC_PATH}
-				-> ${STAINLESS_SPEC_DISTNAME}
+			${spec_src_uri}
 
 			${stdy_base_uri}/cli/-/cli-${stdy_pv}.tgz
 				-> stdy-cli-${stdy_pv}.npm.tgz
@@ -312,6 +327,21 @@ _stainless_wait_for_mock_server() {
 # @DESCRIPTION:
 # Start the mock server and wait for it to become ready.
 stainless_start_mock_server() {
+	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
+		die "STAINLESS_SPEC_PATH undefined."
+
+	local spec_file
+	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
+		spec_file="${DISTDIR}/${STAINLESS_SPEC_DISTNAME}"
+	elif [[ ${STAINLESS_SPEC_PATH} == /* ]]; then
+		spec_file="${STAINLESS_SPEC_PATH}"
+	else
+		spec_file="${S}/${STAINLESS_SPEC_PATH}"
+	fi
+
+	[[ -f ${spec_file} ]] ||
+		die "OpenAPI spec file not found: ${spec_file}"
+
 	if (( STAINLESS_MOCK_SERVER_PORT != 0 )); then
 		if _stainless_mock_server_health_check; then
 			die "Mock server address already in use"
@@ -328,7 +358,7 @@ stainless_start_mock_server() {
 		--validator-form-object-format=brackets \
 		--validator-query-object-format=brackets \
 		"${STAINLESS_MOCK_SERVER_EXTRA_ARGS[@]}" \
-		"${DISTDIR}/${STAINLESS_SPEC_DISTNAME}" &>"${T}/stainless-steady.log" &
+		"${spec_file}" &>"${T}/stainless-steady.log" &
 	STAINLESS_MOCK_SERVER_PID=${!}
 
 	_stainless_wait_for_mock_server
