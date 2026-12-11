@@ -49,7 +49,6 @@ COMMON_DEPEND="
 	dev-cpp/tomlplusplus
 	>=dev-qt/qtbase-${QTMIN}:6[concurrent,gui,network,opengl,vulkan,widgets,xml(+)]
 	>=dev-qt/qtnetworkauth-${QTMIN}:6
-	games-util/gamemode
 	media-gfx/qrencode:=
 	virtual/zlib:=
 "
@@ -119,5 +118,6 @@ pkg_postinst() {
 	# Original issue: https://github.com/PolyMC/PolyMC/issues/227
 	optfeature "old Minecraft (<= 1.12.2) support" x11-apps/xrandr
 
+	optfeature "built-in Feral Gamemode support" games-util/gamemode
 	optfeature "built-in MangoHud support" games-util/mangohud
 }
