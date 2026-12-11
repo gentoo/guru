@@ -18,6 +18,13 @@
 
 # New entries go on top.
 
+# Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-11)
+# Depend on dev-python/orjson, marked for removal.
+# Removal on 2027-01-09
+dev-python/litellm
+dev-python/lmnr
+dev-python/tom-swe
+
 # ruby R53 <ruby.53@tutamail.com> (2026-12-09)
 # Package got deprecated by upstream as its functionality got merged into
 # dev-python/proton-vpn-api-core, since version 4.14.0 (released December
