@@ -16,7 +16,10 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
-RDEPEND=">=dev-lang/ghc-8.6.3:="
+RDEPEND="
+	>=dev-lang/ghc-8.6.3:=
+	dev-libs/gmp
+"
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-1.10
 "
