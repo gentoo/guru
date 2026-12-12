@@ -5,6 +5,7 @@
     <email>kupravagoodman@proton.me</email>
     <name>Timur Kuprava</name>
   </maintainer>
+  <stabilize-allarches/>
   <upstream>
     <bugs-to>https://github.com/ful1e5/apple_cursor/issues</bugs-to>
     <remote-id type="github">ful1e5/apple_cursor</remote-id>
