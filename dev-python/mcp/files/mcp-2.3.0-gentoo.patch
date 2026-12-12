@@ -1,0 +1,88 @@
+diff --git a/tests/conftest.py b/tests/conftest.py
+index dd2cb709..b5623c52 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -14,11 +14,6 @@ from blockbuster import BlockBuster
+ # suite-wide. Set before logfire is imported anywhere.
+ os.environ.setdefault("LOGFIRE_DISTRIBUTED_TRACING", "true")
+ 
+-import opentelemetry.trace  # noqa: E402  (env var must be set before logfire import below)
+-from logfire.testing import CaptureLogfire  # noqa: E402
+-
+-import mcp.shared._otel  # noqa: E402
+-
+ # Load httpx2's lazy default transport before BlockBuster starts.
+ del _httpcore2
+ 
+@@ -42,6 +37,8 @@ def blockbuster() -> Iterator[None]:
+     bb.functions["io.BufferedReader.read"].can_block_in(
+         "mcp/server/mcpserver/utilities/types.py", ("to_image_content", "to_audio_content")
+     )
++    for func in bb.functions.values():
++        func.can_block_in("httpcore2/_ssl.py", "default_ssl_context")
+     bb.activate()
+     try:
+         yield
+@@ -74,21 +71,13 @@ async def _module_runner_lease(anyio_backend: str) -> AsyncIterator[None]:
+ 
+ 
+ @pytest.fixture(name="capfire")
+-def _capfire_isolated(capfire: CaptureLogfire) -> Iterator[CaptureLogfire]:
+-    """Override of logfire's `capfire` that scopes the MCP tracer to the test.
++def _capfire_missing() -> Iterator[None]:
++    pytest.skip("logfire unavailable")
+ 
+-    `capfire` installs a real tracer provider, and logfire's proxy machinery
+-    mutates the cached `mcp.shared._otel._tracer` to delegate to it for the
+-    rest of the process. Without isolation, every subsequent test in the same
+-    worker would emit real spans, and `send_raw_request` would inject a real
+-    `traceparent` into outbound `_meta`, breaking the interaction-suite
+-    snapshots that pin no `_meta` under a no-op tracer.
+ 
+-    Setup points `_tracer` at the now-live provider so MCP spans record;
+-    teardown replaces it with a `NoOpTracer`.
+-    """
+-    mcp.shared._otel._tracer = opentelemetry.trace.get_tracer_provider().get_tracer("mcp-python-sdk")
+-    try:
+-        yield capfire
+-    finally:
+-        mcp.shared._otel._tracer = opentelemetry.trace.NoOpTracer()
++# Fix TOCTOU port assignment issue
++# https://bugs.gentoo.org/979158
++def pytest_collection_modifyitems(items):
++    for item in items:
++        if hasattr(item.module, "server_port"):
++            item.add_marker(pytest.mark.xdist_group(name="toctou_fix"))
+diff --git a/tests/server/conftest.py b/tests/server/conftest.py
+index e0fa8ee9..7d836b94 100644
+--- a/tests/server/conftest.py
++++ b/tests/server/conftest.py
+@@ -1,9 +1,9 @@
+ """Shared fixtures for server-side tests."""
+ 
+ from collections.abc import Iterator
++from typing import Any
+ 
+ import pytest
+-from logfire.testing import CaptureLogfire, TestExporter
+ from opentelemetry.sdk.trace import ReadableSpan
+ 
+ 
+@@ -16,7 +16,7 @@ class SpanCapture:
+     `.name`, `.kind`, `.status`, `.attributes`, `.parent`, `.events`.
+     """
+ 
+-    def __init__(self, exporter: TestExporter) -> None:
++    def __init__(self, exporter: Any) -> None:
+         self._exporter = exporter
+ 
+     def clear(self) -> None:
+@@ -33,7 +33,7 @@ class SpanCapture:
+ 
+ 
+ @pytest.fixture
+-def spans(capfire: CaptureLogfire) -> Iterator[SpanCapture]:
++def spans(capfire: Any) -> Iterator[SpanCapture]:
+     """In-memory MCP span capture, cleared before and after each test.
+ 
+     Backed by the project-level `capfire` override (see `tests/conftest.py`),
