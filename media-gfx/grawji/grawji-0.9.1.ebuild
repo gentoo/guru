@@ -23,7 +23,7 @@ RDEPEND="
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/pygobject:3[${PYTHON_USEDEP}]
 	dev-python/pyusb[${PYTHON_USEDEP}]
-	>=dev-python/rawji-0.1.0_p20260920[${PYTHON_USEDEP}]
+	>=dev-python/rawji-1.1.2[${PYTHON_USEDEP}]
 	dev-python/rawpy[${PYTHON_USEDEP}]
 	gui-libs/gtk:4[introspection]
 	gui-libs/libadwaita:1[introspection]
