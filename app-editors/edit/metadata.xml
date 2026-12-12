@@ -5,6 +5,10 @@
 		<name>Jonas Frei</name>
 		<email>freijon@kagimail.com</email>
 	</maintainer>
+	<maintainer type="person">
+		<name>Hee-Suk Kim</name>
+		<email>hskim@dilluti0n.com</email>
+	</maintainer>
 	<upstream>
 		<remote-id type="github">microsoft/edit</remote-id>
 		<bugs-to>https://github.com/microsoft/edit/issues</bugs-to>
