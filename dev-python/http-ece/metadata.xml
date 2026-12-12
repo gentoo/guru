@@ -1,9 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<!-- maintainer-needed -->
 	<upstream>
 		<remote-id type="pypi">http-ece</remote-id>
 		<remote-id type="github">web-push-libs/encrypted-content-encoding</remote-id>
+		<maintainer>
+			<name>Martin Thomson</name>
+			<email>martin.thomson@gmail.com</email>
+		</maintainer>
 	</upstream>
 </pkgmetadata>
