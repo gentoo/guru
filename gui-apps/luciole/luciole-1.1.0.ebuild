@@ -48,6 +48,7 @@ DEPEND="
 	>=dev-libs/stb-20240201
 	>=dev-libs/wayland-protocols-1.49
 	dev-cpp/nlohmann_json
+	test? ( x11-libs/gdk-pixbuf:2[jpeg] )
 "
 RDEPEND="
 	${COMMON_DEPEND}
