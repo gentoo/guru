@@ -251,6 +251,14 @@ BDEPEND="
 	sys-devel/gettext
 "
 
+# Rust binaries built via Meson do not respect LDFLAGS
+QA_FLAGS_IGNORED="
+	usr/bin/resources
+	usr/libexec/resources/resources-kill
+	usr/libexec/resources/resources-processes
+	usr/libexec/resources/resources-adjust
+"
+
 src_prepare() {
 	default
 	sed -i \
@@ -271,7 +279,7 @@ src_install() {
 
 	# https://gitlab.gnome.org/GNOME/Incubator/resources/-/work_items/737
 	sed -i -E \
-		-e '/^Keywords/s/(Resources|Systeembronnen|Ressources|Erőforrások|Baliabideak|Recursos|Risorse|Kaynaklar|Resurse|resurssit|منابع|资源|Ресурсы|Zasoby|Resurser|Zdroje|viri|ressorsas);//gi' \
+		-e '/^Keywords/s/(Resources|Systeembronnen|Ressources|Erőforrások|Baliabideak|Recursos|Risorse|Kaynaklar|Resurse|resurssit|منابع|资源|Ресурсы|Zasoby|Resurser|Zdroje|viri|ressorsas|Πόροι|Ресурстар|Ресурси|משאבים);//gi' \
 		"${ED}/usr/share/applications/org.gnome.Resources.desktop" || die
 }
 
