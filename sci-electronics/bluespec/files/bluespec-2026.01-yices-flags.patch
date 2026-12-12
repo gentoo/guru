@@ -1,0 +1,21 @@
+diff -r a/src/Makefile b/src/Makefile
+--- a/src/Makefile	2026-12-12 08:43:39.538896166 -0800
++++ b/src/Makefile	2026-12-12 08:43:39.539598435 -0800
+@@ -701,7 +701,7 @@
+ ifeq ($(POSIXOS),linux)
+   PIC=-fPIC
+   STATIC=-static
+-  CPPFLAGS := $(CPPFLAGS) -DLINUX -U_FORTIFY_SOURCE
++  CPPFLAGS := $(CPPFLAGS) -DLINUX
+   CFLAGS += -fvisibility=hidden $(PTHREAD)
+   BIN_LDFLAGS= $(PTHREAD)
+   libyices_dynamic=$(libdir)/$(libyices_so)
+@@ -796,7 +796,7 @@
+ #
+ #
+ ifeq ($(YICES_MODE),release)
+-CFLAGS := $(CFLAGS) -O3 -fomit-frame-pointer $(NO_STACK_PROTECTOR)
++CFLAGS := $(CFLAGS) 
+ CPPFLAGS := $(CPPFLAGS) -DNDEBUG
+ else
+ ifeq ($(YICES_MODE),devel)

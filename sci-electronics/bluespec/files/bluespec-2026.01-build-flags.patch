@@ -1,0 +1,58 @@
+diff -r a/src/VPI/Makefile b/src/VPI/Makefile
+--- a/src/VPI/Makefile	2026-12-12 08:43:39.532499556 -0800
++++ b/src/VPI/Makefile	2026-12-12 08:43:39.535147257 -0800
+@@ -23,15 +23,13 @@
+ 	-Wpointer-arith \
+ 	-Wshadow \
+ 	-Wcast-qual \
+-	-Werror \
+ 	-Wno-shadow \
+-	-g \
+ 	-std=c99 \
+ 	-fPIC \
+ # vpi_user.h fails this check
+ #	-Wstrict-prototypes
+ 
+-COPT ?= -O3
++COPT ?=
+ CDEBUG ?=
+ CFLAGS += $(PROF) $(COPT) $(CDEBUG)
+ 
+diff -r a/src/bluesim/Makefile b/src/bluesim/Makefile
+--- a/src/bluesim/Makefile	2026-12-12 08:43:39.534445308 -0800
++++ b/src/bluesim/Makefile	2026-12-12 08:43:39.535408860 -0800
+@@ -42,23 +42,21 @@
+ 
+ # -------------------------
+ 
+-CFLAGS += -Wall -Wextra -Werror \
++CFLAGS += -Wall -Wextra \
+ 	-Wmissing-prototypes \
+ 	-Wstrict-prototypes \
+ 	-Wpointer-arith \
+ 	-Wshadow \
+ 	-Wcast-qual \
+ 	-Wno-unused-parameter \
+-	-g \
+ 	-std=c99 \
+         -D_FILE_OFFSET_BITS=64 \
+ 	-fPIC
+-CXXFLAGS += -Wall -Wextra -Werror \
++CXXFLAGS += -Wall -Wextra \
+ 	-Wpointer-arith \
+ 	-Wshadow \
+ 	-Wcast-qual \
+ 	-Wno-unused-parameter \
+-	-g \
+ 	-D_ISOC99_SOURCE \
+ 	-std=c++11 \
+         -D_FILE_OFFSET_BITS=64 \
+@@ -86,7 +84,7 @@
+ CXXFLAGS += -D_SVID_SOURCE
+ endif
+ 
+-COPT ?= -O3
++COPT ?=
+ CDEBUG ?= -UUSE_ENTER
+ CFLAGS += $(PROF) $(COPT) $(CDEBUG)
+ CXXFLAGS += $(PROF) $(COPT) $(CDEBUG) 

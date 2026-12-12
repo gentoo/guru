@@ -33,6 +33,8 @@ RDEPEND="
 	dev-haskell/strict-concurrency:0=
 	dev-haskell/syb:0=
 	dev-lang/tcl
+	dev-libs/gmp
+	dev-libs/libffi
 "
 
 DEPEND="
@@ -71,9 +73,9 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2022.01-libstp-stub-makefile.patch
+	"${FILESDIR}"/${PN}-2026.01-build-flags.patch
 )
 
-# Do not complain about CFLAGS etc since we don't use them
 QA_FLAGS_IGNORED="
 	usr/share/bsc/bsc-${PV}/bin/core/.*
 	usr/share/bsc/bsc-${PV}/lib/SAT/.*
@@ -85,6 +87,10 @@ src_prepare() {
 		rm -r "${S}"/src/vendor/yices/v2.6/yices2 || die
 		ln -s "${S_YICES}" "${S}"/src/vendor/yices/v2.6/yices2 || die
 	fi
+
+	pushd "${S_YICES}" || die
+	eapply "${FILESDIR}"/${PN}-2026.01-yices-flags.patch
+	popd
 
 	default
 }
