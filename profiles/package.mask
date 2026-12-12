@@ -18,6 +18,11 @@
 
 # New entries go on top.
 
+# Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-12)
+# Previously used by dev-util/google-antigravity-1.x. No current users.
+# Removal on 2027-01-12
+sec-keys/openpgp-keys-google-artifact-registry
+
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-11)
 # Depend on dev-python/orjson, marked for removal.
 # Removal on 2027-01-09. Bug #979324, #988262
