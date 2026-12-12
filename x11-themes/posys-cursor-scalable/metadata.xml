@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Filip Kobierski</name>
+		<email>fkobi@pm.me</email>
+	</maintainer>
+	<stabilize-allarches/>
+	<longdescription>
+		Michiel De Boer (Posy)'s infamous cursor theme, made scalable
+		with SVGs and packaged with the legacy XCursor format. It has
+		been extended to meet the Freedesktop's and W3C's CSS cursors
+		specification.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/Morxemplum/posys-cursor-scalable/issues</bugs-to>
+		<remote-id type="github">Morxemplum/posys-cursor-scalable</remote-id>
+	</upstream>
+	<use>
+		<flag name="mono">Install extra monochromatic versions of cursors</flag>
+	</use>
+</pkgmetadata>
