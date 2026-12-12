@@ -20,7 +20,7 @@
 
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-11)
 # Depend on dev-python/orjson, marked for removal.
-# Removal on 2027-01-09
+# Removal on 2027-01-09. Bug #979324, #988262
 dev-python/litellm
 dev-python/lmnr
 dev-python/tom-swe
