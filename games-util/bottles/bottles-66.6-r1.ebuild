@@ -39,7 +39,6 @@ RDEPEND="
 		dev-python/icoextract[${PYTHON_USEDEP}]
 		dev-python/idna[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]
-		dev-python/orjson[${PYTHON_USEDEP}]
 		dev-python/pathvalidate[${PYTHON_USEDEP}]
 		dev-python/pefile[${PYTHON_USEDEP}]
 		dev-python/pycairo[${PYTHON_USEDEP}]
