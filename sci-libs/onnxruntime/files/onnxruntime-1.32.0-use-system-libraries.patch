@@ -14,6 +14,15 @@ Signed-off-by: Pavel Sobolev <contact@paveloom.dev>
  )
  
  onnxruntime_fetchcontent_makeavailable(abseil_cpp)
+--- a/cmake/external/eigen.cmake
++++ b/cmake/external/eigen.cmake
+@@ -15,5 +15,6 @@ onnxruntime_fetchcontent_declare(
+     PATCH_COMMAND ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PATCH_EIGEN_S390X_WERROR} &&
+                   ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PATCH_EIGEN_PCMP_INT64}
+     EXCLUDE_FROM_ALL
++    FIND_PACKAGE_ARGS NAMES Eigen3
+ )
+ onnxruntime_fetchcontent_makeavailable(Eigen3)
 --- a/cmake/external/onnxruntime_external_deps.cmake
 +++ b/cmake/external/onnxruntime_external_deps.cmake
 @@ -304,10 +304,9 @@ if(NOT TARGET Boost::mp11)
