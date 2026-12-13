@@ -11,9 +11,8 @@
 # @DESCRIPTION:
 # The stainless-python eclass manages the building and testing of Python SDKs
 # generated via Stainless.
-# It automates fetching the OpenAPI spec, provisioning the steady mock server
-# from local npm packages, and managing the background mock server process
-# lifecycle during tests.
+# It automates provisioning the steady mock server from local npm packages,
+# and managing the background mock server process lifecycle during tests.
 
 case ${EAPI} in
 	8|9) ;;
@@ -25,32 +24,11 @@ _STAINLESS_PYTHON_ECLASS=1
 
 inherit distutils-r1
 
-# @ECLASS_VARIABLE: STAINLESS_SPEC_BASE_URI
-# @PRE_INHERIT
-# @DESCRIPTION:
-# The base URI for Stainless SDK OpenAPI spec files.
-: "${STAINLESS_SPEC_BASE_URI:=https://storage.googleapis.com/stainless-sdk-openapi-specs}"
-
 # @ECLASS_VARIABLE: STAINLESS_SPEC_PATH
-# @PRE_INHERIT
 # @DEFAULT_UNSET
 # @REQUIRED
 # @DESCRIPTION:
-# If STAINLESS_LOCAL_SPEC is set, the local path to the OpenAPI spec file.
-# If STAINLESS_LOCAL_SPEC is unset, the path of the OpenAPI spec file relative
-# to ${STAINLESS_SPEC_BASE_URI} (deprecated).
-
-# @ECLASS_VARIABLE: STAINLESS_LOCAL_SPEC
-# @PRE_INHERIT
-# @DEFAULT_UNSET
-# @DESCRIPTION:
-# See STAINLESS_SPEC_PATH.
-
-# @ECLASS_VARIABLE: STAINLESS_SPEC_DISTNAME
-# @PRE_INHERIT
-# @DESCRIPTION:
-# The target filename of the OpenAPI spec file in ${DISTDIR}. (deprecated)
-: "${STAINLESS_SPEC_DISTNAME:=${PN}-openapi-spec-${PV}.yml}"
+# The path to the OpenAPI spec file.
 
 # @ECLASS_VARIABLE: STAINLESS_MOCK_SERVER_VERSION
 # @PRE_INHERIT
@@ -111,10 +89,6 @@ STAINLESS_MOCK_SERVER_DISTFILES=()
 # The port the mock server actually bound to.
 
 _stainless_set_globals() {
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		[[ -n ${STAINLESS_SPEC_PATH} ]] ||
-			die "STAINLESS_SPEC_PATH undefined."
-	fi
 	[[ -n ${STAINLESS_MOCK_SERVER_VERSION} ]] ||
 		die "STAINLESS_MOCK_SERVER_VERSION undefined."
 	[[ -n ${STAINLESS_MOCK_SERVER_PACKAGE_JSON} ]] ||
@@ -123,16 +97,8 @@ _stainless_set_globals() {
 	local stdy_base_uri="https://registry.npmjs.org/@stdy"
 	local stdy_pv="${STAINLESS_MOCK_SERVER_VERSION}"
 
-	local spec_src_uri
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		spec_src_uri="${STAINLESS_SPEC_BASE_URI}/${STAINLESS_SPEC_PATH}
-			-> ${STAINLESS_SPEC_DISTNAME}"
-	fi
-
 	SRC_URI="
 		test? (
-			${spec_src_uri}
-
 			${stdy_base_uri}/cli/-/cli-${stdy_pv}.tgz
 				-> stdy-cli-${stdy_pv}.npm.tgz
 
@@ -337,9 +303,7 @@ stainless_start_mock_server() {
 		die "STAINLESS_SPEC_PATH undefined."
 
 	local spec_file
-	if [[ -z ${STAINLESS_LOCAL_SPEC} ]]; then
-		spec_file="${DISTDIR}/${STAINLESS_SPEC_DISTNAME}"
-	elif [[ ${STAINLESS_SPEC_PATH} == /* ]]; then
+	if [[ ${STAINLESS_SPEC_PATH} == /* ]]; then
 		spec_file="${STAINLESS_SPEC_PATH}"
 	else
 		spec_file="${S}/${STAINLESS_SPEC_PATH}"
