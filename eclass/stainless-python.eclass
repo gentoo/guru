@@ -348,6 +348,8 @@ stainless_start_mock_server() {
 		fi
 	fi
 
+	unset STAINLESS_MOCK_SERVER_PORT_ACTUAL
+
 	einfo "Starting mock server ..."
 
 	# Replicate the logic from scripts/mock --daemon
@@ -378,6 +380,8 @@ stainless_stop_mock_server() {
 		kill "${STAINLESS_MOCK_SERVER_PID}" || die
 		wait "${STAINLESS_MOCK_SERVER_PID}" 2>/dev/null
 	fi
+
+	unset STAINLESS_MOCK_SERVER_PID STAINLESS_MOCK_SERVER_PORT_ACTUAL
 }
 
 # @FUNCTION: stainless-python_pkg_setup
