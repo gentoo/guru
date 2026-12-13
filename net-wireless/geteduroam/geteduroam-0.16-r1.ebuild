@@ -8,7 +8,7 @@ DESCRIPTION="geteduroam Linux client" #TODO: replace with a better description, 
 HOMEPAGE="https://github.com/geteduroam/linux-app https://get.eduroam.org/"
 SRC_URI="
 	https://github.com/geteduroam/linux-app/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/gentoo-golang-dist/${PN}/releases/download/${PV}/${P}-vendor.tar.xz
+	https://github.com/gentoo-golang-dist/${PN}/releases/download/${PV}/${P}-vendor.tar.xz -> ${PF}-vendor.tar.xz
 "
 S="${WORKDIR}/linux-app-${PV}"
 
@@ -23,6 +23,11 @@ DEPEND="libnotify? ( x11-libs/libnotify )
 	net-misc/networkmanager"
 BDEPEND=">=dev-lang/go-1.25.0"
 RDEPEND="${DEPEND}"
+
+src_unpack() {
+	default
+	mv "${P}/vendor" "linux-app-${PV}" || die "Couldn't move vendor files to compile dir"
+}
 
 src_compile() {
 	ego build -o geteduroam-cli ./cmd/geteduroam-cli
