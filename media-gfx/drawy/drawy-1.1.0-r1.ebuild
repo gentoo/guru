@@ -28,5 +28,8 @@ DEPEND="
 	>=kde-frameworks/ki18n-${KFMIN}:6
 	>=kde-frameworks/syntax-highlighting-${KFMIN}:6
 	>=kde-frameworks/sonnet-${KFMIN}:6
+
+	>=kde-frameworks/kcolorscheme-${KFMIN}:6
+	app-arch/zstd
 "
 RDEPEND="${DEPEND}"
