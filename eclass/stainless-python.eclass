@@ -7,10 +7,10 @@
 # @AUTHOR:
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com>
 # @SUPPORTED_EAPIS: 8 9
-# @BLURB: Handle Python SDKs generated via Stainless.
+# @BLURB: Handle Python SDKs generated via Stainless/Castiron.
 # @DESCRIPTION:
 # The stainless-python eclass manages the building and testing of Python SDKs
-# generated via Stainless.
+# generated via Stainless or Castiron.
 # It automates provisioning the steady mock server from local npm packages,
 # and managing the background mock server process lifecycle during tests.
 
