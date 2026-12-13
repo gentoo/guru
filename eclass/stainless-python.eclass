@@ -243,12 +243,18 @@ _stainless_is_mock_server_running() {
 }
 
 # @FUNCTION: _stainless_mock_server_health_check
-# @USAGE:
+# @USAGE: <port>
 # @INTERNAL
 # @DESCRIPTION:
-# Call the mock server health check endpoint.
+# Call the mock server health check endpoint on the given port.
 _stainless_mock_server_health_check() {
-	local base_url="http://127.0.0.1:${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"
+	(( ${#} == 1 )) || die "Usage: ${FUNCNAME} <port>"
+
+	local port="${1}"
+	[[ ${port} =~ ^[1-9][0-9]*$ ]] && (( port <= 65535 )) ||
+		die "${FUNCNAME}: invalid port '${port}'"
+
+	local base_url="http://127.0.0.1:${port}"
 
 	# omit '|| die'; caller checks exit code
 	curl -sf "${base_url}/_x-steady/health" &>/dev/null
@@ -301,7 +307,7 @@ _stainless_wait_for_mock_server() {
 
 			# Confirm startup by connecting to health check endpoint
 			if [[ -n ${STAINLESS_MOCK_SERVER_PORT_ACTUAL} ]]; then
-				if _stainless_mock_server_health_check; then
+				if _stainless_mock_server_health_check "${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"; then
 					ready=1
 					break
 				fi
@@ -343,7 +349,7 @@ stainless_start_mock_server() {
 		die "OpenAPI spec file not found: ${spec_file}"
 
 	if (( STAINLESS_MOCK_SERVER_PORT != 0 )); then
-		if _stainless_mock_server_health_check; then
+		if _stainless_mock_server_health_check "${STAINLESS_MOCK_SERVER_PORT}"; then
 			die "Mock server address already in use"
 		fi
 	fi
