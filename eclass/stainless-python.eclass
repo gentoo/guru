@@ -295,20 +295,13 @@ _stainless_wait_for_mock_server() {
 }
 
 # @FUNCTION: stainless_start_mock_server
-# @USAGE:
+# @USAGE: <spec_file>
 # @DESCRIPTION:
 # Start the mock server and wait for it to become ready.
 stainless_start_mock_server() {
-	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
-		die "STAINLESS_SPEC_PATH undefined."
+	(( ${#} == 1 )) || die "Usage: ${FUNCNAME} <spec_file>"
 
-	local spec_file
-	if [[ ${STAINLESS_SPEC_PATH} == /* ]]; then
-		spec_file="${STAINLESS_SPEC_PATH}"
-	else
-		spec_file="${S}/${STAINLESS_SPEC_PATH}"
-	fi
-
+	local spec_file="${1}"
 	[[ -f ${spec_file} ]] ||
 		die "OpenAPI spec file not found: ${spec_file}"
 
@@ -396,9 +389,17 @@ stainless-python_src_unpack() {
 # @DESCRIPTION:
 # Implement the mock server setup, startup, test run, and shutdown logic.
 stainless-python_src_test() {
+	[[ -n ${STAINLESS_SPEC_PATH} ]] ||
+		die "STAINLESS_SPEC_PATH undefined."
+
 	stainless_setup_mock_server
 
-	stainless_start_mock_server
+	local spec_file="${STAINLESS_SPEC_PATH}"
+	if [[ ${spec_file} != /* ]]; then
+		spec_file="${S}/${spec_file}"
+	fi
+
+	stainless_start_mock_server "${spec_file}"
 
 	local -x TEST_API_BASE_URL="http://127.0.0.1:${STAINLESS_MOCK_SERVER_PORT_ACTUAL}"
 	nonfatal distutils-r1_src_test
