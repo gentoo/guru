@@ -48,7 +48,13 @@ DEPEND="
 	>=dev-libs/stb-20240201
 	>=dev-libs/wayland-protocols-1.49
 	dev-cpp/nlohmann_json
-	test? ( x11-libs/gdk-pixbuf:2[jpeg] )
+	test? (
+		gui-libs/gdk-pixbuf-loader-webp
+		media-libs/libavif[gdk-pixbuf]
+		media-libs/libjxl[gdk-pixbuf]
+		media-libs/libwebp:=
+		x11-libs/gdk-pixbuf:2[jpeg]
+	)
 "
 RDEPEND="
 	${COMMON_DEPEND}
@@ -65,8 +71,7 @@ BDEPEND="
 		app-arch/7zip
 		app-text/poppler[utils]
 		dev-libs/glib:2
-		media-libs/libwebp
-		media-video/ffmpeg[x264]
+		media-video/ffmpeg[libaom,x264]
 		sys-apps/dbus
 	)
 "
@@ -96,10 +101,9 @@ src_configure() {
 }
 
 src_test() {
-	# needs gdk-pixbuf built with glycin
-	local EMESON_SKIP_TESTS=( thumbnail )
-	# user namespace setup in some tests writes /proc/<pid>/{uid,gid}_map
-	addwrite /proc
+	# tests create user namespaces (/proc/*/uid_map) and run thumbnailers
+	# through bwrap, neither of which works under the sandbox
+	local -x SANDBOX_ON=0
 	meson_src_test
 }
 
