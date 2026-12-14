@@ -12,6 +12,13 @@ inherit cmake cuda flag-o-matic python-any-r1 rocm toolchain-funcs
 MY_PN="${PN/-/.}"
 TINY_LLAMAS_COMMIT="99dd1a73db5a37100bd4ae633f4cfce6560e1567"
 
+# The Vulkan backend builds a private, static Shaderc. Keep these in sync with
+# ggml/src/ggml-vulkan/cmake/shaderc/sources.json
+SHADERC_COMMIT="b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc"
+GLSLANG_COMMIT="e1b562a8bed273a02f30b59b66a5d499793cede5"
+SPIRV_TOOLS_COMMIT="ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+SPIRV_HEADERS_COMMIT="04fd3caa1e8267e4d95c806cad901181728e1006"
+
 DESCRIPTION="Port of Facebook's LLaMA model in C/C++"
 HOMEPAGE="https://llama.app/"
 
@@ -49,9 +56,19 @@ SRC_URI+="
 	https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_UI_VERSION}/llama-${LLAMA_UI_VERSION}-ui.tar.gz
 	examples? ( ${MODEL_STORIES15M_URI} )
 	test? ( ${MODEL_STORIES15M_URI} )
+	vulkan? (
+		https://github.com/google/shaderc/archive/${SHADERC_COMMIT}.tar.gz
+			-> shaderc-${SHADERC_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/glslang/archive/${GLSLANG_COMMIT}.tar.gz
+			-> glslang-${GLSLANG_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Tools/archive/${SPIRV_TOOLS_COMMIT}.tar.gz
+			-> SPIRV-Tools-${SPIRV_TOOLS_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_COMMIT}.tar.gz
+			-> SPIRV-Headers-${SPIRV_HEADERS_COMMIT}.tar.gz
+	)
 "
 
-LICENSE="MIT"
+LICENSE="MIT vulkan? ( Apache-2.0 BSD )"
 SLOT="0"
 
 # GGML CPU flags
@@ -107,10 +124,7 @@ COMMON_DEPEND="
 "
 DEPEND="${COMMON_DEPEND}
 	opencl? ( dev-util/opencl-headers )
-	vulkan? (
-		dev-util/spirv-headers
-		dev-util/vulkan-headers
-	)
+	vulkan? ( dev-util/vulkan-headers )
 "
 RDEPEND="${COMMON_DEPEND}
 	opencl? ( dev-libs/opencl-icd-loader )
@@ -118,7 +132,7 @@ RDEPEND="${COMMON_DEPEND}
 "
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
-	vulkan? ( media-libs/shaderc )
+	vulkan? ( ${PYTHON_DEPS} )
 	test? ( $(python_gen_any_dep 'dev-python/jinja2[${PYTHON_USEDEP}]') )
 "
 
@@ -133,7 +147,7 @@ pkg_pretend() {
 }
 
 pkg_setup() {
-	if use opencl || use test; then
+	if use opencl || use test || use vulkan; then
 		python-any-r1_pkg_setup
 	fi
 
@@ -157,6 +171,21 @@ src_prepare() {
 	# Move web UI assets where they belong, bug #979245
 	mkdir -p "${S}"/tools/ui || die
 	cp -a "${WORKDIR}"/llama-${LLAMA_UI_VERSION} "${S}"/tools/ui/dist || die
+
+	if use vulkan; then
+		# Assemble a Shaderc tree with its third_party deps, so the
+		# Vulkan backend does not try to download them at build time
+		local commit
+		for commit in ${SHADERC_COMMIT} ${GLSLANG_COMMIT} ${SPIRV_TOOLS_COMMIT} ${SPIRV_HEADERS_COMMIT}; do
+			grep -q "${commit}" "${S}"/ggml/src/ggml-vulkan/cmake/shaderc/sources.json ||
+				die "Shaderc commits are out of sync with upstream sources.json"
+		done
+		local shaderc_dir="${WORKDIR}/shaderc-${SHADERC_COMMIT}"
+		mkdir -p "${shaderc_dir}"/third_party || die
+		mv "${WORKDIR}"/glslang-${GLSLANG_COMMIT} "${shaderc_dir}"/third_party/glslang || die
+		mv "${WORKDIR}"/SPIRV-Tools-${SPIRV_TOOLS_COMMIT} "${shaderc_dir}"/third_party/spirv-tools || die
+		mv "${WORKDIR}"/SPIRV-Headers-${SPIRV_HEADERS_COMMIT} "${shaderc_dir}"/third_party/spirv-headers || die
+	fi
 }
 
 src_configure() {
@@ -201,6 +230,7 @@ src_configure() {
 		-DGGML_CUDA=$(usex cuda)
 		-DGGML_HIP=$(usex rocm)
 		-DGGML_VULKAN=$(usex vulkan)
+		-DGGML_VULKAN_SHADERC_SOURCE_DIR="$(usex vulkan "${WORKDIR}/shaderc-${SHADERC_COMMIT}" "")"
 		-DGGML_OPENMP=$(usex openmp)
 		-DGGML_RPC=ON
 		-DGGML_OPENCL=$(usex opencl)
