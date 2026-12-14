@@ -13,12 +13,7 @@ SRC_URI="
 		-> ${P}.deb
 	)
 "
-#SRC_URI="
-#	amd64? (
-#		https://github.com/FreeTubeApp/FreeTube/releases/download/v0.23.15-beta/freetube_0.23.15_beta_amd64.deb
-#		https://github.com/FreeTubeApp/FreeTube/releases/download/v0.24.0-beta/freetube_0.24.0_beta_amd64.deb
-#	)
-#"
+
 S="${WORKDIR}"
 
 LICENSE="AGPL-3+"
