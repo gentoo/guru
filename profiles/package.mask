@@ -18,6 +18,13 @@
 
 # New entries go on top.
 
+# Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-14)
+# Source repository has not been updated in nearly 3 months. Additionally,
+# following the Cursor acquisition, there are now desktop and CLI variants of
+# grok-build.
+# Removal on 2027-01-14
+dev-util/grok-build
+
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-12)
 # Previously used by dev-util/google-antigravity-1.x. No current users.
 # Removal on 2027-01-12
