@@ -70,16 +70,6 @@ src_install() {
 	dotmpfiles data/tmpfiles.d/${PN}.conf
 }
 
-src_test() {
-	local -a EMESON_SKIP_TESTS=(
-		# requires working EGL on Wayland, fails headless (needs real GPU/DRI)
-		# https://github.com/noctalia-dev/noctalia-greeter/issues/176
-		greeter-frame-loop
-	)
-
-	LIBGL_ALWAYS_SOFTWARE=1 meson_src_test
-}
-
 pkg_postinst() {
 	tmpfiles_process ${PN}.conf
 
