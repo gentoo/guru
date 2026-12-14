@@ -19,6 +19,12 @@
 # New entries go on top.
 
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-14)
+# Depends on masked dev-python/seaborn.
+# Masked pending resolution of bug #978339.
+# Removal after 2027-01-14
+sys-apps/amd-debug-tools
+
+# Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-14)
 # Source repository has not been updated in nearly 3 months. Additionally,
 # following the Cursor acquisition, there are now desktop and CLI variants of
 # grok-build.
