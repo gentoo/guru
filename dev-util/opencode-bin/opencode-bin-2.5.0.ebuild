@@ -31,8 +31,9 @@ src_install() {
 	dobin ${MY_PN}
 	dosym ${MY_PN} /usr/bin/${MY_PN}2
 
+	local shell
 	for shell in bash fish zsh; do
-		"${S}/${MY_PN}"  --completions ${shell} > "${MY_PN}.${shell}" || die
+		"${S}/${MY_PN}" --completions ${shell} > "${MY_PN}.${shell}" || die
 	done
 
 	newbashcomp ${MY_PN}.bash ${MY_PN}
