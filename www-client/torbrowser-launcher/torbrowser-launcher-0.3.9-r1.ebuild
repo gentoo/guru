@@ -53,9 +53,6 @@ RDEPEND="
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/pyside:6[core,gui,widgets,${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
-
-	app-crypt/gnupg
-
 	${BROWSER_RDEPEND}
 "
 DEPEND="
