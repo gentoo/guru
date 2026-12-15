@@ -3,6 +3,10 @@
 
 # New entries go on top.
 
+# M. Muddassar Sarfraz <zyx@envs.net> (2026-12-15)
+# Build failure with qt6
+>=net-libs/wpewebkit-2.54.5 qt6
+
 # Anna Vyalkova <cyber+gentoo@sysrq.in> (2025-11-06)
 # Depends on treecleaned media-libs/raspberrypi-userland
 games-emulation/RetroArch dispmanx
