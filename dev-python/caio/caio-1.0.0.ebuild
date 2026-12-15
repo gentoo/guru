@@ -55,3 +55,8 @@ QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/caio/_native.*.so"
 
 EPYTEST_PLUGINS=( aiomisc-pytest pytest-rerunfailures )
 distutils_enable_tests pytest
+
+python_test() {
+	rm -rf caio || die
+	epytest
+}
