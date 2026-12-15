@@ -17,7 +17,7 @@ SRC_URI="https://github.com/mosquito/${PN}/archive/${PV}.tar.gz -> ${P}.gh.tar.g
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64" # TODO ~arm64; depends on caio-1.0.0
+KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	~dev-python/caio-1.0.0[${PYTHON_USEDEP}]
