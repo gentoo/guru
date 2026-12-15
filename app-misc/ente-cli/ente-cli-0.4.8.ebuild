@@ -36,7 +36,6 @@ BDEPEND="virtual/pkgconfig"
 PATCHES=( "${FILESDIR}/${PN}-prune-workspace.patch" )
 
 src_compile() {
-	# Dynamic linking results in errors during linking
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export SQLCIPHER_STATIC=0
 	export PKG_CONFIG_ALLOW_CROSS=1
