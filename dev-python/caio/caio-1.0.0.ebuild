@@ -49,7 +49,7 @@ SRC_URI="
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64" # TODO Re-test for ~arm64 after switch to Rust
+KEYWORDS="~amd64 ~arm64"
 
 QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/caio/_native.*.so"
 
