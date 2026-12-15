@@ -1,0 +1,71 @@
+--- a/rust/Cargo.toml
++++ b/rust/Cargo.toml
+@@ -1,56 +1,7 @@
+ [workspace]
+ resolver = "2"
+ members = [
+-    "apps/cli",
+-    "apps/ensu/src-tauri",
+-    "bindings/frb/auth",
+-    "bindings/frb/lib",
+-    "bindings/frb/locker",
+-    "bindings/frb/log",
+-    "bindings/frb/photos",
+-    "bindings/napi/photos",
+-    "bindings/uniffi/auth-watch",
+-    "bindings/uniffi/cast",
+-    "bindings/uniffi/ensu",
+-    "bindings/uniffi/log",
+-    "bindings/uniffi/notifications",
+-    "bindings/wasm/auth",
+-    "bindings/wasm/cast",
+-    "bindings/wasm/ensu",
+-    "bindings/wasm/legacy",
+-    "bindings/wasm/lib",
+-    "bindings/wasm/locker",
+-    "bindings/wasm/paste",
+-    "bindings/wasm/photobook",
+-    "bindings/wasm/photos",
+-    "bindings/wasm/prelogin",
+-    "bindings/wasm/space",
+-    "crates/accounts",
+-    "crates/assets",
+-    "crates/auth",
+-    "crates/cast",
+-    "crates/collections",
+-    "crates/contacts",
+-    "crates/core",
+-    "crates/ensu",
+-    "crates/ensu-crypto",
+-    "crates/exif",
+-    "crates/image",
+-    "crates/legacy",
+-    "crates/live-photo",
+-    "crates/location",
+-    "crates/lock",
+-    "crates/locker",
+-    "crates/ml",
+-    "crates/paste",
+-    "crates/photobook",
+-    "crates/photos",
+-    "crates/photos-export",
+-    "crates/space",
+-    "crates/test-support",
+-    "crates/vecdb",
+-    "tools/codegen",
+-    "tools/location-dataset",
++    "apps/cli"
+ ]
+ 
+ [workspace.package]
+@@ -145,10 +96,6 @@
+ zeroize = { version = "1.9.0", features = ["derive"] }
+ zip = { version = "9.0.4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+ 
+-[patch.crates-io]
+-# TODO: Remove after tauri-plugin-updater 2.14.1 ships the ZIP 9 fix.
+-tauri-plugin-updater = { git = "https://github.com/tauri-apps/plugins-workspace", rev = "ba98bfadc4c868c9a7e1a226c83af528e1f11b89" }
+-
+ [workspace.lints.rust]
+ unexpected_cfgs = { level = "deny", check-cfg = ['cfg(frb_expand)'] }
+ unsafe_code = "deny"
