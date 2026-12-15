@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=hatchling
 PYTHON_COMPAT=( python3_{14..15} )
 
-inherit distutils-r1
+inherit distutils-r1 eapi9-pipestatus
 
 PATCHES=( "${FILESDIR}/${P}-optional-tree-sitter.patch" )
 
@@ -31,7 +31,9 @@ RDEPEND="
 "
 
 src_prepare() {
-	grep -rl '^import httpx$' lgit tests | xargs -r sed -i -e 's/^import httpx$/import httpx2 as httpx/' || die
+	grep -rl '^import httpx$' lgit tests |
+		xargs -r sed -i -e 's/^import httpx$/import httpx2 as httpx/'
+	pipestatus || die
 	sed -i 's/"httpx"/"httpx2"/' pyproject.toml || die
 	distutils-r1_src_prepare
 }
