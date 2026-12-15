@@ -30,7 +30,7 @@ HTML_DOCS=(
 )
 
 src_compile() {
-	pushd "cmd/${PN}"
+	pushd "cmd/${PN}" || die
 	ego generate ./...
 	ego build -tags release
 }
