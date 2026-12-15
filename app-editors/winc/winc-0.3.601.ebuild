@@ -13,9 +13,11 @@ HOMEPAGE="
 	https://github.com/DEEIX-AI/Winc
 	https://winc.si
 "
+# Cargo.lock is unchanged since 0.3.539.
+MY_DEPS="${PN}-0.3.539"
 SRC_URI="
 	https://github.com/DEEIX-AI/Winc/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/gentoo-zh/gentoo-deps/releases/download/${P}/${P}-crates.tar.xz
+	https://github.com/gentoo-zh/gentoo-deps/releases/download/${MY_DEPS}/${MY_DEPS}-crates.tar.xz
 "
 S="${WORKDIR}/Winc-${PV}"
 
