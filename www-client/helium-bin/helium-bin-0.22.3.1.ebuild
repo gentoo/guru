@@ -15,19 +15,13 @@ HOMEPAGE="https://helium.computer/"
 MY_PN="helium"
 MY_P="${MY_PN}-${PV}"
 
-if [[ ${ARCH} == amd64 ]] ; then
-	ARCH_TXT="x86_64"
-elif [[ ${ARCH} == arm64 ]] ; then
-	ARCH_TXT="${ARCH}"
-fi
-
 BASE_SRC_URI="https://github.com/imputnet/${MY_PN}-linux/releases/download/${PV}"
 SRC_URI="
 	amd64? ( ${BASE_SRC_URI}/${MY_P}-x86_64_linux.tar.xz -> ${P}-amd64.tar.xz )
 	arm64? ( ${BASE_SRC_URI}/${MY_P}-arm64_linux.tar.xz -> ${P}-arm64.tar.xz )
 "
 
-S=${WORKDIR}
+S="${WORKDIR}"
 
 LICENSE="GPL-3 BSD"
 SLOT="0"
@@ -86,6 +80,12 @@ src_unpack() {
 }
 
 src_install() {
+	if [[ ${ARCH} == amd64 ]] ; then
+		local ARCH_TXT="x86_64"
+	elif [[ ${ARCH} == arm64 ]] ; then
+		local ARCH_TXT="${ARCH}"
+	fi
+
 	dodir "opt" || die
 	cd "${ED}/opt/" || die
 
