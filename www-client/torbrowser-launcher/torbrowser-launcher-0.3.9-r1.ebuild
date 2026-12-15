@@ -77,4 +77,11 @@ pkg_postinst() {
 	xdg_pkg_postinst
 
 	optfeature "using tor to download the browser" net-vpn/tor
+
+	if use wayland; then
+		ewarn
+		ewarn "Tor Browser will run as an X11 program on Wayland environments by default."
+		ewarn "To run the browser natively under Wayland, set the MOZ_ENABLE_WAYLAND=1 environment variable."
+		ewarn "See also: https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/42645"
+	fi
 }
