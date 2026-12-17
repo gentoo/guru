@@ -75,6 +75,7 @@ src_install() {
 
 	newicon assets/icon.png ${PN}.png
 
+	local v
 	for v in 1 2; do
 		make_desktop_entry --eapi9 \
 			${PN} -a "poe${v} %U" \
