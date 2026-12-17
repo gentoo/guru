@@ -21,7 +21,7 @@ SRC_URI="
 
 LICENSE="MIT"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 BSD GPL-3+ MIT Unicode-3.0"
+LICENSE+=" Apache-2.0 BSD Boost-1.0 GPL-3+ MIT Unicode-3.0"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="cosmic gnome hyprland kde niri pantheon socket udev wlroots x11"
