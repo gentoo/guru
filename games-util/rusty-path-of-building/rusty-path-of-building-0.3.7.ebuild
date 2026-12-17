@@ -19,10 +19,10 @@ inherit cargo desktop lua-single xdg
 DESCRIPTION="Cross-platform runtime for Path of Building"
 HOMEPAGE="https://github.com/meehl/rusty-path-of-building"
 SRC_URI="
-	https://github.com/meehl/${PN}/archive/refs/tags/v${PV}.tar.gz -> "${P}".tar.gz
+	https://github.com/meehl/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	${CARGO_CRATE_URIS}
 "
-if [[ ${PKGBUMPING} != ${PVR} ]]; then
+if [[ ${PKGBUMPING} != "${PVR}" ]]; then
 	SRC_URI+="
 		https://github.com/fasys-crate-dist/${PN}/releases/download/v${PV}/${P}-crates.tar.xz
 	"
@@ -73,14 +73,14 @@ src_configure() {
 src_install() {
 	cargo_src_install
 
-	newicon assets/icon.png ${PN}.png
+	newicon assets/icon.png "${PN}.png"
 
 	local v
 	for v in 1 2; do
 		make_desktop_entry --eapi9 \
-			${PN} -a "poe${v} %U" \
+			"${PN}" -a "poe${v} %U" \
 			-n "Path of Building PoE ${v}" \
-			-i ${PN} \
+			-i "${PN}" \
 			-c "Game;Utility;" \
 			-d "${PN}-${v}" \
 			-e "Keywords=poe;pob;pob${v};pobc;path;exile;" \
