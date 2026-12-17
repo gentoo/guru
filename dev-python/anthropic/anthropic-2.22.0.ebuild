@@ -79,6 +79,7 @@ python_test() {
 	if ! has_version "dev-python/google-auth[${PYTHON_USEDEP}]"; then
 		EPYTEST_IGNORE+=(
 			tests/cloud_clients/test_vertex.py
+			tests/lib/test_vertex.py
 		)
 	fi
 
