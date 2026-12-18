@@ -53,7 +53,6 @@ MODEL_STORIES15M_URI="
 "
 
 SRC_URI+="
-	https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_UI_VERSION}/llama-${LLAMA_UI_VERSION}-ui.tar.gz
 	examples? ( ${MODEL_STORIES15M_URI} )
 	test? ( ${MODEL_STORIES15M_URI} )
 	vulkan? (
@@ -65,6 +64,9 @@ SRC_URI+="
 			-> SPIRV-Tools-${SPIRV_TOOLS_COMMIT}.tar.gz
 		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_COMMIT}.tar.gz
 			-> SPIRV-Headers-${SPIRV_HEADERS_COMMIT}.tar.gz
+	)
+	web? (
+		https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_UI_VERSION}/llama-${LLAMA_UI_VERSION}-ui.tar.gz
 	)
 "
 
@@ -95,7 +97,7 @@ BLAS_BACKENDS="blis openblas"
 
 GGML_IUSE="blas flexiblas ${BLAS_BACKENDS} ${CPU_FLAGS[*]} cuda opencl openmp rocm vulkan"
 
-IUSE="${GGML_IUSE} examples openssl test"
+IUSE="${GGML_IUSE} examples openssl test +web"
 REQUIRED_USE="
 	blas? ( ?? ( ${BLAS_BACKENDS} ) )
 	rocm? ( ${ROCM_REQUIRED_USE} )
@@ -161,16 +163,20 @@ src_unpack() {
 
 src_prepare() {
 	use cuda && cuda_src_prepare
+
 	cmake_src_prepare
+
 	if use examples || use test; then
 		mkdir -p "${BUILD_DIR}/tinyllamas" || die
 		cp "${DISTDIR}/ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf" \
 			"${BUILD_DIR}/stories15M-q4_0.gguf" || die
 	fi
 
-	# Move web UI assets where they belong, bug #979245
-	mkdir -p "${S}"/tools/ui || die
-	cp -a "${WORKDIR}"/llama-${LLAMA_UI_VERSION} "${S}"/tools/ui/dist || die
+	if use web; then
+		# Move web UI assets where they belong, bug #979245
+		mkdir -p "${S}"/tools/ui || die
+		cp -a "${WORKDIR}/llama-${LLAMA_UI_VERSION}" "${S}/ui/apps/chat/dist/" || die
+	fi
 
 	if use vulkan; then
 		# Assemble a Shaderc tree with its third_party deps, so the
@@ -194,6 +200,7 @@ src_configure() {
 		-DLLAMA_BUILD_TESTS=$(usex test)
 		-DLLAMA_BUILD_EXAMPLES=$(usex examples)
 		-DLLAMA_BUILD_SERVER=ON
+		-DLLAMA_BUILD_UI="$(usex web)"
 		-DLLAMA_TESTS_INSTALL=OFF
 		-DBUILD_NUMBER="${LLAMA_BUILD_NUMBER}"
 		-DLLAMA_OPENSSL=$(usex openssl)

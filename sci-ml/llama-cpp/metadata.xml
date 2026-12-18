@@ -20,6 +20,7 @@
 		<flag name="opencl">Build an OpenCL backend, so far only works on Adreno and Intel GPUs</flag>
 		<flag name="openssl">Use openssl to support HTTPS</flag>
 		<flag name="rocm">Build a HIP (ROCm) backend</flag>
+		<flag name="web">Download and build the webinterface</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">ggml-org/llama.cpp</remote-id>
