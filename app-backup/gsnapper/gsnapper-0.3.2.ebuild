@@ -185,6 +185,10 @@ DEPEND="
 	>=gui-libs/gtk-4.22:4
 	>=gui-libs/libadwaita-1.9:1
 	sys-apps/dbus
+	x11-libs/gdk-pixbuf:2
+	x11-libs/cairo
+	x11-libs/pango
+	media-libs/graphene
 "
 RDEPEND="
 	${DEPEND}
