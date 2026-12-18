@@ -43,8 +43,10 @@ RDEPEND="
 	>=dev-python/watchfiles-1.1.1[${PYTHON_USEDEP}]
 "
 
+# cachetools via py-key-value-aio[memory]
 BDEPEND="
 	test? (
+		>=dev-python/cachetools-5.0.0[${PYTHON_USEDEP}]
 		>=dev-python/docker-7.1.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-sdk-1.33.0[${PYTHON_USEDEP}]
 	)
