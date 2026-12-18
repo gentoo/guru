@@ -41,12 +41,14 @@ RDEPEND="
 	>=dev-python/uvicorn-0.31.1[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/uv-dynamic-versioning-0.14.0[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/blockbuster-1.5.27[${PYTHON_USEDEP}]
 		>=dev-python/coverage-7.10.7[${PYTHON_USEDEP}]
 		>=dev-python/dirty-equals-0.9.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-sdk-1.39.1[${PYTHON_USEDEP}]
 		>=dev-python/rich-13.9.4[${PYTHON_USEDEP}]
+		>=dev-python/trio-0.26.2[${PYTHON_USEDEP}]
 		>=dev-python/websockets-15.0.1[${PYTHON_USEDEP}]
 	)
 "
