@@ -1,0 +1,4 @@
+# /etc/user/conf.d/kanata: config file for /etc/user/init.d/kanata
+
+# Options to pass to Kanata.
+# KANATA_OPTS="--nodelay"

@@ -320,5 +320,7 @@ src_install() {
 	cargo_src_install
 
 	exeinto /etc/user/init.d
-	newexe "${FILESDIR}"/kanata.initd kanata
+	newexe "${FILESDIR}"/"${PN}".initd "${PN}"
+	exeinto /etc/user/conf.d
+	newexe "${FILESDIR}"/"${PN}".confd "${PN}"
 }

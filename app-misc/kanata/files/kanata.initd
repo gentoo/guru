@@ -3,5 +3,6 @@
 # Distributed under the terms of the GNU General Public License v2 or later
 
 command="/usr/bin/kanata"
+command_args="${KANATA_OPTS}"
 pidfile="${XDG_RUNTIME_DIR}/${RC_SVCNAME}.pid"
 command_background="true"
