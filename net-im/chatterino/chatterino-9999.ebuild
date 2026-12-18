@@ -7,7 +7,6 @@ DESCRIPTION="Chat client for https://twitch.tv"
 HOMEPAGE="https://chatterino.com/"
 
 CERTIFY_COMMIT="a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2"
-DATE_COMMIT="179a6b921ccd6179b5b04dce812a89f71a51b4df"
 EXPECTED_COMMIT="622f7c263958f92ee33428599317b061dde278c3"
 FMT_COMMIT="123913715afeb8a437e6388b4473fcc4753e1c9a"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
@@ -17,8 +16,6 @@ SOL2_COMMIT="2b0d2fe8ba0074e16b499940c4f3126b9c7d3471"
 SRC_URI="
 	https://github.com/Chatterino/certify/archive/${CERTIFY_COMMIT}.tar.gz
 		-> ${PN}-certify-${CERTIFY_COMMIT}.tar.gz
-	https://github.com/HowardHinnant/date/archive/${DATE_COMMIT}.tar.gz
-		-> ${PN}-date-${DATE_COMMIT}.tar.gz
 	https://github.com/nonstd-lite/expected-lite/archive/${EXPECTED_COMMIT}.tar.gz
 		-> ${PN}-expected-${EXPECTED_COMMIT}.tar.gz
 	https://github.com/fmtlib/fmt/archive/${FMT_COMMIT}.tar.gz
@@ -96,7 +93,6 @@ src_unpack() {
 	local pkg
 	local -a pkgs=(
 		certify-${CERTIFY_COMMIT}
-		date-${DATE_COMMIT}
 		expected-${EXPECTED_COMMIT}
 		fmt-${FMT_COMMIT}
 		libcommuni-${LIBCOMMUNI_COMMIT}
@@ -128,7 +124,6 @@ src_prepare() {
 
 	# bundled sublibs for twitch-eventsub-ws lib
 	libs=(
-		date
 		fmt
 	)
 
