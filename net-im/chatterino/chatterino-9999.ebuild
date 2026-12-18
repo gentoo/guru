@@ -9,7 +9,6 @@ HOMEPAGE="https://chatterino.com/"
 CERTIFY_COMMIT="a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
 LUA_COMMIT="1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3"
-SOL2_COMMIT="2b0d2fe8ba0074e16b499940c4f3126b9c7d3471"
 
 SRC_URI="
 	https://github.com/Chatterino/certify/archive/${CERTIFY_COMMIT}.tar.gz
@@ -18,8 +17,6 @@ SRC_URI="
 		-> ${PN}-libcommuni-${LIBCOMMUNI_COMMIT}.tar.gz
 	https://github.com/lua/lua/archive/${LUA_COMMIT}.tar.gz
 		-> ${PN}-lua-${LUA_COMMIT}.tar.gz
-	https://github.com/ThePhD/sol2/archive/${SOL2_COMMIT}.tar.gz
-		-> ${PN}-sol2-${SOL2_COMMIT}.tar.gz
 "
 
 if [[ "${PV}" == "9999" ]]; then
@@ -64,6 +61,7 @@ DEPEND="
 	dev-cpp/magic_enum
 	>=dev-cpp/pajlada-serialize-0.3.0
 	>=dev-cpp/pajlada-signals-0.1.3
+	dev-cpp/sol2
 	dev-libs/miniaudio
 	dev-libs/boost:=
 	dev-libs/rapidjson
@@ -90,7 +88,6 @@ src_unpack() {
 		certify-${CERTIFY_COMMIT}
 		libcommuni-${LIBCOMMUNI_COMMIT}
 		lua-${LUA_COMMIT}
-		sol2-${SOL2_COMMIT}
 	)
 
 	for pkg in "${pkgs[@]}"; do
@@ -106,7 +103,6 @@ src_prepare() {
 	local -a libs=(
 		certify
 		libcommuni
-		sol2
 	)
 
 	for lib in "${libs[@]}"; do
