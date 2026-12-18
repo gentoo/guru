@@ -23,12 +23,15 @@ BDEPEND="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 "
 
+# tests expect monorepo
+RESTRICT="test"
+
 EPYTEST_PLUGINS=( pytest-timeout hypothesis )
 
 distutils_enable_tests pytest
 
 src_prepare() {
-	# skit test that expects monorepo
+	# skip test that expects monorepo
 	rm tests/property/test_crosshair_ranges.py || die
 
 	eapply_user
