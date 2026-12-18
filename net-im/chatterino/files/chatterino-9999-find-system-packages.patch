@@ -1,0 +1,39 @@
+# Use system packages directly to prevent duplicate target evaluation bugs
+# Note: PajladaSettings package automatically loads PajladaSerialize and PajladaSignals
+# Gentoo packages :
+#   dev-cpp/pajlada-signals
+#   dev-cpp/pajlada-serialize
+#   dev-cpp/pajlada-settings
+
+--- aaa/CMakeLists.txt	2026-12-18 10:53:29.251295424 +0100
++++ aaa/CMakeLists.txt	2026-12-18 16:49:08.651914876 +0100
+@@ -241,26 +241,10 @@
+ set(RAPIDJSON_BUILD_EXAMPLES Off CACHE INTERNAL "")
+ set(RAPIDJSON_BUILD_TESTS Off CACHE INTERNAL "")
+
+-FetchContent_Declare(
+-    PajladaSignals
+-    SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/lib/signals
+-    EXCLUDE_FROM_ALL
+-    FIND_PACKAGE_ARGS 0.1.3 CONFIG
+-)
+-FetchContent_Declare(
+-    PajladaSerialize
+-    SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/lib/serialize
+-    EXCLUDE_FROM_ALL
+-    FIND_PACKAGE_ARGS 0.3.0 CONFIG
+-)
+-FetchContent_Declare(
+-    PajladaSettings
+-    SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/lib/settings
+-    EXCLUDE_FROM_ALL
+-    FIND_PACKAGE_ARGS 0.5.1 CONFIG
+-)
++FetchContent_MakeAvailable(RapidJSON)
+
+-FetchContent_MakeAvailable(RapidJSON PajladaSignals PajladaSerialize PajladaSettings)
++# Use system packages directly to prevent duplicate target evaluation bugs
++find_package(PajladaSettings 0.5.1 REQUIRED)
+
+ find_package(LRUCache REQUIRED)
+ find_package(MagicEnum REQUIRED)

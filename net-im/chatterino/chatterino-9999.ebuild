@@ -12,9 +12,6 @@ EXPECTED_COMMIT="622f7c263958f92ee33428599317b061dde278c3"
 FMT_COMMIT="123913715afeb8a437e6388b4473fcc4753e1c9a"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
 LUA_COMMIT="1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3"
-SERIALIZE_COMMIT="a3103cdf29f66da243c150b0962a3c20e7d059eb"
-SETTINGS_COMMIT="ddf880fd64e987c6bc71d45e394a96c322c1732d"
-SIGNALS_COMMIT="d5fdf0e823a6cd3153e5982ec9aa40f737f59b21"
 SOL2_COMMIT="2b0d2fe8ba0074e16b499940c4f3126b9c7d3471"
 
 SRC_URI="
@@ -30,12 +27,6 @@ SRC_URI="
 		-> ${PN}-libcommuni-${LIBCOMMUNI_COMMIT}.tar.gz
 	https://github.com/lua/lua/archive/${LUA_COMMIT}.tar.gz
 		-> ${PN}-lua-${LUA_COMMIT}.tar.gz
-	https://github.com/pajlada/serialize/archive/${SERIALIZE_COMMIT}.tar.gz
-		-> ${PN}-serialize-${SERIALIZE_COMMIT}.tar.gz
-	https://github.com/pajlada/settings/archive/${SETTINGS_COMMIT}.tar.gz
-		-> ${PN}-settings-${SETTINGS_COMMIT}.tar.gz
-	https://github.com/pajlada/signals/archive/${SIGNALS_COMMIT}.tar.gz
-		-> ${PN}-signals-${SIGNALS_COMMIT}.tar.gz
 	https://github.com/ThePhD/sol2/archive/${SOL2_COMMIT}.tar.gz
 		-> ${PN}-sol2-${SOL2_COMMIT}.tar.gz
 "
@@ -65,6 +56,7 @@ RESTRICT="mirror"
 
 RDEPEND="
 	dev-libs/openssl:=
+	>=dev-cpp/pajlada-settings-0.5.1_pre
 	dev-qt/qtbase:6[concurrent,gui,network,widgets]
 	dev-qt/qtsvg:6
 	dev-qt/qtimageformats:6
@@ -78,17 +70,23 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/magic_enum
+	>=dev-cpp/pajlada-serialize-0.3.0
+	>=dev-cpp/pajlada-signals-0.1.3
 	dev-libs/miniaudio
 	dev-libs/boost:=
 	dev-libs/rapidjson
 "
 BDEPEND="dev-qt/qttools:6[linguist]"
 
+PATCHES=(
+	"${FILESDIR}/${P}-find-system-packages.patch"
+)
+
 pkg_pretend() {
 	if ! test-flag-CXX -std=c++23; then
 		eerror "${P} requires C++23-capable C++ compiler. Your current compiler"
 		eerror "does not seem to support -std=c++23 option. Please upgrade your compiler"
-		eerror "to gcc-11 or an equivalent version supporting C++23."
+		eerror "to gcc-13 or an equivalent version supporting C++23."
 		die "Currently active compiler does not support -std=c++23"
 	fi
 }
@@ -103,9 +101,6 @@ src_unpack() {
 		fmt-${FMT_COMMIT}
 		libcommuni-${LIBCOMMUNI_COMMIT}
 		lua-${LUA_COMMIT}
-		serialize-${SERIALIZE_COMMIT}
-		settings-${SETTINGS_COMMIT}
-		signals-${SIGNALS_COMMIT}
 		sol2-${SOL2_COMMIT}
 	)
 
@@ -123,9 +118,6 @@ src_prepare() {
 		certify
 		expected-lite
 		libcommuni
-		serialize
-		settings
-		signals
 		sol2
 	)
 
@@ -152,16 +144,14 @@ src_prepare() {
 	ln -sr ../lua-* lib/lua/src || die
 
 	# delete ccache detection - already handled by portage
-	sed -i -e '/CCACHE_PROGRAM ccache/,+6d' CMakeLists.txt || die "Sed ccache1 broke !"
+	sed -i -e '/CCACHE_PROGRAM ccache/,+6d' CMakeLists.txt || die "Sed ccache broke !"
 
 	# disable doxygen automagic detection
 	# doyxgen doc generation seems anyway broken for now
-	sed -i -e '/find_package(Doxygen)/d' CMakeLists.txt || die "Sed doxygen1 broke !"
+	sed -i -e '/find_package(Doxygen)/d' CMakeLists.txt || die "Sed doxygen broke !"
 
 	# bug 936966
-	sed 's/-Werror[^[:space:])"]*//' -i --follow-symlinks \
-		{src,lib/{serialize,settings}}/CMakeLists.txt || \
-			die "Sed Werror broke !"
+	sed 's/-Werror[^[:space:])"]*//' -i src/CMakeLists.txt || die "Sed Werror broke !"
 
 	cmake_src_prepare
 }
