@@ -7,7 +7,6 @@ DESCRIPTION="Chat client for https://twitch.tv"
 HOMEPAGE="https://chatterino.com/"
 
 CERTIFY_COMMIT="a448a3915ddac716ce76e4b8cbf0e7f4153ed1e2"
-EXPECTED_COMMIT="622f7c263958f92ee33428599317b061dde278c3"
 FMT_COMMIT="123913715afeb8a437e6388b4473fcc4753e1c9a"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
 LUA_COMMIT="1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3"
@@ -16,8 +15,6 @@ SOL2_COMMIT="2b0d2fe8ba0074e16b499940c4f3126b9c7d3471"
 SRC_URI="
 	https://github.com/Chatterino/certify/archive/${CERTIFY_COMMIT}.tar.gz
 		-> ${PN}-certify-${CERTIFY_COMMIT}.tar.gz
-	https://github.com/nonstd-lite/expected-lite/archive/${EXPECTED_COMMIT}.tar.gz
-		-> ${PN}-expected-${EXPECTED_COMMIT}.tar.gz
 	https://github.com/fmtlib/fmt/archive/${FMT_COMMIT}.tar.gz
 		-> ${PN}-fmt-${FMT_COMMIT}.tar.gz
 	https://github.com/Chatterino/libcommuni/archive/${LIBCOMMUNI_COMMIT}.tar.gz
@@ -66,6 +63,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	dev-cpp/expected-lite
 	dev-cpp/magic_enum
 	>=dev-cpp/pajlada-serialize-0.3.0
 	>=dev-cpp/pajlada-signals-0.1.3
@@ -93,7 +91,6 @@ src_unpack() {
 	local pkg
 	local -a pkgs=(
 		certify-${CERTIFY_COMMIT}
-		expected-${EXPECTED_COMMIT}
 		fmt-${FMT_COMMIT}
 		libcommuni-${LIBCOMMUNI_COMMIT}
 		lua-${LUA_COMMIT}
@@ -112,7 +109,6 @@ src_prepare() {
 	local lib sublib
 	local -a libs=(
 		certify
-		expected-lite
 		libcommuni
 		sol2
 	)
