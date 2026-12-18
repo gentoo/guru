@@ -13,7 +13,6 @@ FMT_COMMIT="123913715afeb8a437e6388b4473fcc4753e1c9a"
 LIBCOMMUNI_COMMIT="9dc0de7c91d362abc431f680dd94e81eadf41622"
 LUA_COMMIT="1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3"
 MAGIC_COMMIT="8b69251a96d755dc9364fdf31c0f4056efdad365"
-MINIAUDIO_COMMIT="877ea4a7c2601c7b0f2a44e83dfac42e6470fea6"
 RAPIDJSON_COMMIT="24b5e7a8b27f42fa16b96fc70aade9106cf7102f"
 SERIALIZE_COMMIT="a3103cdf29f66da243c150b0962a3c20e7d059eb"
 SETTINGS_COMMIT="ddf880fd64e987c6bc71d45e394a96c322c1732d"
@@ -35,8 +34,6 @@ SRC_URI="
 		-> ${PN}-lua-${LUA_COMMIT}.tar.gz
 	https://github.com/Neargye/magic_enum/archive/${MAGIC_COMMIT}.tar.gz
 		-> ${PN}-magic-${MAGIC_COMMIT}.tar.gz
-	https://github.com/mackron/miniaudio/archive/${MINIAUDIO_COMMIT}.tar.gz
-		-> ${PN}-miniaudio-${MINIAUDIO_COMMIT}.tar.gz
 	https://github.com/Tencent/rapidjson/archive/${RAPIDJSON_COMMIT}.tar.gz
 		-> ${PN}-rapidjson-${RAPIDJSON_COMMIT}.tar.gz
 	https://github.com/pajlada/serialize/archive/${SERIALIZE_COMMIT}.tar.gz
@@ -86,6 +83,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	dev-libs/miniaudio
 	dev-libs/boost:=
 "
 BDEPEND="dev-qt/qttools:6[linguist]"
@@ -110,7 +108,6 @@ src_unpack() {
 		libcommuni-${LIBCOMMUNI_COMMIT}
 		lua-${LUA_COMMIT}
 		magic-${MAGIC_COMMIT}
-		miniaudio-${MINIAUDIO_COMMIT}
 		rapidjson-${RAPIDJSON_COMMIT}
 		serialize-${SERIALIZE_COMMIT}
 		settings-${SETTINGS_COMMIT}
@@ -133,7 +130,6 @@ src_prepare() {
 		expected-lite
 		libcommuni
 		magic_enum
-		miniaudio
 		rapidjson
 		serialize
 		settings
@@ -190,8 +186,10 @@ src_configure() {
 		-DCHATTERINO_PLUGINS=$(usex plugins)
 		-DCHATTERINO_SPELLCHECK=$(usex spell)
 		-DCHATTERINO_UPDATER=OFF
+		-DUSE_SYSTEM_MINIAUDIO=ON
 	)
 
+	append-cppflags -I/usr/include/miniaudio
 	use debug || append-cxxflags -DNDEBUG
 
 	cmake_src_configure
