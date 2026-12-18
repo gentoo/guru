@@ -19,6 +19,7 @@ RESTRICT="!test? ( test )"
 
 DEPEND="
 	>=app-i18n/fcitx-5.0.14:5[emoji]
+	dev-libs/glib:2
 	dev-libs/libevdev
 	dev-libs/libinput:=
 	dev-libs/wayland
