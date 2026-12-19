@@ -11,7 +11,6 @@ inherit chromium-2 desktop optfeature pax-utils shell-completion xdg
 
 EXECUTION_ID="5643617398816768"
 
-MY_PN="${PN#google-}"
 DESCRIPTION="Google Antigravity's Editor view with context-aware agent"
 HOMEPAGE="https://antigravity.google/"
 BASE_URI="https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/${PV}-${EXECUTION_ID}"
@@ -71,10 +70,10 @@ RDEPEND="
 "
 
 QA_PREBUILT="*"
-QA_DESKTOP_FILE="usr/share/applications/${MY_PN}.*\\.desktop"
+QA_DESKTOP_FILE="usr/share/applications/${PN}.*\\.desktop"
 
 AGY_HOME_BASE="opt/google"
-AGY_HOME="${AGY_HOME_BASE}/${MY_PN}"
+AGY_HOME="${AGY_HOME_BASE}/${PN}"
 
 pkg_setup() {
 	chromium_suid_sandbox_check_kernel_config
@@ -82,13 +81,13 @@ pkg_setup() {
 
 src_unpack() {
 	default
-	mv "Antigravity IDE" "${MY_PN}" || die
+	mv "Antigravity IDE" "${PN}" || die
 }
 
 src_prepare() {
 	default
 
-	cd "${MY_PN}" || die
+	cd "${PN}" || die
 
 	pushd locales > /dev/null || die
 	chromium_remove_language_paks
@@ -104,25 +103,25 @@ src_prepare() {
 }
 
 src_install() {
-	cd "${MY_PN}" || die
+	cd "${PN}" || die
 
 	mkdir -p "${ED}/${AGY_HOME}" || die
 	cp -r . "${ED}/${AGY_HOME}" || die
 
-	pax-mark m "${ED}/${AGY_HOME}/bin/${MY_PN}"
-	fperms 0755 "/${AGY_HOME}/${MY_PN}" "/${AGY_HOME}/bin/${MY_PN}"
-	dosym "/${AGY_HOME}/bin/${MY_PN}" "/usr/bin/${MY_PN}"
+	pax-mark m "${ED}/${AGY_HOME}/bin/${PN}"
+	fperms 0755 "/${AGY_HOME}/${PN}" "/${AGY_HOME}/bin/${PN}"
+	dosym "/${AGY_HOME}/bin/${PN}" "/usr/bin/${PN}"
 
 	fperms 4711 "/${AGY_HOME}/chrome-sandbox"
 
-	domenu "${FILESDIR}/${MY_PN}.desktop"
-	newicon -s scalable "${ED}/${AGY_HOME}/resources/app/resources/linux/code.png" ${MY_PN}.png
+	domenu "${FILESDIR}/${PN}.desktop"
+	newicon -s scalable "${ED}/${AGY_HOME}/resources/app/resources/linux/code.png" ${PN}.png
 
 	insinto /usr/share/metainfo
-	doins "${FILESDIR}/${MY_PN}.metainfo.xml"
+	doins "${FILESDIR}/${PN}.metainfo.xml"
 
 	insinto /usr/share/mime/packages
-	doins "${FILESDIR}/${MY_PN}-workspace.xml"
+	doins "${FILESDIR}/${PN}-workspace.xml"
 
 	newbashcomp "${ED}/${AGY_HOME}/resources/completions/bash/antigravity-ide" antigravity-ide
 	newzshcomp "${ED}/${AGY_HOME}/resources/completions/zsh/_antigravity-ide" _antigravity-ide
