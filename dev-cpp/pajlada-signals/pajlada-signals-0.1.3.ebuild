@@ -38,8 +38,3 @@ src_configure() {
 	)
 	cmake_src_configure
 }
-
-src_test() {
-	cd "${BUILD_DIR}/tests" || die "cd failed"
-	./signals-test || die "tests run failed"
-}
