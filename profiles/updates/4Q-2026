@@ -4,3 +4,4 @@ move gui-apps/dgop dux-desktop/dux-gop
 move gui-apps/danksearch dux-desktop/dux-search
 move sci-misc/llama-cpp sci-ml/llama-cpp
 move dev-util/google-antigravity dev-util/antigravity-app
+move dev-util/google-antigravity-cli dev-util/antigravity-cli

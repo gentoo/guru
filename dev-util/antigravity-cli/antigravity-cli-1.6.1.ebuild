@@ -5,7 +5,6 @@ EAPI=8
 
 EXECUTION_ID="5833254750781440"
 
-MY_PN="${PN#google-}"
 DESCRIPTION="Command-line interface for Google's Antigravity agentic development platform"
 HOMEPAGE="https://antigravity.google/"
 BASE_URI="https://storage.googleapis.com/antigravity-public/antigravity-cli/${PV}-${EXECUTION_ID}"
@@ -23,7 +22,7 @@ RESTRICT="bindist mirror strip"
 QA_PREBUILT="*"
 
 src_install() {
-	local agy_home="/opt/google/${MY_PN}"
+	local agy_home="/opt/google/${PN}"
 
 	exeinto "${agy_home}"
 	doexe "antigravity"
