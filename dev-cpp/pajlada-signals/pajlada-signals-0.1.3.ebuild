@@ -17,11 +17,13 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 pkg_pretend() {
-	if ! test-flag-CXX -std=c++17; then
-		eerror "${P} requires C++17-capable C++ compiler. Your current compiler"
-		eerror "does not seem to support -std=c++17 option. Please upgrade your compiler"
-		eerror "to gcc-11 or an equivalent version supporting C++17."
-		die "Currently active compiler does not support -std=c++17"
+	if [[ ${MERGE_TYPE} != binary ]]; then
+		if ! test-flag-CXX -std=c++17; then
+			eerror "${P} requires C++17-capable C++ compiler. Your current compiler"
+			eerror "does not seem to support -std=c++17 option. Please upgrade your compiler"
+			eerror "to gcc-11 or an equivalent version supporting C++17."
+			die "Currently active compiler does not support -std=c++17"
+		fi
 	fi
 }
 

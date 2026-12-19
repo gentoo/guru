@@ -25,11 +25,13 @@ DEPEND="
 RDEPEND="${DEPEND}"
 
 pkg_pretend() {
-	if ! test-flag-CXX -std=c++20; then
-		eerror "${P} requires C++20-capable C++ compiler. Your current compiler"
-		eerror "does not seem to support -std=c++20 option. Please upgrade your compiler"
-		eerror "to gcc-11 or an equivalent version supporting C++20."
-		die "Currently active compiler does not support -std=c++20"
+	if [[ ${MERGE_TYPE} != binary ]]; then
+		if ! test-flag-CXX -std=c++20; then
+			eerror "${P} requires C++20-capable C++ compiler. Your current compiler"
+			eerror "does not seem to support -std=c++20 option. Please upgrade your compiler"
+			eerror "to gcc-11 or an equivalent version supporting C++20."
+			die "Currently active compiler does not support -std=c++20"
+		fi
 	fi
 }
 
