@@ -16,8 +16,13 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-DEPEND="dev-libs/rapidjson"
+DEPEND="
+	dev-libs/rapidjson
+	test? ( dev-cpp/gtest )
+"
 RDEPEND="${DEPEND}"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 pkg_pretend() {
 	if [[ ${MERGE_TYPE} != binary ]]; then
@@ -30,9 +35,17 @@ pkg_pretend() {
 	fi
 }
 
+src_prepare()
+{
+	# fix tests build failures - https://github.com/pajlada/serialize/issues/73
+	sed -i '2i #include <rapidjson/prettywriter.h>\n#include <rapidjson/stringbuffer.h>' \
+		tests/src/variant.cpp || die "Sed failed"
+	cmake_src_prepare
+}
+
 src_configure() {
 	local mycmakeargs=(
-		-DPAJLADA_SERIALIZE_BUILD_TESTS=OFF
+		-DPAJLADA_SERIALIZE_BUILD_TESTS=$(usex test)
 		-DPAJLADA_SERIALIZE_INSTALL=ON
 	)
 	cmake_src_configure
