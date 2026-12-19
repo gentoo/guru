@@ -2,7 +2,7 @@
 Name=Antigravity App
 Comment=Experience liftoff
 GenericName=Agentic Development Platform
-Exec=/opt/google/antigravity/antigravity-app %U
+Exec=/opt/google/antigravity-app/antigravity-app %U
 Icon=antigravity-app
 Type=Application
 StartupNotify=false

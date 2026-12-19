@@ -11,7 +11,6 @@ inherit chromium-2 desktop optfeature pax-utils xdg
 
 EXECUTION_ID="6194469217894400"
 
-MY_PN="${PN#google-}"
 DESCRIPTION="Google Antigravity 2.0, a dedicated platform to work with agents"
 HOMEPAGE="https://antigravity.google/"
 BASE_URI="https://storage.googleapis.com/antigravity-public/antigravity-hub/${PV}-${EXECUTION_ID}"
@@ -65,10 +64,10 @@ RDEPEND="
 "
 
 QA_PREBUILT="*"
-QA_DESKTOP_FILE="usr/share/applications/${MY_PN}.*\\.desktop"
+QA_DESKTOP_FILE="usr/share/applications/${PN}.*\\.desktop"
 
 AGY_HOME_BASE="opt/google"
-AGY_HOME="${AGY_HOME_BASE}/${MY_PN}"
+AGY_HOME="${AGY_HOME_BASE}/${PN}"
 
 pkg_setup() {
 	chromium_suid_sandbox_check_kernel_config
@@ -76,13 +75,13 @@ pkg_setup() {
 
 src_unpack() {
 	default
-	mv "Antigravity-"* "${MY_PN}" || die
+	mv "Antigravity-"* "${PN}" || die
 }
 
 src_prepare() {
 	default
 
-	cd "${MY_PN}" || die
+	cd "${PN}" || die
 
 	pushd locales > /dev/null || die
 	chromium_remove_language_paks
@@ -90,22 +89,22 @@ src_prepare() {
 }
 
 src_install() {
-	cd "${MY_PN}" || die
+	cd "${PN}" || die
 
 	mkdir -p "${ED}/${AGY_HOME}" || die
 	cp -r . "${ED}/${AGY_HOME}" || die
 
-	pax-mark m "${ED}/${AGY_HOME}/${MY_PN}-app"
-	fperms 0755 "/${AGY_HOME}/${MY_PN}-app"
-	dosym "/${AGY_HOME}/${MY_PN}-app" "/usr/bin/${MY_PN}-app"
+	pax-mark m "${ED}/${AGY_HOME}/${PN}"
+	fperms 0755 "/${AGY_HOME}/${PN}"
+	dosym "/${AGY_HOME}/${PN}" "/usr/bin/${PN}"
 
 	fperms 4711 "/${AGY_HOME}/chrome-sandbox"
 
-	domenu "${FILESDIR}/${MY_PN}-app.desktop"
-	newicon -s scalable "${FILESDIR}/${MY_PN}.png" "${MY_PN}-app.png"
+	domenu "${FILESDIR}/${PN}.desktop"
+	newicon -s scalable "${FILESDIR}/${PN}.png" "${PN}.png"
 
 	insinto /usr/share/metainfo
-	doins "${FILESDIR}/${MY_PN}-app.metainfo.xml"
+	doins "${FILESDIR}/${PN}.metainfo.xml"
 }
 
 pkg_postinst() {
