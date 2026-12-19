@@ -2,12 +2,13 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>gurov@disroot.org</email>
+		<email>thuggerthugger1@duck.com</email>
 		<name>Gurov</name>
 	</maintainer>
 	<longdescription>
 		Hydra is a game launcher that allows you to download, play, track your
-		stats and manage your games all in one place.
+		stats and manage your games all in one place. This is the native
+		Hydra Neo build, written in Rust.
 	</longdescription>
 	<upstream>
 		<remote-id type="github">hydralauncher/hydra</remote-id>
