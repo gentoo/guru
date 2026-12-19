@@ -7,18 +7,18 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB en-US es-419 es et fa fi
 		fil fr gu he hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR
 		pt-PT ro ru sk sl sr sv sw ta te th tr uk ur vi zh-CN zh-TW"
 
-inherit chromium-2 desktop optfeature pax-utils shell-completion xdg
+inherit chromium-2 desktop optfeature shell-completion xdg
 
 EXECUTION_ID="5643617398816768"
 
-DESCRIPTION="Google Antigravity's Editor view with context-aware agent"
+DESCRIPTION="Google's AI-powered editor with a context-aware, configurable agent"
 HOMEPAGE="https://antigravity.google/"
 BASE_URI="https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/${PV}-${EXECUTION_ID}"
 SRC_URI="
 	amd64? ( ${BASE_URI}/linux-x64/Antigravity%20IDE.tar.gz -> ${P}_amd64.tar.gz )
 	arm64? ( ${BASE_URI}/linux-arm/Antigravity%20IDE.tar.gz -> ${P}_arm64.tar.gz )
 "
-S="${WORKDIR}"
+S="${WORKDIR}/${PN}"
 
 # It's complicated...
 LICENSE="all-rights-reserved"
@@ -72,22 +72,18 @@ RDEPEND="
 QA_PREBUILT="*"
 QA_DESKTOP_FILE="usr/share/applications/${PN}.*\\.desktop"
 
-AGY_HOME_BASE="opt/google"
-AGY_HOME="${AGY_HOME_BASE}/${PN}"
-
 pkg_setup() {
 	chromium_suid_sandbox_check_kernel_config
 }
 
 src_unpack() {
 	default
+
 	mv "Antigravity IDE" "${PN}" || die
 }
 
 src_prepare() {
 	default
-
-	cd "${PN}" || die
 
 	pushd locales > /dev/null || die
 	chromium_remove_language_paks
@@ -103,19 +99,18 @@ src_prepare() {
 }
 
 src_install() {
-	cd "${PN}" || die
+	local agy_home="opt/google/${PN}"
 
-	mkdir -p "${ED}/${AGY_HOME}" || die
-	cp -r . "${ED}/${AGY_HOME}" || die
+	mkdir -p "${ED}/${agy_home}" || die
+	cp -R . "${ED}/${agy_home}" || die
 
-	pax-mark m "${ED}/${AGY_HOME}/bin/${PN}"
-	fperms 0755 "/${AGY_HOME}/${PN}" "/${AGY_HOME}/bin/${PN}"
-	dosym "/${AGY_HOME}/bin/${PN}" "/usr/bin/${PN}"
+	fperms 0755 "/${agy_home}/${PN}" "/${agy_home}/bin/${PN}"
+	dosym -r "/${agy_home}/bin/${PN}" "/usr/bin/${PN}"
 
-	fperms 4711 "/${AGY_HOME}/chrome-sandbox"
+	fperms 4711 "/${agy_home}/chrome-sandbox"
 
 	domenu "${FILESDIR}/${PN}.desktop"
-	newicon -s scalable "${ED}/${AGY_HOME}/resources/app/resources/linux/code.png" ${PN}.png
+	newicon "${ED}/${agy_home}/resources/app/resources/linux/code.png" "${PN}.png"
 
 	insinto /usr/share/metainfo
 	doins "${FILESDIR}/${PN}.metainfo.xml"
@@ -123,11 +118,12 @@ src_install() {
 	insinto /usr/share/mime/packages
 	doins "${FILESDIR}/${PN}-workspace.xml"
 
-	newbashcomp "${ED}/${AGY_HOME}/resources/completions/bash/antigravity-ide" antigravity-ide
-	newzshcomp "${ED}/${AGY_HOME}/resources/completions/zsh/_antigravity-ide" _antigravity-ide
+	newbashcomp "${ED}/${agy_home}/resources/completions/bash/${PN}" "${PN}"
+	newzshcomp "${ED}/${agy_home}/resources/completions/zsh/_${PN}" "_${PN}"
 }
 
 pkg_postinst() {
 	xdg_pkg_postinst
+
 	optfeature "desktop notifications" x11-libs/libnotify
 }
