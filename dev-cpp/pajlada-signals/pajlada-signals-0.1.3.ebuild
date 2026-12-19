@@ -15,6 +15,10 @@ S="${WORKDIR}/signals-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="test"
+RESTRICT="!test? ( test )"
+
+DEPEND="test? ( dev-cpp/gtest )"
 
 pkg_pretend() {
 	if [[ ${MERGE_TYPE} != binary ]]; then
@@ -29,8 +33,13 @@ pkg_pretend() {
 
 src_configure() {
 	local mycmakeargs=(
-		-DPAJLADA_SIGNALS_BUILD_TESTS=OFF
+		-DPAJLADA_SIGNALS_BUILD_TESTS=$(usex test)
 		-DPAJLADA_SIGNALS_INSTALL=ON
 	)
 	cmake_src_configure
+}
+
+src_test() {
+	cd "${BUILD_DIR}/tests" || die "cd failed"
+	./signals-test || die "tests run failed"
 }
