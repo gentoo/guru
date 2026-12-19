@@ -23,6 +23,7 @@ KEYWORDS="~amd64"
 
 DEPEND="
 	dev-qt/qtbase:6[gui,network,ssl,widgets]
+	dev-embedded/libftdi
 	>=virtual/libusb-1-r2:1
 "
 RDEPEND="${DEPEND}
