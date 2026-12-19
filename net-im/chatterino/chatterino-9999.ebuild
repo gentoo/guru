@@ -141,7 +141,7 @@ src_configure() {
 		-DUSE_SYSTEM_MINIAUDIO=ON
 	)
 
-	append-cppflags -I/usr/include/miniaudio
+	append-cppflags -I"${ESYSROOT}"/usr/include/miniaudio
 	use debug || append-cxxflags -DNDEBUG
 
 	cmake_src_configure
