@@ -16,11 +16,14 @@ S="${WORKDIR}/settings-${SETTINGS_COMMIT}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 DEPEND="
 	dev-cpp/pajlada-signals
 	dev-cpp/pajlada-serialize
 	dev-libs/rapidjson
+	test? ( dev-cpp/gtest )
 "
 RDEPEND="${DEPEND}"
 
@@ -44,7 +47,7 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
-		-DPAJLADA_SETTINGS_BUILD_TESTS=OFF
+		-DPAJLADA_SETTINGS_BUILD_TESTS=$(usex test)
 		-DPAJLADA_SETTINGS_USE_CONAN=OFF
 	)
 
