@@ -10,7 +10,7 @@ RUST_MIN_VER="1.97.1"
 CRATES="
 "
 
-inherit cargo shell-completion desktop xdg
+inherit cargo shell-completion optfeature desktop xdg
 
 DESCRIPTION="A beautiful and configurable TUI client for MPD"
 HOMEPAGE="https://rmpc.mierak.dev/"
@@ -71,4 +71,9 @@ src_install() {
 	dozshcomp target/completions/_"${PN}"
 	dofishcomp target/completions/"${PN}".fish
 	domenu assets/"${PN}".desktop
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+	optfeature "Companion daemon for rmpc" media-sound/rmpcd
 }
