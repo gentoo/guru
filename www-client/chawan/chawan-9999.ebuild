@@ -33,7 +33,7 @@ BDEPEND="
 RDEPEND="${DEPEND}"
 
 PATCHES=(
-	"${FILESDIR}/makefile-20310c68dfce11a77244663e348db5bc37ea4b7c.patch"
+	"${FILESDIR}/makefile-1e2903eeec43db1438d99f34715ac5caba06a7bd.patch"
 )
 
 src_prepare(){
