@@ -1,0 +1,12 @@
+diff --git a/src/pins/pkcs11/tests/pkcs11-common-tests b/src/pins/pkcs11/tests/pkcs11-common-tests
+index 2a5226a..abcebe8 100644
+--- a/src/pins/pkcs11/tests/pkcs11-common-tests
++++ b/src/pins/pkcs11/tests/pkcs11-common-tests
+@@ -24,6 +24,7 @@ PIN="123456"
+ P11LIB=""
+ SOFTHSM_PATHS="/usr/local/lib/softhsm/libsofthsm2.so \
+ /usr/lib/softhsm/libsofthsm2.so \
++/usr/lib64/softhsm/libsofthsm2.so \
+ /usr/lib64/pkcs11/libsofthsm2.so"
+ 
+ for hsmlib in ${SOFTHSM_PATHS}; do
