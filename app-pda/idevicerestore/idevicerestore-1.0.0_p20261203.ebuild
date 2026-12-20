@@ -1,7 +1,7 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit autotools
 
@@ -35,6 +35,6 @@ BDEPEND="virtual/pkgconfig"
 
 src_prepare() {
 	default
-	echo ${PV}-${MY_COMMIT} > .tarball-version
+	echo ${PV}-${MY_COMMIT} > .tarball-version || die
 	eautoreconf
 }
