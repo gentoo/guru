@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>ingenarel_neojesus@disroot.org</email>
+    <name>ingenarel</name>
+  </maintainer>
+  <upstream>
+    <bugs-to>https://github.com/mierak/rmpc/issues</bugs-to>
+    <remote-id type="github">mierak/rmpc</remote-id>
+  </upstream>
+  <longdescription lang="en">
+    Rmpcd is a small MPD client designed to serve as a companion to rmpc or other MPD frontends. It runs as a daemon in
+    the background and can be configured to automate things that are otherwise unfit for a frontend. 
+  </longdescription>
+</pkgmetadata>
