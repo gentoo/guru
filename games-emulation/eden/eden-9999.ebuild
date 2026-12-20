@@ -77,7 +77,6 @@ DEPEND="
 	${RDEPEND}
 	dev-cpp/simpleini
 	dev-libs/boost:=[context]
-	dev-libs/frozen
 	dev-util/spirv-headers
 	dev-util/vulkan-headers
 	dev-util/vulkan-utility-libraries
@@ -85,8 +84,6 @@ DEPEND="
 
 	amd64? ( dev-libs/xbyak )
 	arm64? ( dev-libs/oaknut )
-
-	web-service? ( dev-cpp/cpp-jwt )
 
 	test? ( dev-libs/oaknut )
 "
