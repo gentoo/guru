@@ -1,0 +1,22 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh
+#
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+extra_started_commands="reload"
+description_reload="Reload the configuration."
+
+command="/usr/sbin/xrdp-sesman"
+command_args_foreground="--nodaemon"
+pidfile="/run/xrdp-sesman.pid"
+
+depend() {
+	use net logger
+}
+
+reload() {
+	ebegin "Reloading ${RC_SVCNAME}"
+	start-stop-daemon --signal HUP --pidfile "${pidfile}"
+	eend $?
+}

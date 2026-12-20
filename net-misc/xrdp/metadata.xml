@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>cyber+gentoo@sysrq.in</email>
+		<name>Anna</name>
+	</maintainer>
+	<use>
+		<flag name="freetype">Build the xrdp-mkfv1 utility</flag>
+		<flag name="fuse">Enable clipboard file / device redirection via <pkg>sys-fs/fuse</pkg></flag>
+		<flag name="openh264">Enable H.264 encoding support via <pkg>media-libs/openh264</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">neutrinolabs/xrdp</remote-id>
+	</upstream>
+</pkgmetadata>

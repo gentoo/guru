@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh
+#
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+: "${supervisor:=supervise-daemon}"
+command="/usr/sbin/xrdp"
+command_user="xrdp:xrdp"
+command_args_foreground="--nodaemon"
+pidfile="/run/xrdp.pid"
+
+depend() {
+	use net logger
+	need xrdp-sesman
+}
+
+start_pre() {
+	checkpath -fo "${command_user}" -m 0640 /var/log/xrdp.log
+}
