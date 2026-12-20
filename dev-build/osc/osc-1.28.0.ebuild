@@ -43,4 +43,17 @@ EPYTEST_DESELECT=(
 	# test broken inside venv
 	tests/test_doc_plugins.py::TestPopProjectPackageFromArgs::test_plugin_locations
 )
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+python_test() {
+	# VISUAL takes precedence over the EDITOR value the tests set
+	local -x VISUAL=
+	# some tests clear os.environ, which makes "~" resolve to the
+	# passwd home dir; give osc absolute XDG paths inside ${T} instead
+	local -x XDG_DATA_HOME="${T}/xdg/data"
+	local -x XDG_CONFIG_HOME="${T}/xdg/config"
+	local -x XDG_STATE_HOME="${T}/xdg/state"
+	local -x XDG_CACHE_HOME="${T}/xdg/cache"
+	epytest
+}
