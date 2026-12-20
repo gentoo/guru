@@ -18,7 +18,7 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 # >=cryptography-3.4.0 via pywt[crypto] (>=pyjwt-2.10.1)
 RDEPEND="
