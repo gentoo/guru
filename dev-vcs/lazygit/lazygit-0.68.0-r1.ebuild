@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
@@ -16,14 +16,14 @@ else
 fi
 
 LICENSE="MIT"
-#gentoo-go-license lazygit-0.67.0.ebuild
+#gentoo-go-license lazygit-0.68.0.ebuild
 LICENSE+=" Apache-2.0 BSD-2 BSD ISC MIT Unlicense "
 # dependency licenses:
 SLOT="0"
 IUSE="test"
 RESTRICT="!test? ( test )"
 BDEPEND="
-	>=dev-lang/go-1.26.7
+	>=dev-lang/go-1.27.0
 	test? ( dev-build/just )
 "
 RDEPEND="dev-vcs/git"
