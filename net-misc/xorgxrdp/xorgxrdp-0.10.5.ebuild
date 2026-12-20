@@ -1,7 +1,7 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit autotools
 
@@ -42,4 +42,9 @@ src_prepare() {
 
 src_configure() {
 	econf $(use_enable opengl glamor) $(use_with cpu_flags_x86_sse2 simd)
+}
+
+src_install() {
+	default
+	find "${ED}" -name '*.la' -type f -delete || die
 }
