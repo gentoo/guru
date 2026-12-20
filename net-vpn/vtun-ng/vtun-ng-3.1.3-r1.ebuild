@@ -103,7 +103,7 @@ CRATES="
 	zeroize@1.9.0
 "
 
-inherit cargo systemd
+inherit cargo systemd edo
 
 DESCRIPTION="Create tunnels over TCP/IP networks with shaping, encryption, and compression"
 HOMEPAGE="https://github.com/leakingmemory/vtun-ng"
@@ -114,20 +114,12 @@ SRC_URI="${CARGO_CRATE_URIS}
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc"
-IUSE="systemd +lzo"
+IUSE="+lzo"
 
 RUST_MIN_VER="1.89"
 
 DOCS=( ChangeLog Credits FAQ README README.Setup README.Shaper TODO )
 CONFIG_CHECK="~TUN"
-
-src_unpack() {
-	cargo_src_unpack
-
-	pushd "${S}" >/dev/null || die
-	cargo_gen_config
-	popd >/dev/null || die
-}
 
 src_configure() {
 	local myfeatures=(
@@ -148,14 +140,12 @@ src_compile() {
 src_install() {
 	export INSTALL_PREFIX="${D}"
 	export DESTDIR=/
-	./install.sh
+	edo ./install.sh
 	newinitd "${FILESDIR}"/vtunng.rc vtunng
 	insinto /etc
 	doins "${FILESDIR}"/vtunngd-start.conf
-	if use systemd; then
-		insinto /etc/vtunngd
-		newins "${S}"/scripts/sample-client.env.systemd sample-client.env
-	fi
+	insinto /etc/vtunngd
+	newins "${S}"/scripts/sample-client.env.systemd sample-client.env
 	systemd_newunit "${S}"/scripts/vtunngd.service.systemd vtunngd.service
 	systemd_newunit "${S}"/scripts/vtunngd-client.service.systemd vtunngd@.service
 }
