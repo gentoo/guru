@@ -21,12 +21,14 @@ DEPEND="
 	app-pda/libimobiledevice-glue:=
 	virtual/libusb:1=
 	tools? ( sys-libs/readline:= )
-"
-RDEPEND="
-	${DEPEND}
 	udev? ( virtual/udev )
 "
+RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
+
+PATCHES=(
+	"${FILESDIR}"/${PN}-1.4.0-libadd.patch
+)
 
 src_prepare() {
 	default
