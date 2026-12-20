@@ -14,9 +14,9 @@ HOMEPAGE="https://github.com/altdesktop/i3ipc-python"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
+RESTRICT="test" #800269
 
 RDEPEND="
-	${RDEPEND}
 	dev-python/python-xlib[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
@@ -28,8 +28,6 @@ BDEPEND="
 		x11-wm/i3
 	)
 "
-
-RESTRICT="test"
 
 distutils_enable_tests pytest
 
