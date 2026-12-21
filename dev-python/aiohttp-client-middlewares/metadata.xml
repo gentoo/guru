@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>cyber+gentoo@sysrq.in</email>
+		<name>Anna</name>
+	</maintainer>
+	<stabilize-allarches/>
+	<upstream>
+		<remote-id type="pypi">aiohttp-client-middlewares</remote-id>
+		<maintainer>
+			<name>aio-libs team</name>
+			<email>team@aiohttp.org</email>
+		</maintainer>
+		<remote-id type="github">aio-libs/aiohttp-client-middlewares</remote-id>
+		<bugs-to>https://github.com/aio-libs/aiohttp-client-middlewares/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
