@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=sci-electronics/slang-12.1:=
+	<sci-electronics/slang-12.2
 	>=sci-electronics/yosys-0.69
 "
 DEPEND="
