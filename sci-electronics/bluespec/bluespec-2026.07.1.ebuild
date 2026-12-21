@@ -47,22 +47,24 @@ DEPEND="
 	)
 "
 
-# USE=doc also required dev-ruby/asciidoctor-pdf,
-# which is masked due to bug 954116.
 BDEPEND="
 	dev-haskell/cabal:0=
 	dev-lang/ghc:0=
 	dev-lang/perl
 	dev-util/gperf
 	doc? (
+		app-text/pandoc
 		dev-ruby/asciidoctor
 		dev-texlive/texlive-bibtexextra
 		dev-texlive/texlive-fontsextra
+		dev-texlive/texlive-fontsrecommended
 		dev-texlive/texlive-fontutils
 		dev-texlive/texlive-latex
 		dev-texlive/texlive-latexextra
 		dev-texlive/texlive-latexrecommended
 		dev-texlive/texlive-plaingeneric
+		dev-texlive/texlive-xetex
+		media-fonts/dejavu
 	)
 	sys-apps/coreutils
 	dev-build/automake
@@ -73,6 +75,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2026.01-build-flags.patch
+	"${FILESDIR}"/${PN}-2026.01-release-notes-pandoc.patch
 )
 
 QA_FLAGS_IGNORED="

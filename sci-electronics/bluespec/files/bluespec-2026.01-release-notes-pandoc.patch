@@ -1,0 +1,24 @@
+--- a/release/Makefile
++++ b/release/Makefile
+@@ -67,13 +67,19 @@
+ 	asciidoctor ReleaseNotes.adoc
+ 
+ ReleaseNotes.pdf: ReleaseNotes.adoc
+-	asciidoctor-pdf --theme=default-with-font-fallbacks ReleaseNotes.adoc
++	asciidoctor -b docbook5 -o ReleaseNotes.xml ReleaseNotes.adoc
++	pandoc --from=docbook --to=pdf --pdf-engine=xelatex \
++		--variable mainfont="DejaVu Serif" \
++		--variable sansfont="DejaVu Sans" \
++		--variable monofont="DejaVu Sans Mono" \
++		--output=ReleaseNotes.pdf ReleaseNotes.xml
++	$(RM) ReleaseNotes.xml
+ 
+ # -----
+ 
+ .PHONY: clean
+ clean:
+-	$(RM) ReleaseNotes.html ReleaseNotes.pdf
++	$(RM) ReleaseNotes.html ReleaseNotes.pdf ReleaseNotes.xml
+ 
+ .PHONY: full_clean
+ full_clean: clean
