@@ -27,6 +27,7 @@ DEPEND="
 		dev-qt/qtbase:6[dbus,gui,widgets]
 		dev-qt/qtdeclarative:6
 	)
+	x11-libs/libX11
 	x11-libs/libnotify
 	x11-libs/libxcb:=
 	virtual/libudev:=

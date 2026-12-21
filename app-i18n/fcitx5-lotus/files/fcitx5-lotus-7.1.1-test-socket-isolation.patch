@@ -4,10 +4,11 @@ socket while fcitx5-lotus-server is running.
 
 --- a/test/CMakeLists.txt
 +++ b/test/CMakeLists.txt
-@@ -145,6 +145,7 @@
+@@ -146,7 +146,7 @@
      TARGET focus_out_no_uinput_clears
      SOURCES focus-out-no-uinput-clears.cpp
      LABELS "integration;focus;uinput"
+-    USE_KB_SOCKET
 +    USES_KB_SOCKET
  )
  add_lotus_headless_test(TARGET focus_out_mid_replacement SOURCES focus-out-mid-replacement.cpp LABELS "integration;smooth" USES_KB_SOCKET)
