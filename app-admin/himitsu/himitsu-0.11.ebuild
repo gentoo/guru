@@ -11,8 +11,7 @@ if [[ "${PV}" == "9999" ]]; then
 	SLOT="0"
 else
 	SRC_URI="https://git.sr.ht/~sircmpwn/himitsu/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	# re-keyword after https://codeberg.org/gentoo/gentoo/pulls/2584
-	#KEYWORDS="~amd64 ~arm64 ~riscv"
+	KEYWORDS="~amd64 ~arm64 ~riscv"
 	SLOT="0/${PV}"
 fi
 

@@ -10,8 +10,7 @@ if [[ "${PV}" == "9999" ]]; then
 	EGIT_REPO_URI="https://git.sr.ht/~sircmpwn/himitsu-totp"
 else
 	SRC_URI="https://git.sr.ht/~sircmpwn/himitsu-totp/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	# re-keyword after https://codeberg.org/gentoo/gentoo/pulls/2584
-	#KEYWORDS="~amd64 ~arm64 ~riscv"
+	KEYWORDS="~amd64 ~arm64 ~riscv"
 fi
 
 DESCRIPTION="TOTP support for Himitsu"

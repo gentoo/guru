@@ -13,8 +13,7 @@ else
 	SRC_URI="https://git.sr.ht/~sircmpwn/hare-ev/archive/${PV}.tar.gz -> ${P}.tar.gz"
 	SLOT="0/${PV}"
 
-	# keyword after https://codeberg.org/gentoo/gentoo/pulls/2584
-	#KEYWORDS="~amd64 ~arm64 ~riscv"
+	KEYWORDS="~amd64 ~arm64 ~riscv"
 fi
 
 DESCRIPTION="Event loop for Hare"
