@@ -5,21 +5,23 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_USE_PEP517=hatchling
-inherit distutils-r1 pypi
+inherit distutils-r1
 
 DESCRIPTION="Asynchronous wrapper for Repology API"
 HOMEPAGE="
 	https://repology-client.sysrq.in/
 	https://pypi.org/project/repology-client/
 "
+SRC_URI="https://git.sr.ht/~cyber/${PN}/archive/${PV}.tar.gz -> ${P}.vcs.tar.gz"
 
-LICENSE="CC-BY-SA-3.0 EUPL-1.2"
+LICENSE="EUPL-1.2"
 SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/aiohttp-3[${PYTHON_USEDEP}]
 	<dev-python/aiohttp-4[${PYTHON_USEDEP}]
+	dev-python/aiohttp-client-middlewares[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2[${PYTHON_USEDEP}]
 	<dev-python/pydantic-3[${PYTHON_USEDEP}]
 	dev-python/yarl[${PYTHON_USEDEP}]
