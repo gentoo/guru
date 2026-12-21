@@ -20,12 +20,12 @@ SLOT="0"
 
 RDEPEND="
 	>=app-admin/himitsu-0.11:=
-	>=dev-hare/hare-ssh-0.26.3:=
-	>=dev-hare/hare-ev-0.26.3:=
+	>=dev-hare/hare-ssh-0.26.0:=
+	>=dev-hare/hare-ev-0.26.3.0:=
 "
 DEPEND="
 	${RDEPEND}
-	>=dev-lang/hare-0.26.0:=
+	>=dev-lang/hare-0.26.3:=
 "
 BDEPEND="app-text/scdoc"
 
