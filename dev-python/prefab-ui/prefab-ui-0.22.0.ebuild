@@ -103,13 +103,6 @@ src_prepare() {
 
 		# Prevent network access to perform lockfile upgrade
 		sed -i 's/"version": "4"/"version": "5"/' "${sandbox}/deno.lock" || die
-
-		# Use unpacked, flat node_modules/ directly
-		cat > "${sandbox}/deno.json" <<-EOF || die
-		{
-		  "nodeModulesDir": "manual"
-		}
-		EOF
 	fi
 }
 
@@ -124,14 +117,14 @@ python_test() {
 
 	# Copy vendored Deno dependencies and Pyodide wheels
 	cp -a \
-		"${S}/src/prefab_ui/sandbox/deno."{lock,json} \
+		"${S}/src/prefab_ui/sandbox/deno.lock" \
 		"${S}/src/prefab_ui/sandbox/node_modules" \
 		"${sandbox_dir}/" || die
 
-	# Show full error messages from Pyodide and use deno.json
+	# Show full error messages from Pyodide, use flat node_modules/
 	sed \
 		-e 's/err\[-1000:\]/err/' \
-		-e '/--no-config/d' \
+		-e 's/"--no-config",/"--no-config", "--node-modules-dir=manual",/' \
 		-i "${sandbox_dir}/_pyodide.py" || die
 
 	local EPYTEST_IGNORE=(
