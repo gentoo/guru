@@ -17,6 +17,7 @@ KEYWORDS="-* ~amd64"
 RESTRICT="mirror bindist"
 
 RDEPEND="
+	app-crypt/mit-krb5
 	dev-qt/qtbase:6[gui,widgets]
 	media-libs/libglvnd
 	x11-themes/hicolor-icon-theme
