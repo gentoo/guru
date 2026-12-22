@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit autotools
+
 DESCRIPTION="Scaleable remake of LBreakout2 : Breakout clone written with the SDL2 library"
 HOMEPAGE="https://lgames.sourceforge.io/LBreakoutHD/"
 SRC_URI="https://sourceforge.net/projects/lgames/files/${PN}/${P}.tar.gz"
@@ -20,6 +22,15 @@ DEPEND="
 	nls? ( sys-devel/gettext )
 "
 RDEPEND="${DEPEND}"
+
+src_prepare() {
+	default
+
+	# Gentoo bug #989139 - upstream https://sourceforge.net/p/lgames/bugs/118/
+	sed -i -e 's/AM_INIT_AUTOMAKE/AM_INIT_AUTOMAKE\nAM_PROG_AR/g' configure.ac || die "Sed failed"
+
+	eautoreconf
+}
 
 src_configure() {
 	econf \
