@@ -25,7 +25,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="+web"
 # RESTRICT="test"
 
-BDEPEND=">=dev-lang/go-1.27.3"
+BDEPEND=">=dev-lang/go-1.27.5"
 FILECAPS=(
 	-m 755 'cap_net_bind_service=+eip cap_net_raw=+eip' usr/bin/${PN}
 )
@@ -79,7 +79,8 @@ src_test() {
 	# race only works when pie is disabled
 	export GOFLAGS="${GOFLAGS/-buildmode=pie/}"
 
-	# following test is failing without giving any reason. Tried disabling internal/updater internal/whois tests toggling race, but still failing.
+	# following test is failing without giving any reason.
+	# Tried disabling internal/updater internal/whois tests toggling race, but still failing.
 	# ego test\
 	# 	  "$count_flags"\
 	# 	  "$cover_flags"\
@@ -126,4 +127,5 @@ src_install() {
 
 pkg_postinst() {
 	readme.gentoo_print_elog
+	fcaps_pkg_postinst
 }
