@@ -10,7 +10,6 @@ if [[ ${PV} == *9999* ]]; then
 	EGIT_REPO_URI="https://codeberg.org/dnkl/${PN}.git"
 else
 	SRC_URI="https://codeberg.org/dnkl/${PN}/releases/download/${PV}/${P}.tar.gz"
-	S="${WORKDIR}/${PN}"
 	KEYWORDS="~amd64 ~arm64 ~ppc64"
 fi
 
