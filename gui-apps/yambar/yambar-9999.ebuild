@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -9,7 +9,7 @@ if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://codeberg.org/dnkl/${PN}.git"
 else
-	SRC_URI="https://codeberg.org/dnkl/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
+	SRC_URI="https://codeberg.org/dnkl/${PN}/releases/download/${PV}/${P}.tar.gz"
 	S="${WORKDIR}/${PN}"
 	KEYWORDS="~amd64 ~arm64 ~ppc64"
 fi
