@@ -28,11 +28,10 @@ IUSE="minimal"
 RDEPEND="
 	>=dev-python/aiohttp-3[${PYTHON_USEDEP}]
 	<dev-python/aiohttp-4[${PYTHON_USEDEP}]
+	dev-python/appdirs[${PYTHON_USEDEP}]
 	dev-python/click[${PYTHON_USEDEP}]
 	dev-python/click-aliases[${PYTHON_USEDEP}]
 	dev-python/deepmerge[${PYTHON_USEDEP}]
-	>=dev-python/platformdirs-4[${PYTHON_USEDEP}]
-	<dev-python/platformdirs-5[${PYTHON_USEDEP}]
 	<dev-python/pluggy-2[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2[${PYTHON_USEDEP}]
 	<dev-python/pydantic-3[${PYTHON_USEDEP}]
@@ -41,17 +40,16 @@ RDEPEND="
 	>=dev-python/typing-extensions-4.3.0[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
 	!minimal? (
-		>=dev-python/lxml-4.5[${PYTHON_USEDEP}]
-		dev-python/tabulate[${PYTHON_USEDEP}]
+		$(python_gen_any_dep '>=dev-python/lxml-4.5[${PYTHON_USEDEP}]')
+		$(python_gen_any_dep 'dev-python/tabulate[${PYTHON_USEDEP}]')
 	)
 "
 
-# No ${PYTHON_USEDEP} because plugin deps can lag behind
 PDEPEND="
 	!minimal? (
-		dev-util/find-work-bugzilla
-		dev-util/find-work-pkgcheck
-		dev-util/find-work-repology
+		$(python_gen_any_dep 'dev-util/find-work-bugzilla[${PYTHON_USEDEP}]')
+		$(python_gen_any_dep 'dev-util/find-work-pkgcheck[${PYTHON_USEDEP}]')
+		$(python_gen_any_dep 'dev-util/find-work-repology[${PYTHON_USEDEP}]')
 	)
 "
 
