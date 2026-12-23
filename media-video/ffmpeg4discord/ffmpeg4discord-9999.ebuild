@@ -3,11 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_EXT=1
-DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{13..15} )
-
-inherit distutils-r1
+inherit go-module
 
 DESCRIPTION="Target File Size Video Compression for Discord with FFmpeg"
 HOMEPAGE="https://github.com/zfleeman/ffmpeg4discord"
@@ -21,20 +17,18 @@ else
 fi
 
 LICENSE="GPL-3"
-SLOT=0
+SLOT="0"
 
-BDEPEND="
-	>=dev-python/setuptools-69[${PYTHON_USEDEP}]
-	test? (
-		dev-python/coverage[${PYTHON_USEDEP}]
-	)
-"
-RDEPEND="
-	>=dev-python/flask-3.0.1[${PYTHON_USEDEP}]
-	>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
-	>=dev-python/platformdirs-4.5.0[${PYTHON_USEDEP}]
-	media-video/ffmpeg[x264,gpl]
-"
+RDEPEND="media-video/ffmpeg[x264,gpl]"
+BDEPEND=">=dev-lang/go-1.27.1"
 
-EPYTEST_PLUGINS=()
-distutils_enable_tests pytest
+src_compile() {
+	ego build -trimpath \
+		-ldflags "-X main.version=v${PV}" \
+		-o ff4d ./cmd/ff4d
+}
+
+src_install() {
+	dobin ff4d
+	einstalldocs
+}
