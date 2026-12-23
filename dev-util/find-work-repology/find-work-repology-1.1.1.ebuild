@@ -23,7 +23,7 @@ RDEPEND="
 	dev-python/click-aliases[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2[${PYTHON_USEDEP}]
 	<dev-python/pydantic-3[${PYTHON_USEDEP}]
-	>=dev-python/repology-client-0.0.2[${PYTHON_USEDEP}]
+	>=dev-python/repology-client-0.8.0[${PYTHON_USEDEP}]
 	<dev-python/repology-client-2[${PYTHON_USEDEP}]
 	dev-python/sortedcontainers[${PYTHON_USEDEP}]
 	>=dev-util/find-work-1[${PYTHON_USEDEP}]
