@@ -14,7 +14,7 @@ S="${WORKDIR}/squashfs-root"
 # logos of Ledger are non-free
 LICENSE="ledger-live-ToU MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="-* ~amd64"
 RESTRICT="strip"
 
 RDEPEND="
