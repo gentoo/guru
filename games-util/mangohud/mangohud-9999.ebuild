@@ -66,6 +66,7 @@ DEPEND="
 		=media-libs/imgui-1.92.5*:=[opengl,vulkan,${MULTILIB_USEDEP}]
 		sys-libs/basu[${MULTILIB_USEDEP}]
 		media-libs/mesa[opengl,${MULTILIB_USEDEP}]
+		x11-libs/libxcb[${MULTILIB_USEDEP}]
 		wayland? ( dev-libs/wayland-protocols )
 	)
 	dev-libs/spdlog:=[${MULTILIB_USEDEP}]
@@ -75,7 +76,10 @@ DEPEND="
 	x11-libs/libdrm[${MULTILIB_USEDEP}]
 	x11-libs/libxkbcommon:=[${MULTILIB_USEDEP}]
 	dbus? ( sys-apps/dbus[${MULTILIB_USEDEP}] )
-	X? ( x11-libs/libX11[${MULTILIB_USEDEP}] )
+	X? (
+		x11-libs/libxcb[${MULTILIB_USEDEP}]
+		x11-libs/libX11[${MULTILIB_USEDEP}]
+	)
 	video_cards_nvidia? (
 		x11-drivers/nvidia-drivers[${MULTILIB_USEDEP}]
 		xnvctrl? ( x11-drivers/nvidia-drivers[static-libs] )
