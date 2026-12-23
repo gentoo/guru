@@ -4,7 +4,7 @@
 EAPI=8
 
 DESCRIPTION="Set of utilities to process FCODE, OpenFirmware's byte code"
-HOMEPAGE="https://www.openfirmware.info/FCODE_suite"
+HOMEPAGE="https://www.openfirmware.info/FCODE_suite.html"
 SRC_URI="https://github.com/openbios/fcode-utils/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 LICENSE="GPL-2 CPL-1.0"
 SLOT="0"
