@@ -18,6 +18,12 @@
 
 # New entries go on top.
 
+# M. Muddassar Sarfraz <zyx@envs.net> (2026-12-23)
+# The desktop entries can't be reinstalled bug #989235
+# Use app-misc/zellij instead
+# Removal on 2027-01-23
+app-misc/zellij-bin
+
 # Florian Albrechtskirchinger <falbrechtskirchinger@gmail.com> (2026-12-14)
 # Depends on masked dev-python/seaborn.
 # Masked pending resolution of bug #978339.
