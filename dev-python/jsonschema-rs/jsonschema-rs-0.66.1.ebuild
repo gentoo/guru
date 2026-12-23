@@ -41,8 +41,6 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RESTRICT="arm64? ( test )"
-
 PATCHES=( "${FILESDIR}"/crates.patch )
 
 BDEPEND="
