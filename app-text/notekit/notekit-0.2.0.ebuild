@@ -22,10 +22,6 @@ DEPEND="
 	dev-libs/tinyxml2
 "
 RDEPEND="${DEPEND}"
-BDEPEND="
-	dev-build/meson
-	dev-build/ninja
-"
 
 src_configure() {
 	local emesonargs=(
