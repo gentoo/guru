@@ -21,6 +21,7 @@ KEYWORDS="~amd64"
 BDEPEND="
 	test? (
 		dev-python/litestar[${PYTHON_USEDEP}]
+		dev-python/mako[${PYTHON_USEDEP}]
 	)
 "
 
