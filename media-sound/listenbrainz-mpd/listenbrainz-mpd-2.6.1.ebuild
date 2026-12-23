@@ -8,85 +8,82 @@ EAPI=8
 RUST_MIN_VER="1.87.0"
 
 CRATES="
-	ahash@0.8.12
+	ahash@0.8.17
 	aho-corasick@1.1.5
-	anstream@1.0.0
-	anstyle-parse@1.0.0
-	anstyle-query@1.1.5
-	anstyle-wincon@3.0.11
-	anstyle@1.0.14
-	anyhow@1.0.104
+	anstream@1.0.1
+	anstyle-parse@1.0.1
+	anstyle-query@1.1.6
+	anstyle-wincon@3.0.12
+	anstyle@1.0.15
+	anyhow@1.0.105
 	atomic-waker@1.1.2
-	base64@0.22.1
-	bitflags@2.13.1
-	bumpalo@3.20.3
-	bytes@1.12.1
-	cc@1.4.2
-	cfg-if@1.0.4
-	clap@4.6.6
-	clap_builder@4.6.6
-	clap_complete@4.6.9
-	clap_derive@4.6.4
-	clap_lex@1.1.0
-	colorchoice@1.0.5
+	base64@0.23.1
+	bitflags@2.13.2
+	bumpalo@3.20.4
+	bytes@1.12.2
+	cc@1.13.0
+	cfg-if@1.0.5
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_complete@4.6.12
+	clap_derive@4.6.9
+	clap_lex@1.1.2
+	colorchoice@1.0.6
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	dirs-sys@0.5.0
-	dirs@6.0.0
+	dirs@7.0.0
 	displaydoc@0.2.7
-	equivalent@1.0.2
-	errno@0.3.14
+	equivalent@1.0.3
+	errno@0.3.15
 	fallible-iterator@0.3.0
 	fallible-streaming-iterator@0.1.9
 	fastrand@2.5.0
-	find-msvc-tools@0.1.10
+	find-msvc-tools@0.1.17
 	foldhash@0.2.0
 	foreign-types-shared@0.1.1
 	foreign-types@0.3.2
-	form_urlencoded@1.2.2
-	futures-channel@0.3.33
-	futures-core@0.3.33
-	futures-task@0.3.33
-	futures-util@0.3.33
-	getrandom@0.2.17
-	getrandom@0.3.4
-	getrandom@0.4.3
-	hashbrown@0.16.1
-	hashbrown@0.17.1
-	hashlink@0.12.1
+	form_urlencoded@1.2.3
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	getrandom@0.4.4
+	hashbrown@0.17.2
+	hashlink@0.12.3
 	heck@0.5.0
-	http-body-util@0.1.4
+	http-body-util@0.1.5
 	http-body@1.1.0
-	http@1.5.0
+	http@1.6.0
 	httparse@1.10.1
 	hyper-tls@0.6.0
-	hyper-util@0.1.20
-	hyper@1.11.0
-	icu_collections@2.2.0
-	icu_locale_core@2.2.0
-	icu_normalizer@2.2.0
-	icu_normalizer_data@2.2.0
-	icu_properties@2.2.0
-	icu_properties_data@2.2.0
-	icu_provider@2.2.0
+	hyper-util@0.1.22
+	hyper@1.13.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
 	idna@1.1.0
 	idna_adapter@1.2.2
-	indexmap@2.14.0
-	ipnet@2.12.1
+	indexmap@2.14.2
+	ipnet@2.12.3
 	is_terminal_polyfill@1.70.2
-	itoa@1.0.18
-	js-sys@0.3.104
-	lazy_static@1.5.0
-	libc@0.2.189
-	libredox@0.1.19
-	libsqlite3-sys@0.38.2
+	itoa@1.0.19
+	js-sys@0.3.107
+	lazy_static@1.5.1
+	libc@0.2.191
+	libredox@0.1.25
+	libsqlite3-sys@0.40.0
 	linux-raw-sys@0.12.1
-	litemap@0.8.2
-	log@0.4.33
+	litemap@0.8.3
+	log@0.4.35
 	matchers@0.2.0
-	memchr@2.8.3
+	memchr@2.8.4
 	minimal-lexical@0.2.1
-	mio@1.2.2
+	mio@1.2.5
 	mpd_client@1.4.1
 	mpd_protocol@1.0.3
 	native-tls@0.2.18
@@ -95,64 +92,62 @@ CRATES="
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
 	openssl-macros@0.1.1
-	openssl-probe@0.2.1
-	openssl-sys@0.9.117
-	openssl@0.10.81
+	openssl-probe@0.2.2
+	openssl-sys@0.9.118
+	openssl@0.10.82
 	option-ext@0.2.0
 	percent-encoding@2.3.2
-	pin-project-lite@0.2.17
-	pkg-config@0.3.33
-	potential_utf@0.1.5
+	pin-project-lite@0.2.19
+	pkg-config@0.3.34
+	potential_utf@0.1.6
 	proc-macro2@1.0.107
 	quote@1.0.47
-	r-efi@5.3.0
-	r-efi@6.0.0
-	redox_users@0.5.2
-	regex-automata@0.4.18
-	regex-syntax@0.8.11
-	reqwest@0.13.4
-	rsqlite-vfs@0.1.1
-	rusqlite@0.40.2
-	rustix@1.1.4
-	rustls-pki-types@1.15.1
+	r-efi@7.2.0
+	redox_users@0.5.3
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	reqwest@0.13.5
+	rsqlite-vfs@0.2.0
+	rusqlite@0.43.0
+	rustix@1.1.6
+	rustls-pki-types@1.16.0
 	rustversion@1.0.23
 	ryu@1.0.23
-	schannel@0.1.29
+	schannel@0.1.31
 	sd-notify@0.5.0
 	security-framework-sys@2.17.0
 	security-framework@3.7.0
-	serde@1.0.229
-	serde_core@1.0.229
-	serde_derive@1.0.229
-	serde_json@1.0.151
-	serde_spanned@1.1.1
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_json@1.0.157
+	serde_spanned@1.1.3
 	serde_urlencoded@0.7.1
 	sharded-slab@0.1.7
 	shlex@2.0.1
-	signal-hook-registry@1.4.8
+	signal-hook-registry@1.4.9
 	slab@0.4.12
-	smallvec@1.15.2
+	smallvec@1.16.6
 	socket2@0.6.5
-	sqlite-wasm-rs@0.5.5
+	sqlite-wasm-rs@0.6.3
 	stable_deref_trait@1.2.1
 	strsim@0.11.1
 	syn@2.0.119
-	syn@3.0.3
-	sync_wrapper@1.0.2
-	synstructure@0.13.2
+	syn@3.0.10
+	sync_wrapper@1.0.3
+	synstructure@0.14.0
 	tempfile@3.27.0
-	thiserror-impl@2.0.20
-	thiserror@2.0.20
+	thiserror-impl@2.0.21
+	thiserror@2.0.21
 	thread_local@1.1.10
-	tinystr@0.8.3
+	tinystr@0.8.5
 	tokio-macros@2.7.2
 	tokio-native-tls@0.3.1
-	tokio-stream@0.1.19
-	tokio@1.53.1
-	toml@1.1.4+spec-1.1.0
-	toml_datetime@1.1.1+spec-1.1.0
-	toml_parser@1.1.3+spec-1.1.0
-	toml_writer@1.1.2+spec-1.1.0
+	tokio@1.54.1
+	toml@1.2.3+spec-1.1.0
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
 	tower-http@0.6.11
 	tower-layer@0.3.3
 	tower-service@0.3.3
@@ -163,37 +158,38 @@ CRATES="
 	tracing-subscriber@0.3.23
 	tracing@0.1.44
 	try-lock@0.2.5
-	unicode-ident@1.0.24
-	url@2.5.8
-	utf8_iter@1.0.4
+	unicode-ident@1.0.27
+	url@2.5.9
+	utf8_iter@1.1.0
 	utf8parse@0.2.2
+	utf_types@1.0.0
 	valuable@0.1.1
 	vcpkg@0.2.15
 	version_check@0.9.5
-	want@0.3.1
+	want@0.3.2
 	wasi@0.11.1+wasi-snapshot-preview1
-	wasip2@1.0.4+wasi-0.2.12
-	wasm-bindgen-futures@0.4.77
-	wasm-bindgen-macro-support@0.2.127
-	wasm-bindgen-macro@0.2.127
-	wasm-bindgen-shared@0.2.127
-	wasm-bindgen@0.2.127
-	web-sys@0.3.104
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	web-sys@0.3.107
+	windows-link@0.101.0
 	windows-link@0.2.1
+	windows-sys@0.101.0
 	windows-sys@0.61.2
-	winnow@1.0.4
-	wit-bindgen@0.57.1
-	writeable@0.6.3
-	yoke-derive@0.8.2
-	yoke@0.8.3
-	zerocopy-derive@0.8.56
-	zerocopy@0.8.56
-	zerofrom-derive@0.1.7
+	winnow@1.0.5
+	writeable@0.6.4
+	yoke-derive@0.8.4
+	yoke@0.8.4
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
+	zerofrom-derive@0.1.8
 	zerofrom@0.1.8
-	zeroize@1.9.0
-	zerotrie@0.2.4
-	zerovec-derive@0.11.3
-	zerovec@0.11.6
+	zeroize@1.9.2
+	zerotrie@0.2.5
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
 	zmij@1.0.23
 "
 
