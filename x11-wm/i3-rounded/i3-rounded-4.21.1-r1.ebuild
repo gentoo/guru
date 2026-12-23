@@ -17,10 +17,10 @@ RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="dev-libs/glib:2
 	dev-libs/libev
-	dev-libs/libpcre
-	dev-libs/yajl
+	dev-libs/libpcre2:=
+	dev-libs/yajl:=
 	x11-libs/cairo[X,xcb(+)]
-	x11-libs/libxcb[xkb]
+	x11-libs/libxcb:=[xkb]
 	x11-libs/libxkbcommon[X]
 	x11-libs/pango[X]
 	x11-libs/startup-notification
@@ -60,7 +60,7 @@ PATCHES=(
 src_configure() {
 	local emesonargs=(
 		-Ddocdir="/usr/share/doc/${PF}"
-		-Ddocs=$(usex doc true false)
+		$(meson_use doc docs)
 		-Dmans=true
 	)
 
