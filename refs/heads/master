@@ -1,14 +1,14 @@
 certificate version 0.1
-pusher DDC9237C14CF6F4DD847F6B390D93ACCFEFF61AE 1797826223 +0100
-pushee git+ssh://git.gentoo.org/repo/proj/guru.git
-nonce 1797826214-829c0bc3abfb41e23d7addc192efe0c774b40376
+pusher D7475BA08F7705F5 1798044539 +0100
+pushee git.gentoo.org:repo/proj/guru.git
+nonce 1798044539-eb2bbc6110b1945d823d22eccbea5a15c009f086
 
-aefa194d6cd6df5659c5d5f7b34ef75c12aa2f11 df305f3225e3d1dd5981765f605ac3cc05492bec refs/heads/master
+df305f3225e3d1dd5981765f605ac3cc05492bec 889bbb2e26b5ca9e94e930d126691f410fa04ca0 refs/heads/master
 -----BEGIN PGP SIGNATURE-----
 
-iJEEABYKADkWIQT4W9xj/ZtK9Ev2uBLVt6jkPJl97gUCayimrxsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQ1beo5DyZfe6pRwEA9W5OYrGd8Ci94Lv/mgCY
-wr77QpstOya64QuzzzFBVmgA/1p41Cd92pYo6HSqpdr7QzB4/ELmNm6b+tl0GRPW
-DzEF
-=pD4Y
+iJEEABYKADkWIQQTKccLsTyR2+jUC2fXR1ugj3cF9QUCayv7exsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIACgkQ10dboI93BfWPmAEAr52lthK9d4HpL1q9DCBn
+hgmRVKmhg3fZTeRVzAvajjQA/1dWbCQYoWaLETsnkDuYAD0zU5tqjxatSglQf1EB
+QzkE
+=oS7u
 -----END PGP SIGNATURE-----
