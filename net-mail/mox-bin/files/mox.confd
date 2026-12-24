@@ -1,3 +1,0 @@
-# home directory for the mox's service
-# do not change unless you know what you're doing
-directory="/var/lib/mox"
