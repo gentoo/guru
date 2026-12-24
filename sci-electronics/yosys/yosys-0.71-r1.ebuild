@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13..15} )
 LLVM_COMPAT=( {18..21} )
 
-inherit cmake python-any-r1 llvm-r2
+inherit cmake python-single-r1 llvm-r2
 
 DESCRIPTION="framework for Verilog RTL synthesis"
 HOMEPAGE="https://yosyshq.net/yosys/"
@@ -18,11 +18,17 @@ S="${WORKDIR}/${P}"
 LICENSE="ISC"
 SLOT="0"
 KEYWORDS="~amd64"
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+
 RDEPEND="
+	${PYTHON_DEPS}
 	dev-libs/boost:=
 	dev-libs/libffi:=
+	>=dev-libs/libfmt-12.2:=
 	dev-lang/tcl:=
-	dev-python/click
+	$(python_gen_cond_dep '
+		dev-python/click[${PYTHON_USEDEP}]
+	')
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}=
 	')
@@ -48,10 +54,9 @@ PATCHES=(
 )
 
 pkg_setup() {
-	# llvm-r2 and python-any-r1 both export pkg_setup and llvm-r2 wins,
-	# leaving PYTHON unset, so call python_setup ourselves.
+	# llvm-r2 and python-single-r1 both export pkg_setup.
 	llvm-r2_pkg_setup
-	python_setup
+	python-single-r1_pkg_setup
 }
 
 src_unpack() {
@@ -66,6 +71,7 @@ src_configure() {
 		-DYOSYS_WITH_PYTHON=OFF
 		-DYOSYS_INSTALL_DRIVER=ON
 		-DPython3_EXECUTABLE="${PYTHON}"
+		-DCMAKE_REQUIRE_FIND_PACKAGE_fmt=ON
 		-DCMAKE_DISABLE_FIND_PACKAGE_GTest=ON
 	)
 	cmake_src_configure
