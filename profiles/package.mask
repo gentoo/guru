@@ -18,6 +18,11 @@
 
 # New entries go on top.
 
+# David Roman <stkw0@disroot.org> (2026-12-24)
+# Duplicate of sys-cluster/kops::gentoo
+# Removal on 2027-01-24
+sys-cluster/kops-bin
+
 # M. Muddassar Sarfraz <zyx@envs.net> (2026-12-23)
 # The desktop entries can't be reinstalled bug #989235
 # Use app-misc/zellij instead
