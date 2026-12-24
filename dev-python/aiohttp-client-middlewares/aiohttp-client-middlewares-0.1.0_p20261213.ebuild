@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..14} )
 inherit distutils-r1
 
 COMMIT="2d6823e0a869a165a32d19b345d8f0e0243e4f4a"
