@@ -33,7 +33,7 @@ BDEPEND="
 src_prepare() {
 	default
 	# Upstream checks the date in the LICENSE file for the current year
-	sed -i "s/2022/$(date +%Y)/g" LICENSE
+	sed -i "s/2022/$(date +%Y)/g" LICENSE || die
 }
 
 distutils_enable_tests unittest
