@@ -5,6 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
+PYPI_VERIFY_REPO="https://github.com/aio-libs/aiohttp-client-middlewares"
 inherit distutils-r1 pypi
 
 DESCRIPTION="Reusable client middlewares for aiohttp"
