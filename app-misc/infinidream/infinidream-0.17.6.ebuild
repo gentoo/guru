@@ -45,7 +45,7 @@ BDEPEND="
 	dev-util/vulkan-headers
 	media-libs/shaderc
 	wayland? (
-		dev-util/wayland-protocols
+		dev-libs/wayland-protocols
 		dev-util/wayland-scanner
 	)
 	"
