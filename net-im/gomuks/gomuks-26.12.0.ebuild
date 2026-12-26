@@ -5,15 +5,15 @@ EAPI=9
 
 inherit go-module
 
-MY_PV="0.$(ver_rs 1-2 '').0"
+MY_PV="0.$(ver_rs 1 '')"
 MY_P="${PN}-${MY_PV}"
 DESCRIPTION="Matrix client written in Go"
 HOMEPAGE="
 	https://gomuks.app
 	https://github.com/gomuks/gomuks
 "
-JOB_ID="101336"
-SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${MY_PV}.tar.gz -> ${P}.tar.gz
+JOB_ID="133200"
+SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${MY_PV}.tar.gz -> ${MY_P}.tar.gz
 	https://github.com/sysrq-golang-dist/${PN}/releases/download/v${MY_PV}/${MY_P}-vendor.tar.xz
 	https://mau.dev/${PN}/${PN}/-/jobs/${JOB_ID}/artifacts/download -> ${MY_P}-web-assets.zip
 "
@@ -36,7 +36,7 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND="
-	>=dev-lang/go-1.25.0
+	>=dev-lang/go-1.26.0
 	virtual/pkgconfig
 "
 
@@ -62,7 +62,8 @@ src_configure() {
 	# https://github.com/mattn/go-sqlite3#linux
 	# -tags libsqlite3: use system sqlite3 instead of bundled
 	# -tags libheif: use system libheif instead of bundled heic
-	GO_BUILD_TAGS="$(usex heif libheif noheif),libsqlite3"
+	# -tags libolm: use libolm instead of goolm
+	GO_BUILD_TAGS="$(usex heif libheif noheif),libsqlite3,libolm"
 
 	go-module_src_configure
 }
