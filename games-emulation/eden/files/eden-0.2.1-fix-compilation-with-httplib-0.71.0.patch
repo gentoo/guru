@@ -1,0 +1,21 @@
+From: Pavel Sobolev <contact@paveloom.dev>
+Subject: [PATCH] Fix compilation with `>=dev-cpp/cpp-httplib-0.71.0`
+
+Signed-off-by: Pavel Sobolev <contact@paveloom.dev>
+
+--- a/src/yuzu/updater/update_dialog.cpp
++++ b/src/yuzu/updater/update_dialog.cpp
+@@ -115,9 +115,11 @@ void UpdateDialog::Download() {
+     QGuiApplication::processEvents();
+ 
+     // Progress dialog.
+-    auto progress_callback = [&](size_t processed_size, size_t total_size) {
++    auto progress_callback = [&](const httplib::Progress &p) {
+         QGuiApplication::processEvents();
+-        progress->setValue(static_cast<int>((processed_size * 100) / total_size));
++        if (p.download_total > 0) {
++            progress->setValue(static_cast<int>((p.downloaded * 100) / p.download_total));
++        }
+         return !progress->wasCanceled();
+     };
+ 
