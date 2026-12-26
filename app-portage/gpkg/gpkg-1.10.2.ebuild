@@ -256,6 +256,7 @@ CRATES="
 	zcheapstr@1.4.0
 	zmij@1.0.21
 	zocket@0.2.1
+	zoter@0.3.0
 	zruntime@0.2.5
 "
 
