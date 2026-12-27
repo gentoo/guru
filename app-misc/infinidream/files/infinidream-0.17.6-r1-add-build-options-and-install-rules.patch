@@ -1,0 +1,700 @@
+From 06ab0a77eadd18f15beaa2e6f2c6873547651111 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pascal=20J=C3=A4ger?= <pascal.jaeger@leimstift.de>
+Date: Fri, 25 Dec 2026 00:21:00 +0100
+Subject: [PATCH 1/3] Add Linux build options and install rules
+
+Add ENABLE_WAYLAND, ENABLE_X11, and ENABLE_LIBDECOR CMake options to
+control backend dependencies explicitly instead of auto-detecting them.
+Also add install rules for the binary bundle, wrapper script, desktop
+entry, and icon.
+---
+ client_generic/LinuxBuild/CMakeLists.txt | 190 ++++++++++++++---------
+ client_generic/LinuxBuild/infinidream.in |   2 +
+ 2 files changed, 117 insertions(+), 75 deletions(-)
+ create mode 100644 client_generic/LinuxBuild/infinidream.in
+
+diff --git a/client_generic/LinuxBuild/CMakeLists.txt b/client_generic/LinuxBuild/CMakeLists.txt
+index 0046b753e..72757b14a 100644
+--- a/client_generic/LinuxBuild/CMakeLists.txt
++++ b/client_generic/LinuxBuild/CMakeLists.txt
+@@ -56,11 +56,28 @@ add_compile_definitions(
+     $<$<CONFIG:Release>:NDEBUG>
+ )
+ 
++# ---------------------------------------------------------------------------
++# Options
++# ---------------------------------------------------------------------------
++option(ENABLE_WAYLAND "Enable Wayland backend" ON)
++option(ENABLE_X11 "Enable X11 backend" ON)
++option(ENABLE_LIBDECOR "Enable libdecor client-side decorations (requires Wayland)" ON)
++
++if(ENABLE_LIBDECOR AND NOT ENABLE_WAYLAND)
++    message(FATAL_ERROR "ENABLE_LIBDECOR requires ENABLE_WAYLAND=ON")
++endif()
++if(NOT ENABLE_WAYLAND AND NOT ENABLE_X11)
++    message(FATAL_ERROR "At least one of ENABLE_WAYLAND or ENABLE_X11 must be ON")
++endif()
++
+ # ---------------------------------------------------------------------------
+ # Find required packages
+ # ---------------------------------------------------------------------------
+ find_package(Vulkan REQUIRED)
+-find_package(X11 REQUIRED)
++if(ENABLE_X11)
++    find_package(X11 REQUIRED)
++    add_compile_definitions(HAVE_X11)
++endif()
+ find_package(Threads REQUIRED)
+ find_package(OpenSSL REQUIRED)
+ 
+@@ -101,75 +118,82 @@ endif()
+ 
+ # Wayland — optional, enables native Wayland surface (VK_KHR_wayland_surface).
+ # Falls back to X11/XWayland if not found. XScreensaver mode always uses X11.
+-if(PKG_CONFIG_FOUND)
+-    pkg_check_modules(WAYLAND_CLIENT wayland-client)
+-    pkg_check_modules(WAYLAND_CURSOR wayland-cursor)
+-    pkg_check_modules(WAYLAND_PROTOCOLS wayland-protocols)
+-    pkg_check_modules(XKB xkbcommon)
+-    pkg_check_modules(LIBDECOR libdecor-0)
++if(ENABLE_WAYLAND)
++    if(NOT PKG_CONFIG_FOUND)
++        message(FATAL_ERROR "ENABLE_WAYLAND=ON requires pkg-config")
++    endif()
++    pkg_check_modules(WAYLAND_CLIENT REQUIRED wayland-client)
++    pkg_check_modules(WAYLAND_CURSOR REQUIRED wayland-cursor)
++    pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
++    pkg_check_modules(XKB REQUIRED xkbcommon)
+     find_program(WAYLAND_SCANNER wayland-scanner HINTS /usr/bin /usr/local/bin)
+-    if(WAYLAND_CLIENT_FOUND AND WAYLAND_PROTOCOLS_FOUND AND WAYLAND_SCANNER)
+-        message(STATUS "Wayland found — native Wayland surface enabled")
+-        pkg_get_variable(WL_PROTOCOLS_DIR wayland-protocols pkgdatadir)
+-        set(XDG_SHELL_XML "${WL_PROTOCOLS_DIR}/stable/xdg-shell/xdg-shell.xml")
+-        add_custom_command(
+-            OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
+-                    ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-protocol.h
+-            COMMAND ${WAYLAND_SCANNER} private-code
+-                    ${XDG_SHELL_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
+-            COMMAND ${WAYLAND_SCANNER} client-header
+-                    ${XDG_SHELL_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-protocol.h
+-            DEPENDS ${XDG_SHELL_XML}
+-            COMMENT "Generating xdg-shell protocol bindings"
+-        )
+-        set(XDG_DECORATION_XML "${WL_PROTOCOLS_DIR}/unstable/xdg-decoration/xdg-decoration-unstable-v1.xml")
+-        add_custom_command(
+-            OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-protocol.c
+-                    ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-client-protocol.h
+-            COMMAND ${WAYLAND_SCANNER} private-code
+-                    ${XDG_DECORATION_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-protocol.c
+-            COMMAND ${WAYLAND_SCANNER} client-header
+-                    ${XDG_DECORATION_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-client-protocol.h
+-            DEPENDS ${XDG_DECORATION_XML}
+-            COMMENT "Generating xdg-decoration protocol bindings"
+-        )
+-        # Fractional scaling (render at the monitor's real resolution at e.g. 133%,
+-        # instead of the compositor enlarging a smaller frame). fractional-scale-v1
+-        # is in wayland-protocols >= 1.31; older ones (Ubuntu 22.04) build without it.
+-        set(FRACTIONAL_SCALE_XML "${WL_PROTOCOLS_DIR}/staging/fractional-scale/fractional-scale-v1.xml")
+-        set(VIEWPORTER_XML "${WL_PROTOCOLS_DIR}/stable/viewporter/viewporter.xml")
+-        if(EXISTS ${FRACTIONAL_SCALE_XML} AND EXISTS ${VIEWPORTER_XML})
+-            set(HAVE_WP_FRACTIONAL_SCALE ON)
+-            foreach(proto_name_xml "fractional-scale-v1;${FRACTIONAL_SCALE_XML}"
+-                                   "viewporter;${VIEWPORTER_XML}")
+-                list(GET proto_name_xml 0 proto_name)
+-                list(GET proto_name_xml 1 proto_xml)
+-                add_custom_command(
+-                    OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-protocol.c
+-                            ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-client-protocol.h
+-                    COMMAND ${WAYLAND_SCANNER} private-code
+-                            ${proto_xml} ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-protocol.c
+-                    COMMAND ${WAYLAND_SCANNER} client-header
+-                            ${proto_xml} ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-client-protocol.h
+-                    DEPENDS ${proto_xml}
+-                    COMMENT "Generating ${proto_name} protocol bindings"
+-                )
+-            endforeach()
+-            add_compile_definitions(HAVE_WP_FRACTIONAL_SCALE)
+-            message(STATUS "Wayland fractional-scale-v1 found — fractional scaling enabled")
+-        else()
+-            message(STATUS "Wayland fractional-scale-v1 not found — the compositor scales the window")
+-        endif()
+-        add_compile_definitions(HAVE_WAYLAND)
+-        if(LIBDECOR_FOUND)
+-            message(STATUS "libdecor found — Wayland client-side decoration fallback enabled")
+-            add_compile_definitions(HAVE_LIBDECOR)
+-        else()
+-            message(STATUS "libdecor not found — Wayland fallback decorations disabled")
+-        endif()
++    if(NOT WAYLAND_SCANNER)
++        message(FATAL_ERROR "ENABLE_WAYLAND=ON requires wayland-scanner")
++    endif()
++    if(ENABLE_LIBDECOR)
++        pkg_check_modules(LIBDECOR REQUIRED libdecor-0)
++    endif()
++
++    message(STATUS "Wayland enabled — native Wayland surface enabled")
++    pkg_get_variable(WL_PROTOCOLS_DIR wayland-protocols pkgdatadir)
++    set(XDG_SHELL_XML "${WL_PROTOCOLS_DIR}/stable/xdg-shell/xdg-shell.xml")
++    add_custom_command(
++        OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
++                ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-protocol.h
++        COMMAND ${WAYLAND_SCANNER} private-code
++                ${XDG_SHELL_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
++        COMMAND ${WAYLAND_SCANNER} client-header
++                ${XDG_SHELL_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-protocol.h
++        DEPENDS ${XDG_SHELL_XML}
++        COMMENT "Generating xdg-shell protocol bindings"
++    )
++    set(XDG_DECORATION_XML "${WL_PROTOCOLS_DIR}/unstable/xdg-decoration/xdg-decoration-unstable-v1.xml")
++    add_custom_command(
++        OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-protocol.c
++                ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-client-protocol.h
++        COMMAND ${WAYLAND_SCANNER} private-code
++                ${XDG_DECORATION_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-protocol.c
++        COMMAND ${WAYLAND_SCANNER} client-header
++                ${XDG_DECORATION_XML} ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-client-protocol.h
++        DEPENDS ${XDG_DECORATION_XML}
++        COMMENT "Generating xdg-decoration protocol bindings"
++    )
++    # Fractional scaling (render at the monitor's real resolution at e.g. 133%,
++    # instead of the compositor enlarging a smaller frame). fractional-scale-v1
++    # is in wayland-protocols >= 1.31; older ones (Ubuntu 22.04) build without it.
++    set(FRACTIONAL_SCALE_XML "${WL_PROTOCOLS_DIR}/staging/fractional-scale/fractional-scale-v1.xml")
++    set(VIEWPORTER_XML "${WL_PROTOCOLS_DIR}/stable/viewporter/viewporter.xml")
++    if(EXISTS ${FRACTIONAL_SCALE_XML} AND EXISTS ${VIEWPORTER_XML})
++        set(HAVE_WP_FRACTIONAL_SCALE ON)
++        foreach(proto_name_xml "fractional-scale-v1;${FRACTIONAL_SCALE_XML}"
++                               "viewporter;${VIEWPORTER_XML}")
++            list(GET proto_name_xml 0 proto_name)
++            list(GET proto_name_xml 1 proto_xml)
++            add_custom_command(
++                OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-protocol.c
++                        ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-client-protocol.h
++                COMMAND ${WAYLAND_SCANNER} private-code
++                        ${proto_xml} ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-protocol.c
++                COMMAND ${WAYLAND_SCANNER} client-header
++                        ${proto_xml} ${CMAKE_CURRENT_BINARY_DIR}/${proto_name}-client-protocol.h
++                DEPENDS ${proto_xml}
++                COMMENT "Generating ${proto_name} protocol bindings"
++            )
++        endforeach()
++        add_compile_definitions(HAVE_WP_FRACTIONAL_SCALE)
++        message(STATUS "Wayland fractional-scale-v1 found — fractional scaling enabled")
+     else()
+-        message(STATUS "Wayland not found — X11/XWayland only")
++        message(STATUS "Wayland fractional-scale-v1 not found — the compositor scales the window")
+     endif()
++    add_compile_definitions(HAVE_WAYLAND)
++    if(ENABLE_LIBDECOR)
++        message(STATUS "libdecor enabled — Wayland client-side decoration fallback enabled")
++        add_compile_definitions(HAVE_LIBDECOR)
++    else()
++        message(STATUS "libdecor disabled")
++    endif()
++else()
++    message(STATUS "Wayland disabled")
+ endif()
+ 
+ # libpng
+@@ -342,7 +366,7 @@ set(SOURCES
+ )
+ 
+ # Append generated Wayland protocol bindings when Wayland is available
+-if(WAYLAND_CLIENT_FOUND AND WAYLAND_PROTOCOLS_FOUND AND WAYLAND_SCANNER)
++if(ENABLE_WAYLAND)
+     list(APPEND SOURCES
+         ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
+         ${CMAKE_CURRENT_BINARY_DIR}/xdg-decoration-unstable-v1-protocol.c
+@@ -382,7 +406,7 @@ target_include_directories(infinidream PRIVATE
+     ${NET}/sio
+     ${BASE}/boost
+     ${VULKAN_INCLUDE_DIRS}
+-    ${X11_INCLUDE_DIR}
++    $<$<BOOL:${ENABLE_X11}>:${X11_INCLUDE_DIR}>
+     ${Boost_INCLUDE_DIRS}
+     ${OPENSSL_INCLUDE_DIR}
+     ${CURL_INCLUDE_DIRS}
+@@ -402,8 +426,8 @@ target_include_directories(infinidream PRIVATE
+ # ---------------------------------------------------------------------------
+ target_link_libraries(infinidream PRIVATE
+     Vulkan::Vulkan
+-    ${X11_LIBRARIES}
+-    ${X11_Xrender_LIB}
++    $<$<BOOL:${ENABLE_X11}>:${X11_LIBRARIES}>
++    $<$<BOOL:${ENABLE_X11}>:${X11_Xrender_LIB}>
+     Threads::Threads
+     Boost::filesystem
+     Boost::thread
+@@ -417,10 +441,10 @@ target_link_libraries(infinidream PRIVATE
+     dl
+     OpenSSL::SSL
+     OpenSSL::Crypto
+-    $<$<BOOL:${WAYLAND_CLIENT_FOUND}>:${WAYLAND_CLIENT_LIBRARIES}>
+-    $<$<BOOL:${WAYLAND_CURSOR_FOUND}>:${WAYLAND_CURSOR_LIBRARIES}>
+-    $<$<BOOL:${LIBDECOR_FOUND}>:${LIBDECOR_LIBRARIES}>
+-    $<$<BOOL:${XKB_FOUND}>:${XKB_LIBRARIES}>
++    $<$<BOOL:${ENABLE_WAYLAND}>:${WAYLAND_CLIENT_LIBRARIES}>
++    $<$<BOOL:${ENABLE_WAYLAND}>:${WAYLAND_CURSOR_LIBRARIES}>
++    $<$<BOOL:${ENABLE_LIBDECOR}>:${LIBDECOR_LIBRARIES}>
++    $<$<BOOL:${ENABLE_WAYLAND}>:${XKB_LIBRARIES}>
+ )
+ 
+ # ---------------------------------------------------------------------------
+@@ -469,3 +493,19 @@ add_custom_target(builddata ALL
+     VERBATIM
+ )
+ add_dependencies(infinidream builddata)
++
++# ---------------------------------------------------------------------------
++# Install
++# ---------------------------------------------------------------------------
++include(GNUInstallDirs)
++
++set(INFINIDREAM_BUNDLE_DIR "${CMAKE_INSTALL_FULL_LIBEXECDIR}/infinidream")
++configure_file(${CMAKE_CURRENT_SOURCE_DIR}/infinidream.in ${CMAKE_CURRENT_BINARY_DIR}/infinidream-wrapper @ONLY)
++
++install(TARGETS infinidream RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/infinidream)
++install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/infinidream-wrapper DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME infinidream)
++install(FILES ${CMAKE_CURRENT_BINARY_DIR}/BuildData.json DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/infinidream)
++install(DIRECTORY ${BASE}/Runtime/ DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/infinidream)
++install(DIRECTORY ${SHADER_OUT_DIR}/ DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/infinidream/shaders)
++install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/infinidream.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
++install(FILES ${BASE}/Runtime/logo.png DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/1024x1024/apps RENAME infinidream.png)
+diff --git a/client_generic/LinuxBuild/infinidream.in b/client_generic/LinuxBuild/infinidream.in
+new file mode 100644
+index 000000000..832dad991
+--- /dev/null
++++ b/client_generic/LinuxBuild/infinidream.in
+@@ -0,0 +1,2 @@
++#!/bin/sh
++cd "@INFINIDREAM_BUNDLE_DIR@" && exec ./infinidream "$@"
+
+From 6cd0d8e79e33334a62fe102d2d5288061115c134 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pascal=20J=C3=A4ger?= <pascal.jaeger@leimstift.de>
+Date: Fri, 25 Dec 2026 00:40:35 +0100
+Subject: [PATCH 2/3] Guard X11 code paths behind HAVE_X11
+
+Allow building without X11 by guarding X11 includes, members, and
+X11-specific code paths in the Vulkan display backend while keeping the
+Wayland path available.
+---
+ .../DisplayOutput/Vulkan/DisplayVulkan.cpp    | 41 +++++++++++++++++++
+ .../DisplayOutput/Vulkan/DisplayVulkan.h      | 19 +++++++--
+ 2 files changed, 56 insertions(+), 4 deletions(-)
+
+diff --git a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
+index 56ad8a48b..f1b41b8b4 100644
+--- a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
++++ b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
+@@ -8,9 +8,13 @@
+ #include "FirstTimeSetupVulkan.h"
+ #include "SettingsDialogVulkan.h"
+ 
++#ifdef HAVE_X11
+ #include <X11/Xresource.h>
+ #include <X11/Xutil.h>
+ #include <X11/extensions/randr.h>
++#else
++typedef unsigned long KeySym;
++#endif
+ #include <algorithm>
+ #include <chrono>
+ #include <cmath>
+@@ -81,6 +85,7 @@ bool preservedAspect(uint32_t w, uint32_t h, uint32_t& num, uint32_t& den)
+     return true;
+ }
+ 
++#ifdef HAVE_X11
+ // Xft.dpi from the X resource database (0 if unset). Desktops set it to their
+ // scale x 96: GNOME at 200% on X11, and GNOME's xwayland-native-scaling on
+ // Wayland, where XWayland reports a fake 96 DPI screen size (issue #851).
+@@ -101,6 +106,7 @@ float readXftDpi(Display* dpy)
+     XrmDestroyDatabase(db);
+     return dpi;
+ }
++#endif
+ }
+ 
+ // ---------------------------------------------------------------------------
+@@ -1437,6 +1443,7 @@ CDisplayVulkan::~CDisplayVulkan()
+ 
+     PlatformUtils_SetClipboardReader(nullptr);
+     PlatformUtils_SetClipboardWriter(nullptr);
++#ifdef HAVE_X11
+     if (!m_bScreensaver && m_Window && m_pDisplay)
+     {
+         XUnmapWindow(m_pDisplay, m_Window);
+@@ -1444,6 +1451,7 @@ CDisplayVulkan::~CDisplayVulkan()
+     }
+     if (m_pDisplay)
+         XCloseDisplay(m_pDisplay);
++#endif
+ }
+ 
+ // ===========================================================================
+@@ -1452,6 +1460,7 @@ CDisplayVulkan::~CDisplayVulkan()
+ // those are for selections of hundreds of KB, far past anything typed here.
+ // ===========================================================================
+ 
++#ifdef HAVE_X11
+ void CDisplayVulkan::initX11Clipboard()
+ {
+     m_atomClipboard  = XInternAtom(m_pDisplay, "CLIPBOARD",   False);
+@@ -1571,6 +1580,8 @@ std::string CDisplayVulkan::readX11Clipboard()
+     }
+     return {};
+ }
++#endif // HAVE_X11
++
+ 
+ // ===========================================================================
+ // Refresh rate (issue #749)
+@@ -1582,6 +1593,7 @@ void CDisplayVulkan::setRefreshRateHz(double hz, const char* source)
+         g_Log->Info("Display refresh rate %.3f Hz (%s)", hz, source);
+ }
+ 
++#ifdef HAVE_X11
+ // XRandR 1.3, declared here and loaded with dlopen so the build needs no
+ // libXrandr headers (randr.h, the protocol constants, comes with libx11-dev),
+ // and so the AppImage uses the host's libXrandr like the rest of libX*.
+@@ -1759,6 +1771,8 @@ void CDisplayVulkan::updateX11RefreshRate()
+     setRefreshRateHz(bestHz, bestLabel.c_str());
+ }
+ 
++#endif // HAVE_X11
++
+ // ===========================================================================
+ // createVulkanInstance — selects surface extension based on display server
+ // ===========================================================================
+@@ -1779,10 +1793,12 @@ bool CDisplayVulkan::createVulkanInstance()
+         VK_KHR_WAYLAND_SURFACE_EXTENSION_NAME,
+     };
+ #endif
++#ifdef HAVE_X11
+     const char* xlibExts[] = {
+         VK_KHR_SURFACE_EXTENSION_NAME,
+         VK_KHR_XLIB_SURFACE_EXTENSION_NAME,
+     };
++#endif
+ 
+     VkInstanceCreateInfo ci{};
+     ci.sType             = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+@@ -1796,10 +1812,17 @@ bool CDisplayVulkan::createVulkanInstance()
+     }
+     else
+ #endif
++#ifdef HAVE_X11
+     {
+         ci.enabledExtensionCount   = 2;
+         ci.ppEnabledExtensionNames = xlibExts;
+     }
++#else
++    {
++        g_Log->Error("CDisplayVulkan: no Vulkan surface extension available for this build");
++        return false;
++    }
++#endif
+ 
+     VkResult r = vkCreateInstance(&ci, nullptr, &m_instance);
+     if (r != VK_SUCCESS) { g_Log->Error("vkCreateInstance failed: %d", (int)r); return false; }
+@@ -1844,6 +1867,7 @@ bool CDisplayVulkan::Initialize(const uint32_t _width, const uint32_t _height,
+     }
+ #endif
+ 
++#ifdef HAVE_X11
+     // -------------------------------------------------------------------
+     // X11 path — also covers XWayland sessions and XScreensaver embed
+     // -------------------------------------------------------------------
+@@ -2035,6 +2059,10 @@ bool CDisplayVulkan::Initialize(const uint32_t _width, const uint32_t _height,
+     g_Log->Info("CDisplayVulkan: X11 initialized %ux%u (fullscreen=%d)",
+                 m_Width, m_Height, (int)_bFullscreen);
+     return true;
++#else
++    g_Log->Error("CDisplayVulkan: no supported window system backend available");
++    return false;
++#endif
+ }
+ 
+ // ===========================================================================
+@@ -2057,8 +2085,10 @@ void CDisplayVulkan::Title(const std::string& _title)
+         return;
+     }
+ #endif
++#ifdef HAVE_X11
+     if (m_pDisplay && m_Window)
+         XStoreName(m_pDisplay, m_Window, _title.c_str());
++#endif
+ }
+ 
+ // ===========================================================================
+@@ -2104,6 +2134,7 @@ void CDisplayVulkan::applyPreservedAspect()
+         return;
+     m_aspectMode = mode;
+ 
++#ifdef HAVE_X11
+     if (!m_bWayland && m_pDisplay && m_Window)
+     {
+         // The WM ignores the hint while the window is fullscreen or maximized.
+@@ -2118,6 +2149,7 @@ void CDisplayVulkan::applyPreservedAspect()
+         }
+         XSetWMNormalHints(m_pDisplay, m_Window, &hints);
+     }
++#endif
+ 
+     if (!on || m_bFullScreen || !m_bFloating || curW == 0)
+         return;
+@@ -2146,11 +2178,13 @@ void CDisplayVulkan::applyPreservedAspect()
+         return;
+     }
+ #endif
++#ifdef HAVE_X11
+     if (m_pDisplay && m_Window)
+     {
+         XResizeWindow(m_pDisplay, m_Window, curW, newH);
+         XFlush(m_pDisplay);
+     }
++#endif
+ }
+ 
+ void CDisplayVulkan::checkEvents()
+@@ -2182,6 +2216,7 @@ void CDisplayVulkan::checkEvents()
+         return;
+     }
+ #endif
++#ifdef HAVE_X11
+ 
+     // Hide the cursor as on Wayland, Mac and Windows: only when the client asks (fullscreen,
+     // after the mouse has been still for a while; see Update()).
+@@ -2345,6 +2380,7 @@ void CDisplayVulkan::checkEvents()
+     // Once per batch of events, so dragging the window doesn't query per event.
+     if (m_xRefreshDirty)
+         updateX11RefreshRate();
++#endif // HAVE_X11
+ }
+ 
+ // ===========================================================================
+@@ -2408,6 +2444,7 @@ void CDisplayVulkan::setFullScreen(bool enabled)
+     }
+ #endif
+ 
++#ifdef HAVE_X11
+     setWindowDecorations(!enabled);
+     if (!m_pDisplay || !m_Window) return;
+ 
+@@ -2428,12 +2465,14 @@ void CDisplayVulkan::setFullScreen(bool enabled)
+     XSendEvent(m_pDisplay, DefaultRootWindow(m_pDisplay), False,
+                SubstructureNotifyMask | SubstructureRedirectMask, &e);
+     XFlush(m_pDisplay);
++#endif
+ }
+ 
+ // ---------------------------------------------------------------------------
+ // Window decorations (Motif hints — X11 only)
+ // ---------------------------------------------------------------------------
+ 
++#ifdef HAVE_X11
+ void CDisplayVulkan::setWindowDecorations(bool enabled)
+ {
+     if (!m_pDisplay || !m_Window) return;
+@@ -2474,6 +2513,8 @@ void CDisplayVulkan::applyDefaultCursor()
+     XFreeCursor(m_pDisplay, cur);
+ }
+ 
++#endif // HAVE_X11
++
+ } // namespace DisplayOutput
+ 
+ #endif // !WIN32
+diff --git a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
+index 04601a686..0cdcc39eb 100644
+--- a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
++++ b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
+@@ -5,10 +5,12 @@
+ #error "DisplayVulkan.h is Linux-only"
+ #endif
+ 
++#include <vulkan/vulkan.h>
++#ifdef HAVE_X11
+ #include <X11/Xlib.h>
+ #include <X11/Xatom.h>
+-#include <vulkan/vulkan.h>
+ #include <vulkan/vulkan_xlib.h>
++#endif
+ 
+ #ifdef HAVE_WAYLAND
+ #include <wayland-client.h>
+@@ -50,6 +52,7 @@ namespace DisplayOutput
+ */
+ class CDisplayVulkan : public CDisplayOutput
+ {
++#ifdef HAVE_X11
+     // -----------------------------------------------------------------------
+     // X11 state
+     // -----------------------------------------------------------------------
+@@ -71,6 +74,7 @@ class CDisplayVulkan : public CDisplayOutput
+     std::string readX11Clipboard();
+     void        writeX11Clipboard(const std::string& text);
+     void        answerX11SelectionRequest(const XSelectionRequestEvent& request);
++#endif
+ 
+ #ifdef HAVE_WAYLAND
+     // -----------------------------------------------------------------------
+@@ -253,18 +257,20 @@ class CDisplayVulkan : public CDisplayOutput
+     std::atomic<double> m_RefreshRateHz{0.0};
+     void setRefreshRateHz(double hz, const char* source);
+ 
++#ifdef HAVE_X11
+     // X11: XRandR, loaded with dlopen so the build needs no libXrandr headers.
+     int  m_xrrEventBase = -1;      // -1 = XRandR unavailable
+     bool m_xRefreshDirty = false;  // window moved or the screen configuration changed
+     void initXRandR();
+     void updateX11RefreshRate();
++    void setWindowDecorations(bool enabled);
++    void applyInvisibleCursor();
++    void applyDefaultCursor();
++#endif
+ 
+     bool createVulkanInstance();
+     void setFullScreen(bool enabled);
+-    void setWindowDecorations(bool enabled);
+     void checkEvents();
+-    void applyInvisibleCursor();
+-    void applyDefaultCursor();
+ 
+   public:
+     CDisplayVulkan();
+@@ -286,8 +292,13 @@ class CDisplayVulkan : public CDisplayOutput
+     // Accessors for CRendererVulkan
+     VkInstance   GetInstance()  const { return m_instance; }
+     VkSurfaceKHR GetSurface()   const { return m_surface; }
++#ifdef HAVE_X11
+     Display*     GetXDisplay()  const { return m_pDisplay; }
+     Window       GetXWindow()   const { return m_Window; }
++#else
++    void*        GetXDisplay()  const { return nullptr; }
++    unsigned long GetXWindow()  const { return 0; }
++#endif
+     bool         IsWayland()    const { return m_bWayland; }
+ };
+ 
+
+From 8915fae5eefbb5de78e6a2fc06c3d076c655b85c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pascal=20J=C3=A4ger?= <pascal.jaeger@leimstift.de>
+Date: Fri, 25 Dec 2026 21:51:44 +0100
+Subject: [PATCH 3/3] Fix Linux backend option combinations
+
+Make the Wayland/X11 split compile in all valid backend combinations.
+Include poll.h unconditionally for the X11 clipboard poll path, keep
+shared Wayland pointer state available without libdecor, and only build
+libdecor-specific cursor/resize handling when libdecor is enabled.
+---
+ .../DisplayOutput/Vulkan/DisplayVulkan.cpp    | 20 ++++++++++++++++---
+ .../DisplayOutput/Vulkan/DisplayVulkan.h      | 10 +++++-----
+ 2 files changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
+index f1b41b8b4..0e38ce43f 100644
+--- a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
++++ b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.cpp
+@@ -23,10 +23,10 @@ typedef unsigned long KeySym;
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <poll.h>
+ #include <sys/select.h>
+ #ifdef HAVE_WAYLAND
+ #include <fcntl.h>
+-#include <poll.h>
+ #include <pthread.h>
+ #include <signal.h>
+ #include <unordered_map>
+@@ -124,7 +124,6 @@ typedef struct {
+ // ===========================================================================
+ #ifdef HAVE_WAYLAND
+ 
+-#ifdef HAVE_LIBDECOR
+ namespace
+ {
+ wl_cursor* loadCursorWithFallbacks(wl_cursor_theme* theme,
+@@ -141,6 +140,7 @@ wl_cursor* loadCursorWithFallbacks(wl_cursor_theme* theme,
+ }
+ }
+ 
++#ifdef HAVE_LIBDECOR
+ void CDisplayVulkan::onLibdecorError(struct libdecor*,
+                                      enum libdecor_error error,
+                                      const char* message)
+@@ -817,6 +817,7 @@ bool CDisplayVulkan::initWayland(uint32_t w, uint32_t h, bool bFullscreen)
+     {
+         m_pArrowCursor = loadCursorWithFallbacks(
+             m_pCursorTheme, {"left_ptr", "default"});
++#ifdef HAVE_LIBDECOR
+         m_pResizeTopCursor = loadCursorWithFallbacks(
+             m_pCursorTheme, {"top_side", "n-resize"});
+         m_pResizeBottomCursor = loadCursorWithFallbacks(
+@@ -833,6 +834,7 @@ bool CDisplayVulkan::initWayland(uint32_t w, uint32_t h, bool bFullscreen)
+             m_pCursorTheme, {"bottom_left_corner", "sw-resize"});
+         m_pResizeBottomRightCursor = loadCursorWithFallbacks(
+             m_pCursorTheme, {"bottom_right_corner", "se-resize"});
++#endif
+     }
+     if (!m_pArrowCursor)
+         g_Log->Warning("CDisplayVulkan: failed to load Wayland arrow cursor");
+@@ -1388,16 +1390,28 @@ void CDisplayVulkan::destroyWayland()
+ #ifdef HAVE_LIBDECOR
+     if (m_pLibdecorFrame)     { libdecor_frame_unref(m_pLibdecorFrame);                    m_pLibdecorFrame     = nullptr; }
+     if (m_pLibdecorContext)   { libdecor_unref(m_pLibdecorContext);                        m_pLibdecorContext   = nullptr; }
+-#endif
+     if (!m_bUsingLibdecor && m_pXdgToplevel)
+     {
+         xdg_toplevel_destroy(m_pXdgToplevel);
+     }
++#else
++    if (m_pXdgToplevel)
++    {
++        xdg_toplevel_destroy(m_pXdgToplevel);
++    }
++#endif
+     m_pXdgToplevel = nullptr;
++#ifdef HAVE_LIBDECOR
+     if (!m_bUsingLibdecor && m_pXdgSurface)
+     {
+         xdg_surface_destroy(m_pXdgSurface);
+     }
++#else
++    if (m_pXdgSurface)
++    {
++        xdg_surface_destroy(m_pXdgSurface);
++    }
++#endif
+     m_pXdgSurface = nullptr;
+ #ifdef HAVE_WP_FRACTIONAL_SCALE
+     if (m_pViewport)               { wp_viewport_destroy(m_pViewport);                                     m_pViewport               = nullptr; }
+diff --git a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
+index 0cdcc39eb..173199f75 100644
+--- a/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
++++ b/client_generic/DisplayOutput/Vulkan/DisplayVulkan.h
+@@ -151,6 +151,11 @@ class CDisplayVulkan : public CDisplayOutput
+     void repeatHeldKey();
+     struct wl_cursor_theme* m_pCursorTheme = nullptr;
+     struct wl_cursor*     m_pArrowCursor  = nullptr;
++    uint32_t              m_lastPointerSerial = 0;
++    bool                  m_bPointerInsideContent = false;
++    bool                  m_bWaylandCursorHiddenApplied = false;
++    int32_t               m_lastPointerX = 0;
++    int32_t               m_lastPointerY = 0;
+ #ifdef HAVE_LIBDECOR
+     struct wl_cursor*     m_pResizeTopCursor = nullptr;
+     struct wl_cursor*     m_pResizeBottomCursor = nullptr;
+@@ -160,11 +165,6 @@ class CDisplayVulkan : public CDisplayOutput
+     struct wl_cursor*     m_pResizeTopRightCursor = nullptr;
+     struct wl_cursor*     m_pResizeBottomLeftCursor = nullptr;
+     struct wl_cursor*     m_pResizeBottomRightCursor = nullptr;
+-    uint32_t              m_lastPointerSerial = 0;
+-    bool                  m_bPointerInsideContent = false;
+-    bool                  m_bWaylandCursorHiddenApplied = false;
+-    int32_t               m_lastPointerX = 0;
+-    int32_t               m_lastPointerY = 0;
+     enum libdecor_resize_edge m_hoverResizeEdge = LIBDECOR_RESIZE_EDGE_NONE;
+ #endif
+ 
