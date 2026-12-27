@@ -19,13 +19,12 @@ LICENSE="MIT Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RESTRICT="arm64? ( test )"
-
 RDEPEND="
 	dev-python/installer[${PYTHON_USEDEP}]
 	dev-python/jsonschema-rs[${PYTHON_USEDEP}]
 	dev-python/packageurl[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/spdx-tools[${PYTHON_USEDEP}]
 	dev-python/zipremove[${PYTHON_USEDEP}]
 "
 
