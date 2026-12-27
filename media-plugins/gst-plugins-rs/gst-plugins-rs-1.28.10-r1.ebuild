@@ -66,47 +66,57 @@ BDEPEND="
 RESTRICT="test"
 
 QA_FLAGS_IGNORED="
-	/usr/lib64/gstreamer-1.0/libgstrsflv.so
-	/usr/lib64/gstreamer-1.0/libgstrsonvif.so
-	/usr/lib64/gstreamer-1.0/libgstskia.so
-	/usr/lib64/gstreamer-1.0/libgsttogglerecord.so
-	/usr/lib64/gstreamer-1.0/libgstrsrtp.so
-	/usr/lib64/gstreamer-1.0/libgstndi.so
-	/usr/lib64/gstreamer-1.0/libgstgif.so
-	/usr/lib64/gstreamer-1.0/libgstrav1e.so
-	/usr/lib64/gstreamer-1.0/libgstfallbackswitch.so
-	/usr/lib64/gstreamer-1.0/libgstraptorq.so
-	/usr/lib64/gstreamer-1.0/libgststreamgrouper.so
-	/usr/lib64/gstreamer-1.0/libgstrsinter.so
-	/usr/lib64/gstreamer-1.0/libgstmp4.so
-	/usr/lib64/gstreamer-1.0/libgstrsvideofx.so
-	/usr/lib64/gstreamer-1.0/libgstfmp4.so
-	/usr/lib64/gstreamer-1.0/libgsturiplaylistbin.so
-	/usr/lib64/gstreamer-1.0/libgstgopbuffer.so
-	/usr/lib64/gstreamer-1.0/libgstffv1.so
-	/usr/lib64/gstreamer-1.0/libgstrspng.so
-	/usr/lib64/gstreamer-1.0/libgstrsrtsp.so
-	/usr/lib64/gstreamer-1.0/libgstrswebp.so
-	/usr/lib64/gstreamer-1.0/libgstjson.so
-	/usr/lib64/gstreamer-1.0/libgstoriginalbuffer.so
-	/usr/lib64/gstreamer-1.0/libgstmpegtslive.so
-	/usr/lib64/gstreamer-1.0/libgstvvdec.so
 	/usr/lib64/gstreamer-1.0/libgstrsaudiofx.so
-	/usr/lib64/gstreamer-1.0/libgsttextahead.so
-	/usr/lib64/gstreamer-1.0/libgsttextwrap.so
-	/usr/lib64/gstreamer-1.0/libgstdav1d.so
+	/usr/lib64/gstreamer-1.0/libgstrsaudioparsers.so
+	/usr/lib64/gstreamer-1.0/libgstburn.so
+	/usr/lib64/gstreamer-1.0/libgstdemucs.so
+	/usr/lib64/gstreamer-1.0/libgstspotify.so
 	/usr/lib64/gstreamer-1.0/libgstrsfile.so
-	/usr/lib64/gstreamer-1.0/libgstlivesync.so
-	/usr/lib64/gstreamer-1.0/libgstrsclosedcaption.so
-	/usr/lib64/gstreamer-1.0/libgstregex.so
+	/usr/lib64/gstreamer-1.0/libgstoriginalbuffer.so
+	/usr/lib64/gstreamer-1.0/libgstsodium.so
+	/usr/lib64/gstreamer-1.0/libgstthreadshare.so
+	/usr/lib64/gstreamer-1.0/libgstrsinter.so
+	/usr/lib64/gstreamer-1.0/libgststreamgrouper.so
+	/usr/lib64/gstreamer-1.0/libgstisobmff.so
+	/usr/lib64/gstreamer-1.0/libgstaws.so
+	/usr/lib64/gstreamer-1.0/libgstdeepgram.so
+	/usr/lib64/gstreamer-1.0/libgstmpegtslive.so
 	/usr/lib64/gstreamer-1.0/libgsthlsmultivariantsink.so
 	/usr/lib64/gstreamer-1.0/libgsthlssink3.so
-	/usr/lib64/gstreamer-1.0/libgstclaxon.so
-	/usr/lib64/gstreamer-1.0/libgstlewton.so
-	/usr/lib64/gstreamer-1.0/libgsthsv.so
+	/usr/lib64/gstreamer-1.0/libgsticecast.so
+	/usr/lib64/gstreamer-1.0/libgstndi.so
+	/usr/lib64/gstreamer-1.0/libgstrsonvif.so
+	/usr/lib64/gstreamer-1.0/libgstraptorq.so
+	/usr/lib64/gstreamer-1.0/libgstreqwest.so
+	/usr/lib64/gstreamer-1.0/libgstrsrtsp.so
+	/usr/lib64/gstreamer-1.0/libgstrsrtp.so
+	/usr/lib64/gstreamer-1.0/libgstwebrtchttp.so
+	/usr/lib64/gstreamer-1.0/libgstrswebrtc.so
+	/usr/lib64/gstreamer-1.0/libgsttextaccumulate.so
+	/usr/lib64/gstreamer-1.0/libgsttextahead.so
+	/usr/lib64/gstreamer-1.0/libgstjson.so
+	/usr/lib64/gstreamer-1.0/libgstregex.so
+	/usr/lib64/gstreamer-1.0/libgsttextwrap.so
+	/usr/lib64/gstreamer-1.0/libgstfallbackswitch.so
+	/usr/lib64/gstreamer-1.0/libgstlivesync.so
+	/usr/lib64/gstreamer-1.0/libgstdebugseimetainserter.so
+	/usr/lib64/gstreamer-1.0/libgsttogglerecord.so
+	/usr/lib64/gstreamer-1.0/libgstrstracers.so
+	/usr/lib64/gstreamer-1.0/libgsturiplaylistbin.so
+	/usr/lib64/gstreamer-1.0/libgstrsclosedcaption.so
+	/usr/lib64/gstreamer-1.0/libgstdav1d.so
+	/usr/lib64/gstreamer-1.0/libgstrsflv.so
+	/usr/lib64/gstreamer-1.0/libgstgif.so
 	/usr/lib64/gstreamer-1.0/libgstgtk4.so
-	/usr/lib64/gstreamer-1.0/libgstcdg.so
-	/usr/lib64/gstreamer-1.0/libgstrsanalytics.so
+	/usr/lib64/gstreamer-1.0/libgstrspng.so
+	/usr/lib64/gstreamer-1.0/libgstrav1e.so
+	/usr/lib64/gstreamer-1.0/libgstrsvideofx.so
+	/usr/lib64/gstreamer-1.0/libgstgopbuffer.so
+	/usr/lib64/gstreamer-1.0/libgstquinn.so
+	/usr/lib64/gstreamer-1.0/libgstskia.so
+	/usr/lib64/gstreamer-1.0/libgstvvdec.so
+	/usr/lib64/gstreamer-1.0/libgstrswebp.so
+	/usr/lib64/gstreamer-1.0/libgstwhisper.so
 "
 
 src_prepare() {
