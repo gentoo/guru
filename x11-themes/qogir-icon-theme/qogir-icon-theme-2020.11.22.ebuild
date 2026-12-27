@@ -4,7 +4,7 @@
 EAPI=8
 
 # To update icon cache
-inherit xdg-utils
+inherit xdg
 
 DESCRIPTION="A flat colorful design icon theme for linux desktops"
 HOMEPAGE="https://github.com/vinceliuice/Qogir-icon-theme"
@@ -35,23 +35,15 @@ src_prepare() {
 		-e "s:\(cp.*cursors\"\).*:\1 \${CURSOR_DIR}/Qogir\${color}:" \
 		install.sh || die "Sed failed changing cursor location!"
 
-	# Use xdg-utils eclass instead
+	# Use xdg eclass instead
 	sed -i -e "/gtk-update-icon-cache/d" \
 		install.sh || die "Sed failed removing gtk-update-icon-cache call!"
 }
 
 src_install() {
-	mkdir -p "${D}/usr/share/icons"
-	CURSOR_DIR="${D}/usr/share/cursors/xorg-x11" "${S}"/install.sh -d "${D}/usr/share/icons"
+	mkdir -p "${D}/usr/share/icons" || die "failed to create icons dir"
+	CURSOR_DIR="${D}/usr/share/cursors/xorg-x11" "${S}"/install.sh -d "${D}/usr/share/icons" || die "install.sh failed"
 
 	# Remove broken symlink to avoid QA warning
-	rm "${D}/usr/share/icons/Qogir/scalable/apps/org.aegisub.Aegisub.svg"
-}
-
-pkg_postinst() {
-	xdg_icon_cache_update
-}
-
-pkg_postrm() {
-	xdg_icon_cache_update
+	rm "${D}/usr/share/icons/Qogir/scalable/apps/org.aegisub.Aegisub.svg" || die "failed to remove broken symlink"
 }
