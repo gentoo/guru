@@ -34,6 +34,7 @@ BDEPEND="
 		dev-python/coverage[${PYTHON_USEDEP}]
 		dev-python/pdm[${PYTHON_USEDEP}]
 		dev-python/uritools[${PYTHON_USEDEP}]
+		dev-python/scikit-build-core[${PYTHON_USEDEP}]
 		dev-util/maturin
 	)
 "
