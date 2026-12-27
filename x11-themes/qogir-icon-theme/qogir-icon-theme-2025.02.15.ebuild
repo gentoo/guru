@@ -1,4 +1,4 @@
-# Copyright 2025 Gentoo Authors
+# Copyright 2025-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -8,7 +8,7 @@ inherit xdg
 
 DESCRIPTION="A flat colorful design icon theme for linux desktops"
 HOMEPAGE="https://github.com/vinceliuice/Qogir-icon-theme"
-SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/2025-02-15.tar.gz"
+SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/${PV//./-}.tar.gz"
 
 # Extract to a non-default name
 S=${WORKDIR}/Qogir-icon-theme-2025-02-15

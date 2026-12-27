@@ -8,7 +8,7 @@ inherit xdg
 
 DESCRIPTION="A flat colorful design icon theme for linux desktops"
 HOMEPAGE="https://github.com/vinceliuice/Qogir-icon-theme"
-SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/2020-11-22.tar.gz"
+SRC_URI="https://github.com/vinceliuice/${PN}/archive/refs/tags/${PV//./-}.tar.gz"
 
 # Extract to a non-default name
 S=${WORKDIR}/Qogir-icon-theme-2020-11-22
