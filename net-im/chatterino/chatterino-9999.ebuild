@@ -133,6 +133,8 @@ src_configure() {
 	local CMAKE_BUILD_TYPE=$(usex debug Debug Release)
 
 	local mycmakeargs=(
+		-DBoost_USE_STATIC_LIBS=OFF
+		-DBUILD_TESTS=OFF
 		-DBUILD_WITH_QT6=ON
 		-DBUILD_WITH_LIBNOTIFY=$(usex libnotify)
 		-DCHATTERINO_PLUGINS=$(usex plugins)
