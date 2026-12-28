@@ -6,7 +6,7 @@ EAPI=8
 inherit desktop xdg-utils savedconfig toolchain-funcs linux-info shell-completion
 
 ZSH_COMP_COMMIT="aa5f73c46a21060bb084b308f3d032ace86753c0"
-ZSH_COMP_URI="https://codeberg.org/nsxiv/nsxiv-extra/raw/commit/${ZSH_COMP_COMMIT}/completion/zsh/_nsxiv"
+ZSH_COMP_URI="https://raw.githubusercontent.com/nsxiv/nsxiv-extra/${ZSH_COMP_COMMIT}/completion/zsh/_nsxiv"
 ZSH_COMP="${PN}-${ZSH_COMP_COMMIT}.comp.zsh"
 if [[ ${PV} == "9999" ]] ; then
 	EGIT_REPO_URI="https://codeberg.org/nsxiv/nsxiv.git"
