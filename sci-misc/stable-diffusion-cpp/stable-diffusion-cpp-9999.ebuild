@@ -3,12 +3,20 @@
 
 EAPI=8
 
+PYTHON_COMPAT=( python3_{13..15} )
 ROCM_VERSION="6.1"
 
-inherit cmake cuda rocm linux-info toolchain-funcs
+inherit cmake cuda python-any-r1 rocm linux-info toolchain-funcs
 
 MY_PN="${PN/-/.}"
 MY_P="${MY_PN}-${PV}"
+
+# The Vulkan backend builds a private, static Shaderc. Keep these in sync with
+# ggml/src/ggml-vulkan/cmake/shaderc/sources.json
+SHADERC_COMMIT="b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc"
+GLSLANG_COMMIT="e1b562a8bed273a02f30b59b66a5d499793cede5"
+SPIRV_TOOLS_COMMIT="ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+SPIRV_HEADERS_COMMIT="04fd3caa1e8267e4d95c806cad901181728e1006"
 
 DESCRIPTION="Diffusion model(SD,Flux,Wan,Qwen Image,Z-Image,...) inference in pure C/C++"
 HOMEPAGE="https://github.com/leejet/stable-diffusion.cpp"
@@ -23,7 +31,27 @@ else
 	KEYWORDS="~amd64"
 fi
 
-LICENSE="MIT"
+SRC_URI+="
+	vulkan? (
+		https://github.com/google/shaderc/archive/${SHADERC_COMMIT}.tar.gz
+			-> shaderc-${SHADERC_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/glslang/archive/${GLSLANG_COMMIT}.tar.gz
+			-> glslang-${GLSLANG_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Tools/archive/${SPIRV_TOOLS_COMMIT}.tar.gz
+			-> SPIRV-Tools-${SPIRV_TOOLS_COMMIT}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_COMMIT}.tar.gz
+			-> SPIRV-Headers-${SPIRV_HEADERS_COMMIT}.tar.gz
+	)
+"
+
+# bundled: darts-clone (BSD), oniguruma (BSD-2), opus and cutlass (BSD),
+# SageAttention, shaderc and SPIRV-Tools (Apache-2.0), glslang (BSD)
+LICENSE="
+	MIT BSD BSD-2
+	cuda? ( Apache-2.0 )
+	rocm? ( Apache-2.0 )
+	vulkan? ( Apache-2.0 )
+"
 SLOT="0"
 
 # GGML CPU flags
@@ -62,6 +90,7 @@ REQUIRED_USE="
 "
 
 COMMON_DEPEND="
+	dev-libs/openssl:=
 	openblas? ( sci-libs/openblas:= )
 	openmp? ( llvm-runtimes/openmp:= )
 	blis? ( sci-libs/blis:= )
@@ -76,22 +105,26 @@ COMMON_DEPEND="
 "
 DEPEND="${COMMON_DEPEND}
 	opencl? ( dev-util/opencl-headers )
-	vulkan? (
-		dev-util/spirv-headers
-		dev-util/vulkan-headers
-	)
+	vulkan? ( dev-util/vulkan-headers )
 "
 RDEPEND="${COMMON_DEPEND}
 	opencl? ( dev-libs/opencl-icd-loader )
 	vulkan? ( media-libs/vulkan-loader )
 "
-BDEPEND="vulkan? ( media-libs/shaderc )"
+BDEPEND="
+	vulkan? (
+		${PYTHON_DEPS}
+		media-libs/shaderc
+	)
+"
 
 pkg_pretend() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
 }
 
 pkg_setup() {
+	use vulkan && python-any-r1_pkg_setup
+
 	if use rocm; then
 		linux-info_pkg_setup
 		if linux-info_get_any_version && linux_config_exists; then
@@ -104,9 +137,29 @@ pkg_setup() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
 }
 
+src_unpack() {
+	[[ ${PV} == *9999* ]] && git-r3_src_unpack
+	default
+}
+
 src_prepare() {
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
+
+	if use vulkan; then
+		# Assemble a Shaderc tree with its third_party deps, so the
+		# Vulkan backend does not try to download them at build time
+		local commit
+		for commit in ${SHADERC_COMMIT} ${GLSLANG_COMMIT} ${SPIRV_TOOLS_COMMIT} ${SPIRV_HEADERS_COMMIT}; do
+			grep -q "${commit}" "${S}"/ggml/src/ggml-vulkan/cmake/shaderc/sources.json ||
+				die "Shaderc commits are out of sync with upstream sources.json"
+		done
+		local shaderc_dir="${WORKDIR}/shaderc-${SHADERC_COMMIT}"
+		mkdir -p "${shaderc_dir}"/third_party || die
+		mv "${WORKDIR}"/glslang-${GLSLANG_COMMIT} "${shaderc_dir}"/third_party/glslang || die
+		mv "${WORKDIR}"/SPIRV-Tools-${SPIRV_TOOLS_COMMIT} "${shaderc_dir}"/third_party/spirv-tools || die
+		mv "${WORKDIR}"/SPIRV-Headers-${SPIRV_HEADERS_COMMIT} "${shaderc_dir}"/third_party/spirv-headers || die
+	fi
 }
 
 src_configure() {
@@ -155,6 +208,7 @@ src_configure() {
 		-DGGML_AMX_BF16=$(usex cpu_flags_x86_amx_bf16)
 
 		-DGGML_OPENMP=$(usex openmp)
+		-DGGML_VULKAN_SHADERC_SOURCE_DIR="$(usex vulkan "${WORKDIR}/shaderc-${SHADERC_COMMIT}" "")"
 	)
 
 	if use openblas ; then
