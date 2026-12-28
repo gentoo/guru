@@ -18,7 +18,7 @@ RESTRICT="!test? ( test )"
 
 DEPEND="
 	dev-cpp/cpp-utilities:=
-	dev-libs/boost
+	dev-libs/boost:=
 	dev-qt/qtbase:6[concurrent,network]
 	dev-qt/qtdeclarative:6
 	dev-qt/qtsvg:6
