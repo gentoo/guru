@@ -25,9 +25,9 @@ SRC_URI="
 	https://codeberg.org/bakedsnake/guru-distfiles/releases/download/${P}/${MY_P}-crates.tar.xz
 	test? (
 		https://github.com/json-schema-org/${TEST_SUITE_PN}/archive/${TEST_SUITE_COMMIT}.tar.gz
-		-> ${TEST_SUITE_PN}.tar.gz
+		-> ${TEST_SUITE_PN}-${TEST_SUITE_COMMIT}.tar.gz
 		https://github.com/python-jsonschema/${REFER_SUITE_PN}/archive/${REFER_SUITE_COMMIT}.tar.gz
-		-> ${REFER_SUITE_PN}.tar.gz
+		-> ${REFER_SUITE_PN}-${REFER_SUITE_COMMIT}.tar.gz
 	)
 "
 S="${WORKDIR}/${MY_P}"
