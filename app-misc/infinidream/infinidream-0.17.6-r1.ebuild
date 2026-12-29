@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake desktop
+inherit cmake desktop xdg
 
 IMGUI_COMMIT="6ded5230d043aa32c755e65c910c2af5002fb9f9"
 DESCRIPTION="Realize the collective dream of sleeping computers from all over the internet"
@@ -44,7 +44,6 @@ DEPEND="
 "
 
 BDEPEND="
-	dev-build/cmake
 	virtual/pkgconfig
 	dev-util/vulkan-headers
 	media-libs/shaderc
