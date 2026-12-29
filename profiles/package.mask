@@ -22,6 +22,11 @@ net-im/sable-bin:nightly
 
 # New entries go on top.
 
+# David Roman <stkw0@disroot.org> (2026-12-29)
+# Depends on dev-python/atomicwrites::gentoo which is masked
+# Removal after 2027-02-28
+media-sound/corrscope
+
 # David Roman <stkw0@disroot.org> (2026-12-24)
 # Duplicate of sys-cluster/kops::gentoo
 # Removal on 2027-01-24
