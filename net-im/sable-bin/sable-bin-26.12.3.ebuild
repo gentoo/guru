@@ -18,7 +18,7 @@ SRC_URI="
 
 S="${WORKDIR}"
 LICENSE="AGPL-3+"
-SLOT="0"
+SLOT="stable"
 KEYWORDS="-* ~amd64 ~arm64"
 RESTRICT="strip"
 
