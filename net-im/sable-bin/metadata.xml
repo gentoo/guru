@@ -7,7 +7,7 @@
   </maintainer>
   <upstream>
     <bugs-to>https://git.sable.moe/SableClient/sable-next/issues</bugs-to>
-    <doc>https://docs.sable.moe</doc>
+    <doc>https://sable.moe/docs/</doc>
   </upstream>
   <longdescription lang="en">
   A Matrix chat app using electron for friends and communities. Libre software, on your phone, your computer or in your
