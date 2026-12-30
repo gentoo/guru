@@ -12,15 +12,15 @@
 # TODO: Either fix per profile masking in overlays, or move
 # relevant entries to the relevant package.mask files in ::gentoo
 
-# ingenarel (NeoJesus) <ingenarel_neojesus@disroot.org> (2026-12-29)
-# nightly version, unmasked so stable gets installed by default
-net-im/sable-bin:nightly
-
 # Note: Use the extended `Closes: https://bugs.gentoo.org/NNNN (pkgremoved)`
 # tag when treecleaning a package. The bug will automatically get closed with
 # the PKGREMOVED resolution.
 
 # New entries go on top.
+
+# ingenarel (NeoJesus) <ingenarel_neojesus@disroot.org> (2026-12-29)
+# nightly version, masked so stable gets installed by default
+net-im/sable-bin:nightly
 
 # David Roman <stkw0@disroot.org> (2026-12-29)
 # Depends on dev-python/atomicwrites::gentoo which is masked
