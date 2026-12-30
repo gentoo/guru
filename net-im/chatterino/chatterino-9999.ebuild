@@ -40,7 +40,10 @@ LICENSE+=" Boost-1.0 MIT Unlicense"
 SLOT="0"
 IUSE="debug libnotify +plugins spell"
 
-RESTRICT="mirror"
+# restrict test for now. I'm looking to add test support, but running them requires
+# to package two differents local servers. Moreover the main problem is that
+# building tests fails without >=dev-cpp/magic_enum-0.10.0 (currently not in portage)
+RESTRICT="mirror test"
 
 RDEPEND="
 	dev-libs/openssl:=
