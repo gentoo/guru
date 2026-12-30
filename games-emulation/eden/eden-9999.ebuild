@@ -196,6 +196,12 @@ src_configure() {
 		-Wno-dev
 	)
 
+	# Due to critical bugs in GCC 16's modules implementation, PCH is *required*
+	# for Eden to compile, remove once GCC finally fixes it
+	if tc-is-gcc; then
+		mycmakeargs+=( -DCMAKE_DISABLE_PRECOMPILE_HEADERS=OFF )
+	fi
+
 	cmake_src_configure
 }
 
