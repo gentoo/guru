@@ -11,7 +11,6 @@ HOMEPAGE="https://eden-emu.dev"
 if [[ "${PV}" == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://git.eden-emu.dev/eden-emu/eden.git"
-	EGIT_CLONE_TYPE="shallow"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${PN}"
 else
 	KEYWORDS="~amd64 ~arm64"
