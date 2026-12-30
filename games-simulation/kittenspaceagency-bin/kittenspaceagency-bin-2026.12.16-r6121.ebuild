@@ -5,6 +5,8 @@ EAPI=8
 
 inherit desktop wrapper
 
+# wrapper does not support EAPI=9 yet
+
 MY_PN="${PN%-bin}"
 
 DESCRIPTION="A space flight and rocketry simulation"

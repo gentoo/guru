@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>triffid.hunter@gmail.com</email>
+		<name>Michael Moon</name>
+	</maintainer>
+	<longdescription lang="en">
+		Kitten Space Agency is a mission to create the spaceflight game that inspires the next generation of space explorers.
+		Built by a small team within RocketWerkz made up of veteran developers, space professionals, and community modders, Kitten Space Agency focuses on capturing the depth and realism of true space exploration while still being easy to enjoy and understand… and yes, there are kittens.
+		Players are invited to take part early, share ideas, and help shape the future of the mission.
+	</longdescription>
+</pkgmetadata>
