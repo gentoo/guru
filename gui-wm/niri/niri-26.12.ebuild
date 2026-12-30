@@ -3,13 +3,7 @@
 
 EAPI=8
 
-CRATES="
-	libspa@0.10.1
-	libspa-sys@0.10.1
-	pipewire@0.10.1
-	pipewire-sys@0.10.1
-	portable-atomic@1.15.0
-"
+CRATES=""
 
 LLVM_COMPAT=( {19..22} )
 RUST_MIN_VER="1.88.0"
