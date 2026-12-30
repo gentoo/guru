@@ -93,6 +93,8 @@ BDEPEND="
 	virtual/pkgconfig
 
 	test? ( dev-cpp/catch )
+
+	qt6? ( >=dev-build/cmake-4.5.0 )
 "
 
 # [directory]=license
@@ -131,7 +133,10 @@ src_prepare() {
 	local s remove=()
 	for s in externals/*; do
 		[[ -f ${s} ]] && continue
-		if ! has "${s#externals/}" "${!KEEP_BUNDLED[@]}"; then
+
+		# also keep ffmpeg since its handling is in a separate subdir
+		# (but is licensed the same as the root repo)
+		if ! has "${s#externals/}" "${!KEEP_BUNDLED[@]}" ffmpeg; then
 			remove+=( "${s}" )
 		fi
 	done
@@ -216,4 +221,10 @@ pkg_postinst() {
 
 	optfeature_header "SDL requires HIDRAW access for many controller gyroscopes to work."
 	optfeature "HIDRAW support" games-util/game-device-udev-rules
+
+	if has ccache ${FEATURES}; then
+		elog "This codebase uses C++20 Named Modules which are currently unsupported by ccache."
+		elog "If you want caching to work, you'll have to use dev-util/sccache combined with Clang."
+		elog "Note, however, that Portage lacks full sccache support for the time being."
+	fi
 }
