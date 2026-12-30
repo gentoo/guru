@@ -45,7 +45,7 @@ DEPEND="
 	dev-libs/glib:2
 	dev-libs/libinput:=
 	dev-libs/wayland
-	<=media-libs/libdisplay-info-0.4.0:=
+	<media-libs/libdisplay-info-0.5.0:=
 	media-libs/mesa
 	sys-auth/seatd:=
 	virtual/libudev:=
@@ -160,5 +160,5 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
-	optfeature "Terminal" "x11-terms/alacritty"
+	optfeature "Terminal" "gui-terms/alacritty"
 }

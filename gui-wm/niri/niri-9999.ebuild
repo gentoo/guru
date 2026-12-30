@@ -154,5 +154,5 @@ pkg_postinst() {
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
-	optfeature "Terminal" "x11-terms/alacritty"
+	optfeature "Terminal" "gui-terms/alacritty"
 }
