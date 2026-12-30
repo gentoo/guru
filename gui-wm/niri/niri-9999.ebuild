@@ -7,9 +7,9 @@ CRATES="
 "
 
 LLVM_COMPAT=( {19..22} )
-RUST_MIN_VER="1.87.0"
+RUST_MIN_VER="1.88.0"
 
-inherit cargo llvm-r2 optfeature shell-completion systemd
+inherit cargo llvm-r2 optfeature shell-completion systemd desktop
 
 DESCRIPTION="Scrollable-tiling Wayland compositor"
 HOMEPAGE="https://github.com/niri-wm/niri"
@@ -26,7 +26,7 @@ else
 	KEYWORDS="~amd64"
 
 	# used for version string
-	export NIRI_BUILD_COMMIT="8ed0da4"
+	export NIRI_BUILD_COMMIT="916ab0a"
 fi
 
 LICENSE="GPL-3+"
@@ -46,7 +46,7 @@ DEPEND="
 	dev-libs/glib:2
 	dev-libs/libinput:=
 	dev-libs/wayland
-	<media-libs/libdisplay-info-0.4.0:=
+	<media-libs/libdisplay-info-0.5.0:=
 	media-libs/mesa
 	sys-auth/seatd:=
 	virtual/libudev:=
@@ -129,6 +129,13 @@ src_install() {
 	insinto /usr/share/xdg-desktop-portal
 	doins resources/niri-portals.conf
 
+	domenu resources/rs.bxt.niri.desktop
+
+	doicon -s 256 resources/niri.png
+
+	insinto /usr/share/icons/hicolor/scalable/apps/
+	doins resources/niri.svg
+
 	dobashcomp niri
 	dofishcomp niri.fish
 	dozshcomp _niri
@@ -151,6 +158,8 @@ src_test() {
 
 pkg_postinst() {
 	optfeature "Xwayland support" "gui-apps/xwayland-satellite"
+	optfeature "Secret portal" "gnome-base/gnome-keyring"
+	optfeature "Needed for global hotkeys" "gnome-base/gnome-control-center"
 	optfeature_header "Default applications"
 	optfeature "Application launcher" "gui-apps/fuzzel"
 	optfeature "Status bar" "gui-apps/waybar"
