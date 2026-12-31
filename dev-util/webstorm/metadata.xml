@@ -5,4 +5,7 @@
 		<email>stefan.cristian+git@rogentos.ro</email>
 		<name>Stefan Cristian B.</name>
 	</maintainer>
+	<use>
+		<flag name="bundled-xvfb">Use the bundled Xvfb and libraries for remote development</flag>
+	</use>
 </pkgmetadata>
