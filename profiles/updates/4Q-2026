@@ -7,3 +7,4 @@ move dev-util/google-antigravity dev-util/antigravity-app
 move dev-util/google-antigravity-cli dev-util/antigravity-cli
 move dev-util/google-antigravity-ide dev-util/antigravity-ide
 slotmove net-im/sable-bin 0 stable
+move mpv-plugin/mpv-mpris media-plugins/mpv-mpris
