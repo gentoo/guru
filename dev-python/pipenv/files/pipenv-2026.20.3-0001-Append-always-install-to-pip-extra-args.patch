@@ -1,0 +1,45 @@
+From 633ebc0bfae714c96ad23761f506175f5c92f9a8 Mon Sep 17 00:00:00 2001
+From: Oz Tiram <oz.tiram@gmail.com>
+Date: Thu, 31 Dec 2026 06:51:16 +0100
+Subject: [PATCH 1/2] Append always install to pip extra args
+
+Signed-off-by: Oz Tiram <oz.tiram@gmail.com>
+---
+ pipenv/routines/install.py | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pipenv/routines/install.py b/pipenv/routines/install.py
+index d9ede2a..92e3f53 100644
+--- a/pipenv/routines/install.py
++++ b/pipenv/routines/install.py
+@@ -1107,6 +1107,16 @@ def batch_install_iteration(
+     target = ctx.target_env
+     exec_opts = ctx.execution_options
+ 
++    # Gentoo patch:
++    # Install dependencies into the venv even if they exist
++    # in the system.
++    # This is needed because pipenv imports the system packages to run.
++    # It does not change your system's packages.
++    extra_pip_args = list(exec_opts.extra_pip_args) if exec_opts.extra_pip_args else []
++    if "-I" not in extra_pip_args:
++        extra_pip_args.append("-I")
++    # End of Gentoo patch
++
+     with temp_environ():
+         if not target.allow_global:
+             os.environ["PIP_USER"] = "0"
+@@ -1123,9 +1133,7 @@ def batch_install_iteration(
+             no_deps=exec_opts.no_deps,
+             requirements_dir=requirements_dir,
+             use_pep517=True,
+-            extra_pip_args=list(exec_opts.extra_pip_args)
+-            if exec_opts.extra_pip_args
+-            else None,
++            extra_pip_args=extra_pip_args,
+         )
+ 
+         for c in cmds:
+-- 
+2.56.0
+

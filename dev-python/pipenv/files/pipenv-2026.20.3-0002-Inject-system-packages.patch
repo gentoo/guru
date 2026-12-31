@@ -1,0 +1,30 @@
+From 0b8657e04a706eddaf95e748e41fde7dd3550efc Mon Sep 17 00:00:00 2001
+From: Oz Tiram <oz.tiram@gmail.com>
+Date: Thu, 31 Dec 2026 06:51:16 +0100
+Subject: [PATCH 2/2] Inject system packages
+
+Signed-off-by: Oz Tiram <oz.tiram@gmail.com>
+---
+ pipenv/patched/pip/__main__.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pipenv/patched/pip/__main__.py b/pipenv/patched/pip/__main__.py
+index 90e42d2..88a2aeb 100644
+--- a/pipenv/patched/pip/__main__.py
++++ b/pipenv/patched/pip/__main__.py
+@@ -21,6 +21,12 @@ if not __spec__ or __spec__.parent == "":
+ if __name__ == "__main__":
+     import importlib.util
+     import sys
++
++    SITE_PACKAGES_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
++
++    # Inject site directory into system path.
++    sys.path.insert(-1, SITE_PACKAGES_ROOT)
++
+     spec = importlib.util.spec_from_file_location(
+         "pipenv",
+         location=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "__init__.py"))
+-- 
+2.56.0
+
