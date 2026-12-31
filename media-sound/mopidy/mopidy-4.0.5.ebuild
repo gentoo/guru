@@ -31,18 +31,16 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	test? (
-		dev-python/pytest[${PYTHON_USEDEP}]
-		dev-python/pytest-mock[${PYTHON_USEDEP}]
 		dev-python/cyclopts[${PYTHON_USEDEP}]
-		dev-python/pydantic[${PYTHON_USEDEP}]
+		dev-python/dirty-equals[${PYTHON_USEDEP}]
 		dev-python/faker[${PYTHON_USEDEP}]
 		dev-python/polyfactory[${PYTHON_USEDEP}]
-		dev-python/dirty-equals[${PYTHON_USEDEP}]
+		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/responses[${PYTHON_USEDEP}]
 	)
 "
 
-EPYTEST_PLUGINS=( "${PN}" )
+EPYTEST_PLUGINS=( pytest-{mock,httpx} )
 EPYTEST_LOAD_VIA_ENV=1
 
 distutils_enable_tests pytest
@@ -55,11 +53,6 @@ EPYTEST_IGNORE=(
 	tests/_app/test_extensions.py
 	tests/_exts/http/test_server.py
 	tests/_exts/http/test_handlers.py
-
-	# these test depend on dev-python/httpx which has been deprecated
-	tests/_exts/stream/test_http.py
-	tests/_exts/stream/test_library.py
-	tests/_exts/stream/test_playback.py
 )
 
 EPYTEST_DESELECT=(
@@ -77,7 +70,7 @@ src_prepare() {
 	local class
 	local classifiers=( "license =" "\"License ::" )
 	for class in "${classifiers[@]}"; do
-		sed -ie "/${class}/d" pyproject.toml
+		sed -ie "/${class}/d" pyproject.toml || die
 	done
 
 	eapply_user
