@@ -15,11 +15,12 @@ S="${WORKDIR}/${MY_P}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+pci"
+IUSE="edid +pci"
 
 DEPEND="
 	dev-libs/json-c:=
 	>=x11-libs/libdrm-2.4.134
+	edid? ( media-libs/libdisplay-info:= )
 	pci? ( sys-apps/pciutils )
 "
 RDEPEND="${DEPEND}"
@@ -29,6 +30,7 @@ src_configure() {
 	local emesonargs=(
 		-Dman-pages=enabled # scdoc is no pandoc
 		$(meson_feature pci libpci)
+		$(meson_feature edid libdisplay-info)
 	)
 	meson_src_configure
 }

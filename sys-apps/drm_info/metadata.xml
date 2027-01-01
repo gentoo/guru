@@ -7,6 +7,7 @@
 	</maintainer>
 	<use>
 		<flag name="pci">Print PCI device names via libpci</flag>
+		<flag name="edid">Print EDID identification via <pkg>media-libs/libdisplay-info</pkg></flag>
 	</use>
 	<upstream>
 		<remote-id type="freedesktop-gitlab">emersion/drm_info</remote-id>
