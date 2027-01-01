@@ -5,5 +5,8 @@
 		<email>salah.coronya@gmail.com</email>
 		<name>Christopher Byrne</name>
 	</maintainer>
+	<upstream>
+		<remote-id type="codeberg">freeipa/oddjob</remote-id>
+	</upstream>
 </pkgmetadata>
 

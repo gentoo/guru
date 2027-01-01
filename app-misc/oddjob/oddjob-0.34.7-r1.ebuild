@@ -6,8 +6,9 @@ inherit autotools systemd
 
 DESCRIPTION="A D-Bus service which runs odd jobs on behalf of client applications"
 
-HOMEPAGE="https://pagure.io/oddjob"
-SRC_URI="https://releases.pagure.org/oddjob/${P}.tar.gz"
+HOMEPAGE="https://codeberg.org/freeipa/oddjob"
+SRC_URI="https://codeberg.org/freeipa/oddjob/archive/${P}.tar.gz"
+S="${WORKDIR}/${PN}"
 LICENSE="BSD"
 
 SLOT="0"
