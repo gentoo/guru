@@ -34,6 +34,7 @@ DEPEND="
 		dev-python/cyclopts[${PYTHON_USEDEP}]
 		dev-python/dirty-equals[${PYTHON_USEDEP}]
 		dev-python/faker[${PYTHON_USEDEP}]
+		dev-python/httpx2[${PYTHON_USEDEP}]
 		dev-python/polyfactory[${PYTHON_USEDEP}]
 		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/responses[${PYTHON_USEDEP}]
