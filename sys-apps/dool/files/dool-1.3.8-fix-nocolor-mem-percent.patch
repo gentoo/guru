@@ -1,0 +1,28 @@
+From f686af2aee03d2280cf9364461ea4dbdb567d912 Mon Sep 17 00:00:00 2001
+From: Scott Baker <scott@perturb.org>
+Date: Sat, 20 Jun 2026 11:23:38 -0700
+Subject: [PATCH] Fix IndexError in mem-percent plugin with --nocolor
+
+When color is disabled, theme['colors_lo']/colors_hi were set to a
+single-element tuple, but dool_mem_percent accesses indices 0-2.
+Expand the fallback tuple to 8 elements to match the normal theme
+structure.
+---
+ dool | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/dool b/dool
+index 52183bc85732..f67b3fc9a749 100755
+--- a/dool
++++ b/dool
+@@ -2864,8 +2864,8 @@ def main():
+         #for key in ansi:
+             #ansi[key] = ''
+ 
+-        theme['colors_hi'] = (ansi['default'],)
+-        theme['colors_lo'] = (ansi['default'],)
++        theme['colors_hi'] = (ansi['default'],) * 8
++        theme['colors_lo'] = (ansi['default'],) * 8
+ 
+     ### Disable line-wrapping (does not work ?)
+     sys.stdout.write(ansi['nolinewrap'])
