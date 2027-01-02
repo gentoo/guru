@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>ghostyn678+git@gmail.com</email>
+		<name>dsaf</name>
+	</maintainer>
+	<longdescription>
+		Voxtype is voice-to-text for Linux and macOS, built around the
+		voxasr speech recognition runtime and local by default. Hold a
+		hotkey (ScrollLock by default) while speaking, release it, and
+		the transcription is typed at the cursor position.
+	</longdescription>
+	<use>
+		<flag name="uinput">Enable native, clipboard-free Linux keyboard output via libxkbcommon</flag>
+		<flag name="osd">Build the native Wayland OSD frontend</flag>
+		<flag name="gtk4">Build the GTK4 OSD frontend and meetings window</flag>
+	</use>
+	<upstream>
+		<doc>https://voxtype.io</doc>
+		<remote-id type="github">peteonrails/voxtype</remote-id>
+	</upstream>
+</pkgmetadata>
